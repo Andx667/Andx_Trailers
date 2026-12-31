@@ -15,40 +15,6 @@ MetaFileClass {
      AssignedMaterial "{58D8E62FED9DF594}Assets/Vehicles/Wheeled/Trailers/Data/Parts_T15.emat"
     }
    }
-   GeometryParams {
-    GeometryParam UCX_FG_Leaf_0 {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_FG_Leaf_1 {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_FG_Leaf_2 {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_FG_Leaf_3 {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-   }
    Common TXOCommonClass "{7FC37F658103B75A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
   }

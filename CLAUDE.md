@@ -21,6 +21,7 @@ Arma Reforger mod: Bundeswehr trailers for any truck with a coupling from Andx C
 7. Red Crystal on every public picture, never the red cross. No company logos.
 
 ## Build
+0. Canvas, only after a change to it: `blender -b --factory-startup -P model/canvas.py` (`-- pictures` for `canvas.blend`), `python model/make_canvas_textures.py`. No baking
 1. `blender -b --factory-startup -P model/t15.py`: the model of the 1.5 t trailer, `t15.blend`. `blender -b model/t15.blend -P model/pictures.py` renders it from the places of the photos
 2. `blender -b --factory-startup model/t15.blend -P model/export_t15.py`: detail levels, skeleton, colliders, lamps, wrecks, `export/manifest.json`
 3. `blender -b --factory-startup model/export/t15_export.blend -P model/bake_surface.py -- t15`: always after 2, second UV set and baked maps, FBX files again. Two minutes, close Workbench first
@@ -29,7 +30,7 @@ Arma Reforger mod: Bundeswehr trailers for any truck with a coupling from Andx C
 
 Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <command>` the one of Andx Core.
 
-**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [behind] [details]` with a running game, see the top of the script. The trailer stands straight behind the truck.
+**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas]` with a running game, see the top of the script. The trailer stands straight behind the truck.
 
 **Tests need a truck:** an empty addon of your own that depends on this mod, LKW and KAT1, all folders in `-addonsDir`, its profile in `REFORGER_PROFILE` (without it `import` waits for the wrong log for 30 minutes). Server: `pwsh -File ../kat1_testserver/run_mod.ps1 -Car trailers`, one and a half minutes, compares every bone and switch of truck and trailer.
 
@@ -38,13 +39,18 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 
 **A version of the 1.5 t trailer** is the same chassis with another body: `trailer()` in `tools/trailers/t15.py` takes the body, its moving parts, places and actions. The chassis has a sheet of its own (`T15`), so a new body brings only its own.
 
-**Coupling:** `Andx_CoreTrailerComponent`. The model is as on the road, the signal `Trailers_T15_Support` (1 while the trailer stands alone) lets support wheel and rear supports down. The wheels `v_wheel_l02` and `r02` are rollers at the support wheel that nobody sees.
+**Coupling:** `Andx_CoreTrailerComponent`. The model is as on the road, the signal `Trailers_T15_Support` (1 while the trailer stands alone) lets support wheel and rear supports down, `Trailers_T15_Crank` turns the crank and winds the wheel out of its tube. The Core sets them one after the other, `m_fCrankTime` apart. The wheels `v_wheel_l02` and `r02` are rollers at the support wheel that nobody sees.
+
+**Canvas:** taken over from the LKW 2t mil. Three models in two slots (roof with sides and front, flap down or up) without colliders. `Andx_TrailersCanvasComponent` holds the state on the server, every computer changes the models. It is an option of the players, down at the start, not a prefab of its own (Andx). `Andx_TrailersBoardAction` blocks boards the cloth is tied to.
+
+**Warning boards:** on every trailer, off by default (Andx). `Andx_TrailersWarningBoardsComponent` shows them; no colliders, not part of the wreck. Slots `Warning`, `Canvas` and `Canvas_Flap` hold empty entities until their component gives them a model. `tool boards|canvas|camouflage <value>` uses the Game Master's setting, `place` and then `key "component attribute value"` the World Editor's.
 
 **Tailgate:** the two warning boards stand before it. Both hang on one signal and take the same time: turning alike they never meet, whichever way it goes.
 
 **Wheel:** `model/parts/wheel.blend`, saved once from the LKW 2t mil with `save_wheel.py`: same tyre.
 
 ## Lessons
+- Faces that lie alone have no inside: `many(..., look=direction)` tells which way they look, or half of them are black in the game.
 - A trailer without a driver's seat crashes the engine: it has one that Andx Core locks. Without a crew animation graph the same.
 - Keep the two axles with the IDs of the base prefab, new ones are added to them.
 - Parts with colliders that move need `SimState Collision`, `ModelGeometry 1`, `Kinematic 1` and `MergePhysics 1`, and must stay clear of what they turn past, open and closed.

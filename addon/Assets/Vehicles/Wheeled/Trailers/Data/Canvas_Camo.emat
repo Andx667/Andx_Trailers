@@ -1,0 +1,10 @@
+MatPBRBasic {
+ BCRMap "{90DEC3846FDE6922}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_Canvas_Camo_BCR.edds"
+ NMOMap "{473BC0A9E768DED4}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_Canvas_NMO.edds"
+ DetailNormalPower 0.4
+ DetailNormalMap "{61DE3875B9DBD343}Assets/_SharedData/Fabric/ST_FabricWrinkles_1m_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{A16C6CB225128559}" {
+  TilingU 5
+  TilingV 5
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CB98885750F11CAE}Assets/Vehicles/Wheeled/Trailers/Data/Canvas.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

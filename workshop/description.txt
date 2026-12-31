@@ -4,6 +4,7 @@ This mod was made with major contributions from AI. See "Made with AI" below.
 
 TRAILERS (all in Flecktarn)
 - Trailer 1.5 t, flatbed: 400 supplies, side boards and tailgate fold down
+- Its canvas is put up and taken down by the players, camouflaged or olive, rear flap rolls up
 
 ON THE ROAD
 - Back up, use "Couple trailer" at the drawbar, drive off
@@ -11,7 +12,7 @@ ON THE ROAD
 - Lamps, indicators and brakes follow the truck
 
 FOR GAME MASTERS AND MISSION MAKERS
-The trailers are in the vehicle list of the Bundeswehr. Prefabs: folder Prefabs/Vehicles/Wheeled/Trailers. Number plate and tactical sign can be set for each trailer.
+The trailers are in the vehicle list of the Bundeswehr. Prefabs: folder Prefabs/Vehicles/Wheeled/Trailers. Number plate and tactical sign can be set for each trailer. Canvas, its colour and red and yellow warning boards at the rear can be switched by the Game Master and in the World Editor.
 Conflict: vehicle depots offer the trailer when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
 
 REQUIRED MODS

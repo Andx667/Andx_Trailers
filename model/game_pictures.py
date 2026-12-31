@@ -1,6 +1,6 @@
 """Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
 Before: a Workbench with this addon and a mod that brings the truck (an empty addon of your own that depends on both, its profile in REFORGER_PROFILE), no other Workbench, a World Editor window as wide as possible, at least 1400 pixels. Then: tool open worlds/GameMaster/GM_Arland.ent, tool play.
-Run: python model/game_pictures.py [previews] [thumbnail] [behind] [details]      without names: all.
+Run: python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas]      without names: all.
 After previews: tools/build_addon.py and import .edds. In every picture with a truck the trailer stands straight behind it"""
 import math
 import re
@@ -132,7 +132,13 @@ def details():
     t("user", "-14 0 -25", 1); guide("boards", "4.2 2.9 -4.6 0 1 0 36", "03")
 
 
-ALL = (previews, thumbnail, behind, details)
+def canvas():
+    train(TRAILERS[0]); t("gm", "Trailer", 3); t("canvas", "2", 1); guide("canvas", SIDE, "04")
+    trailer(TRAILERS[0], 200); t("canvas", "2", 1); t("user", "0 0 -3.5", 1); act("Roll up canvas flap"); act("Open tailgate")
+    t("user", "-14 0 -25", 1); guide("canvas-rear", "3.6 2.3 -5.4 0 1.5 0 34", "05")
+
+
+ALL = (previews, thumbnail, behind, details, canvas)
 if __name__ == "__main__":
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
