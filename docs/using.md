@@ -60,6 +60,18 @@ The generator trailer is plain green too and carries eight jerrycans at the fron
 
 The generator has no function yet: it does not run and makes no power, and the jerrycans are only for show.
 
+## Water
+
+![Trailer with the water tank](images/water.jpg)
+
+The water trailer carries an insulated tank for 1200 litres of drinking water. Two doors at the rear cover hand pump, pipes and shelves, a lid on top the opening of the tank. Use **Open left door**, **Open right door** and **Open dome lid**. All of them close by themselves when the trailer drives off. The warning boards at the rear, if fitted, fold down as long as a door is open.
+
+![Doors open, hand pump and shelves](images/water-open.jpg)
+
+![Dome lid open](images/water-lid.jpg)
+
+The trailer has no function yet: it gives no water.
+
 ## Number plate
 
 Tape the plate over at the rear, and take the tape off again.

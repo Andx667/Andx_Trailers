@@ -347,6 +347,24 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       "v_gen_dr"
      }
     }
+    ProcAnimParams "{17504F4A2C2AC9CB}" {
+     ResourceName "{12950913590808A4}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_WTR_Door_L.pap"
+     BoneNames {
+      "v_wtr_dl"
+     }
+    }
+    ProcAnimParams "{7D3910AF090D0CA7}" {
+     ResourceName "{3A74D4FEEB66983B}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_WTR_Door_R.pap"
+     BoneNames {
+      "v_wtr_dr"
+     }
+    }
+    ProcAnimParams "{FA2DB19820ACF889}" {
+     ResourceName "{5DAFADF24540C372}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_WTR_Lid.pap"
+     BoneNames {
+      "v_wtr_lid"
+     }
+    }
    }
   }
   VehicleAnimationComponent "{50B803EAA459B0AF}" {

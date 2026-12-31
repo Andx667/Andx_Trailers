@@ -1,6 +1,6 @@
 """Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
 Before: a Workbench with this addon and a mod that brings the truck (an empty addon of your own that depends on both, its profile in REFORGER_PROFILE), no other Workbench, a World Editor window as wide as possible, at least 1400 pixels. Then: tool open worlds/GameMaster/GM_Arland.ent, tool play.
-Run: python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump] [generator]      without names: all.
+Run: python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump] [generator] [water]      without names: all.
 After previews: tools/build_addon.py and import .edds. In every picture with a truck the trailer stands straight behind it"""
 import math
 import re
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import workbench as wb
 
 FOLDER = "Prefabs/Vehicles/Wheeled/Trailers/"
-TRAILERS = ["Trailer_1_5t_Flatbed", "Trailer_1_5t_FuelPump", "Trailer_1_5t_Generator"]
+TRAILERS = ["Trailer_1_5t_Flatbed", "Trailer_1_5t_FuelPump", "Trailer_1_5t_Generator", "Trailer_1_5t_Water"]
 TRUCK, PIN = "Prefabs/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Troops.et", 6.015      # LKW 2t mil, distance of the two origins when coupled
 X, Z, YAW = 2960, 1640, 200
 DOCS, SHOP = wb.ROOT.parent / "docs/images", wb.ROOT.parent / "workshop"
@@ -154,7 +154,15 @@ def generator():
     t("user", "-14 0 -25", 1); guide("generator-engine", "3.4 2.3 1.6 0 1.75 -.2 42", "09"); guide("generator-panel", "1.0 2.1 -4.4 0 1.65 -.8 40")
 
 
-ALL = (previews, thumbnail, behind, details, canvas, pump, generator)
+def water():
+    train(TRAILERS[3]); guide("water", SIDE, "10")
+    trailer(TRAILERS[3])
+    for leaf, place in (("left door", "-0.6 0 -2.6"), ("right door", "0.6 0 -2.6"), ("dome lid", "-1.7 0 0")):
+        t("user", place, 1); act(f"Open {leaf}")
+    t("user", "-14 0 -25", 1); guide("water-open", "-1.02 2.0 -4.3 .15 1.55 0 44", "11"); guide("water-lid", "-3.2 2.9 2.7 0 1.75 0 40")
+
+
+ALL = (previews, thumbnail, behind, details, canvas, pump, generator, water)
 if __name__ == "__main__":
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:

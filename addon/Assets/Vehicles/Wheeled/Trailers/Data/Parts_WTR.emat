@@ -1,0 +1,46 @@
+MatPBRMulti {
+ DisablePriorityProbes 1
+ Color_1 1 1 1 1
+ BCR_1 "{5E5BF96A77C4F66A}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_WTR_BCR.edds"
+ NMO_1 "{C14915F9D222D984}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_WTR_Metal_NMO.edds"
+ Roughness_1 1.1
+ UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
+ GlobalNMOMap "{097347BFF7D5FD07}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_WTR_NMO.edds"
+ VFXMap "{13470C31D2B0B428}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_WTR_VFX.edds"
+ MaskMap "{4E9BE445572B0BA0}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_WTR_MASK.edds"
+ Enabled_4 1
+ Color_4 0.045 0.045 0.045 1
+ BCR_4 "{B141E00CC94C086A}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_BCR.edds"
+ NMO_4 "{89995B9E103B5AF4}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_NMO.edds"
+ UVTransform_4 MatUVTransform "{296B6D28121F6254}" {
+  TilingU 16.8
+  TilingV 16.8
+ }
+ Roughness_4 1.2
+ Metalness_4 0
+ DetNormal_4 0.25
+ UVSrcDirt "UV set 2"
+ DirtOpacity 0.2
+ DirtLayerSharpness 0.8
+ DirtColor 0.16 0.135 0.1 1
+ DirtRoughness 1.6
+ DirtBCRMap "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
+ DirtMaskMap "{B62129F4BA24B2EA}Assets/_SharedData/DetailMask/ST_Concrete_04_Mask1.edds"
+ DirtUVTransform MatUVTransform "{DC07EE4DBC55D4B8}" {
+  TilingU 5.88
+  TilingV 5.88
+ }
+ UVSrcMud "UV set 2"
+ MudOpacity 0.25
+ MudColor 0.11 0.098 0.08 1
+ MudRoughness 2
+ MudMetalness 0
+ MudBCRMap "{AE37874A11911124}Assets/_SharedData/Dirt/ST_Mud_01_BCR.edds"
+ MudNMOMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ MudMaskMap "{816ABEBED1A52FF3}Assets/_SharedData/DetailMask/ST_Mud_01_Mask.edds"
+ MudUVTransform MatUVTransform "{7F90F454128B424F}" {
+  TilingU 6.72
+  TilingV 6.72
+ }
+}

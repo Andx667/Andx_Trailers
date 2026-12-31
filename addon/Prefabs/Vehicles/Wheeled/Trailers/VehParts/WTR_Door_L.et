@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "547F3CCD5F67E3E9"
+ components {
+  MeshObject "{88A87E1805AAF49B}" {
+   Object "{52DF5CAF2FB4CFAC}Assets/Vehicles/Wheeled/Trailers/WTR_Door_L.xob"
+  }
+  Hierarchy "{2CC2F6C89266B26A}" {
+  }
+  RigidBody "{D58BADACA7D4FD74}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_TrailersPartComponent "{ABC0DC741D5D5687}" {
+  }
+ }
+}
