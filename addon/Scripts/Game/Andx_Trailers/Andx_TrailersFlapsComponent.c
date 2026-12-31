@@ -72,7 +72,7 @@ class Andx_TrailersFlapsComponent : ScriptComponent
 			m_fClosedFor += CHECK * 0.001;
 
 		bool show = m_fClosedFor < m_fFlapTime && !Andx_CoreVehicle.IsWreck(owner);
-		if (show != m_bInsideShown && !System.IsConsoleApp())
+		if (show != m_bInsideShown && !m_sInside.IsEmpty() && !System.IsConsoleApp())
 			ShowInside(owner, show);
 
 		if (!open || !Replication.IsServer())

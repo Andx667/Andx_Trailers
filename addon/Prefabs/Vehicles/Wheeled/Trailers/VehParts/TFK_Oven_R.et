@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "72F958AFDA21B2C8"
+ components {
+  MeshObject "{15ABCAC07BBDA21B}" {
+   Object "{F40E244B9273647B}Assets/Vehicles/Wheeled/Trailers/TFK_Oven_R.xob"
+  }
+  Hierarchy "{E35B28C94806D919}" {
+  }
+  RigidBody "{74E67796B0D93AA0}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_TrailersPartComponent "{9BF223504C6D348B}" {
+  }
+ }
+}

@@ -1,5 +1,7 @@
-"""Single-axle trailer 1.5 t (model/trailer.py): chassis with coupling, support wheel and lamps, body with boards. Part of tools/build_addon.py"""
+"""Single-axle trailer 1.5 t (model/trailer.py): chassis with coupling, support wheel and lamps, body with boards. `trailer()` also serves other chassis. Part of tools/build_addon.py"""
 from trailers.base import *
+
+from types import SimpleNamespace
 
 sheets(("T15", "T15Bed", "KPA", "KPAIn", "GEN", "GENIn"), "Flecktarn")
 sheets(("WTR", "WTRIn"), "Flecktarn_Water")
@@ -11,11 +13,14 @@ T_WATER = 3300      # tank full, estimate: 3.5 t is the most the trailer may wei
 T_GENERATOR = 1300 + 1790 + 160      # chassis and generator from their plates, eight full jerrycans
 T_PUMP = 2600      # fuel pump: estimate, chassis and as much again
 T_STAND = 1.6      # seconds of the support wheel, once for the leg and once for the crank
-WHEEL = prefab("T15_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
+
+
+def wheel_of(T_, XOB):
+    return prefab(T_ + "wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
  ID "@ID@"
  components {{
   MeshObject "{{4B42E716914465B9}}" {{
-   Object {ref(XOB["T15_Wheel"])}
+   Object {ref(XOB[T_ + "Wheel"])}
   }}
   SCR_DamageManagerComponent "{{3EBB276D48AFFF41}}" {{
    "Additional hit zones" {{
@@ -31,30 +36,19 @@ WHEEL = prefab("T15_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}
 }}''')
 
 
-def wheel(side, i):
+def wheel(side, i, model_):
     n = f"{side}0{i}"
     return f'''SCR_WheelSlotInfo Wheel_{n} {{
  PivotID "v_wheel_{n.lower()}"{nl + " Angles 0 180 0" if side == "L" else ""}
  MergePhysics 1
- Prefab {ref(WHEEL)}
+ Prefab {ref(model_)}
  DisablePhysicsInteraction 1
  RegisterDamage 1
  m_iWheelIndex {2 * (i - 1) + (side == "R")}
 }}'''
 
 
-T_LIGHTS = {n[len(T_ + "Light_"):]: model(n, "Lights") for n in MAN if n.startswith(T_ + "Light_")}
-T_SURFACE = {n: prefab("T15_ES_" + n, "Lights", f'''GameEntity : "{{A50B7F75B249F351}}{CORE}Lights/VehicleEmissiveSurface_Base.et" {{
- ID "@ID@"
- components {{
-  MeshObject "{{54DEF48745980A1F}}" {{
-   Object {ref(x)}
-  }}
- }}
-}}''') for n, x in T_LIGHTS.items()}
-
-
-def trailer_light(key, conf, lamp):
+def trailer_light(T_, key, conf, lamp):
     x, y, z = MAN[T_ + "Light_" + lamp]["centre"]
     return f'''SCR_LightSlot {I("trailerlight" + key)} : "{conf}" {{
  LightPositionInfo EntitySlotInfo {I("trailerlightpos" + key)} {{
@@ -65,8 +59,21 @@ def trailer_light(key, conf, lamp):
 }}'''
 
 
-T_LIGHT_SLOTS = [q for s in "LR" for q in (trailer_light("rear" + s, TAIL, "Rear_" + s), trailer_light("brake" + s, STOP, "Brake_" + s), trailer_light("ind" + s, HAZARD[s], "Indicator_R" + s))]
-T_SURFACES = [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(x)}\n RegisterDamage 1\n LightType {KIND[n.split('_')[0]][0]}" + (f"\n LightSide {int(n[-1] == 'R')}" if n[0] == "I" else "") + f"\n EmissiveOnMultiplier {KIND[n.split('_')[0]][1]}\n}}" for n, x in T_SURFACE.items()]
+def lamps_of(T_):
+    """-> what the light manager needs: lights and glowing lenses"""
+    T_LIGHTS = {n[len(T_ + "Light_"):]: model(n, "Lights") for n in MAN if n.startswith(T_ + "Light_")}
+    T_SURFACE = {n: prefab(T_ + "ES_" + n, "Lights", f'''GameEntity : "{{A50B7F75B249F351}}{CORE}Lights/VehicleEmissiveSurface_Base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{54DEF48745980A1F}}" {{
+   Object {ref(x)}
+  }}
+ }}
+}}''') for n, x in T_LIGHTS.items()}
+    return [q for s in "LR" for q in (trailer_light(T_, "rear" + s, TAIL, "Rear_" + s), trailer_light(T_, "brake" + s, STOP, "Brake_" + s), trailer_light(T_, "ind" + s, HAZARD[s], "Indicator_R" + s))], \
+        [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(x)}\n RegisterDamage 1\n LightType {KIND[n.split('_')[0]][0]}" + (f"\n LightSide {int(n[-1] == 'R')}" if n[0] == "I" else "") + f"\n EmissiveOnMultiplier {KIND[n.split('_')[0]][1]}\n}}" for n, x in T_SURFACE.items()]
+
+
 # what moves: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds. The model is as on the road, the coupling script lets support wheel and rear supports down with one signal and then winds the wheel out with a second one.
 # Warning boards and gate share one signal and one time: turning alike they never meet, whichever way it goes
 T_MOVES = {"T15_Support": ("v_support", "Rotation", 0, TR["fold"], T_STAND, "T15_Support"), "T15_Crank": ("v_support_crank", "Rotation", 1, 4 * 360, T_STAND, "T15_Crank"), "T15_Wind": ("v_support_wheel", "Translate", 1, -TR["lift"], T_STAND, "T15_Crank"), "T15_Legs": ("v_legs", "Translate", 1, -TR["up"], T_STAND, "T15_Support"),
@@ -75,24 +82,33 @@ T_MOVES = {"T15_Support": ("v_support", "Rotation", 0, TR["fold"], T_STAND, "T15
            **{f"KPA_Flap_{n.upper()}": (f"v_kpa_{n}", "Rotation", axis, angle, 1.6, f"KPA_Flap_{n.upper()}") for n, axis, angle in (("l", 2, 76), ("r", 2, -76), ("f", 0, 76), ("a", 0, -76))},
            **{f"GEN_{n}": (bone, "Rotation", axis, angle, seconds, f"GEN_{n}") for n, bone, axis, angle, seconds in (("Flap_L", "v_gen_l", 2, 78, 1.6), ("Flap_R", "v_gen_r", 2, -78, 1.6), ("Door_L", "v_gen_dl", 1, 105, 1.2), ("Door_R", "v_gen_dr", 1, -105, 1.2))},
            **{f"WTR_{n}": (bone, "Rotation", axis, angle, seconds, f"WTR_{n}") for n, bone, axis, angle, seconds in (("Door_L", "v_wtr_dl", 1, 105, 1.6), ("Door_R", "v_wtr_dr", 1, -105, 1.6), ("Lid", "v_wtr_lid", 2, -95, 1.6))}}
-T_PROCS = [proc(s + "01", ROLL, [f"v_wheel_{s}01"]) for s in "lr"] + [proc(n, ref(animation(n, *v[:5], XOB["T15_Chassis"], v[5])), [v[0]]) for n, v in T_MOVES.items()]
 
 
-def trailer_axle(i, radius, mass, spring, damper, travel, brake):
-    """the second one is the pair of rollers at the support wheel"""
+def chassis(T_, XOB, moves, plate, wheel_mass=130):
+    """everything trailer() has to know about a chassis: names in the manifest begin with T_, moves as T_MOVES, plate: place where its number plate is taped over"""
+    lights, surfaces = lamps_of(T_)
+    return SimpleNamespace(name=T_, data=MAN[T_[:-1].lower()], model=XOB[T_ + "Chassis"], wreck=XOB[T_ + "Wreck"], com=MAN[T_ + "Chassis"]["points"]["COM_Trailer"], wheel=wheel_of(T_, XOB), wheel_mass=wheel_mass, lights=lights, surfaces=surfaces, plate=plate,
+                           procs=[proc(s + "01", ROLL, [f"v_wheel_{s}01"]) for s in "lr"] + [proc(n, ref(animation(n, *v[:5], XOB[T_ + "Chassis"], v[5])), [v[0]]) for n, v in moves.items()])
+
+
+CHASSIS = chassis(T_, XOB, T_MOVES, f"-0.88 0.93 {TR['rear']}")
+
+
+def trailer_axle(i, radius, mass, spring, damper, travel, brake, parent="Diff_Centre"):
+    """the second one is the pair of rollers at the support wheel, the third stands for ground supports at the rear"""
     n = i + 1
-    return f'''Axle "{{{("4D8B26DF957A8E1C", "4D8B26DF8CF2F3D8")[i]}}}" {{
+    return f'''Axle "{{{("4D8B26DF957A8E1C", "4D8B26DF8CF2F3D8", guid("traileraxle2"))[i]}}}" {{
  TorqueShare 0
  HasHandbrake {int(not i)}
  Differential Differential Diff_0{n} {{
-  Parent "Diff_Centre"
+  Parent "{parent}"
   Type LSD
   Ratio 1
   Strength 0
   Output0 "Wheel_L0{n}"
   Output1 "Wheel_R0{n}"
  }}
- Steering Steering {I(f"trailersteering{i}")} : "{("{2D65BD5AB26950B0}", "{68D2AC912EAFE640}")[i]}{CORE}Configs/Steering/{("Steering_NonSteeringAxle", "Steering_Hydraulic_Truck")[i]}.conf" {{
+ Steering Steering {I(f"trailersteering{i}")} : "{("{2D65BD5AB26950B0}", "{68D2AC912EAFE640}", "{2D65BD5AB26950B0}")[i]}{CORE}Configs/Steering/{("Steering_NonSteeringAxle", "Steering_Hydraulic_Truck", "Steering_NonSteeringAxle")[i]}.conf" {{
  }}
  Suspension Suspension {I(f"trailersusp{i}")} {{
   MaxSteeringAngle 0
@@ -111,7 +127,7 @@ def trailer_axle(i, radius, mass, spring, damper, travel, brake):
  Tyre Tyre {I(f"trailertyre{i}")} : "{{753E4702500A4043}}{CORE}Configs/VehicleSimulationTire_Truck_Offroad.conf" {{
  }}
  Swaybar Swaybar {I(f"trailersway{i}")} {{
-  Stiffness {(8000, 0)[i]}
+  Stiffness {(8000, 0, 0)[i]}
  }}
  WheelPositions {{
   WheelPosition Wheel_L0{n} {{
@@ -198,31 +214,58 @@ def shown(name, bone):
 }}'''
 
 
-def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", mass=T_MASS, com=None, cost=60, symbol=5, labels="TRAIT_SUPPLYSTORAGE_LARGE", tail="", number="450744", green=False):
-    """main: prefab of the body; parts: moving parts from T_PARTS and their bones"""
-    eye, support = TR["eye"], TR["support"]; ahead = MAN["T15_Chassis"]["points"]["COM_Trailer"][1] - TR["axle"]
+def main_slot(main):
+    return f"""RegisteringComponentSlotInfo Body {{
+ PivotID "v_root"
+ MergePhysics 1
+ Prefab {ref(main)}
+ RegisterDamage 1
+}}"""
+
+
+BOARDS = f'''  Andx_TrailersWarningBoardsComponent {I("warningboards")} {{
+   m_sModel {ref(XOB["T15_Warning"])}
+  }}
+'''
+
+
+def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", mass=T_MASS, com=None, cost=60, symbol=5, labels="TRAIT_SUPPLYSTORAGE_LARGE", tail="", number="450744", green=False, on=CHASSIS):
+    """main: prefab of the body, None if it belongs to the chassis; parts: moving parts from T_PARTS (or their prefabs) and their bones; on: the chassis"""
+    TR = on.data; eye, support = TR["eye"], TR["support"]; ahead = on.com[1] - TR["axle"]
     nose = mass * 9.81 * ahead / (support[1] - TR["axle"]); side = (mass * 9.81 - nose) / 2      # load of the support wheel and of each wheel, N
+    feet = TR.get("feet")      # rollers in the air at the rear, for ground supports: a trailer standing alone on a slope sinks onto them instead of tipping over backwards
+    split = nl + indent('''Differential Diff_Rear {
+ Parent "Diff_Centre"
+ Type LSD
+ Ratio 1
+ Strength 0
+ Output0 "Diff_02"
+ Output1 "Diff_03"
+}''', 5) if feet else ""
+    front, drop = (60, round(nose / 2 / 60000, 4)) if feet else (round(nose / 2 / 0.05 / 1000), 0.05)      # spring of the support wheel, kN/m, and how far it sinks on level ground
+    rear = nl + indent(trailer_axle(2, TR["skid"], 10, 60, (1500, 2000), (0.12, 0.05), 0, "Diff_Rear"), 5) if feet else ""
     hold = [f'''EntitySlotInfo {n} {{
  PivotID "{b}"
  MergePhysics 1
  Prefab {ref(T_PARTS[n])}
 }}''' for n, b in parts.items()]
-    hold.append(shown("Warning", "v_warning"))
+    if on is CHASSIS:
+        hold.append(shown("Warning", "v_warning"))
     return prefab(name, "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheeled_Truck_Base.et" {{
  ID "@ID@"
  components {{
   MeshObject "{{51DAA09FEFBFC0E7}}" {{
-   Object {ref(XOB["T15_Chassis"])}
+   Object {ref(on.model)}
   }}
   RigidBody "{{51DAA09FECF52BBF}}" {{
    Mass {mass}
   }}
   BaseLightManagerComponent "{{51E210F17D2534F7}}" {{
    LightSlots {{
-{indent(nl.join(T_LIGHT_SLOTS), 4)}
+{indent(nl.join(on.lights), 4)}
    }}
    EmissiveSurfaceSlots {{
-{indent(nl.join(T_SURFACES), 4)}
+{indent(nl.join(on.surfaces), 4)}
    }}
   }}
   SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
@@ -252,7 +295,7 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
     SCR_FlammableHitZone Hull {{
      MaxHealth 1500
      m_pDestructionHandler SCR_DestructionBaseHandler {I("trailerdestruction")} {{
-      m_sWreckModel {ref(XOB["T15_Wreck"])}
+      m_sWreckModel {ref(on.wreck)}
       m_iWreckDelay 1
      }}
     }}
@@ -267,15 +310,15 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
       Ratio 1
       Strength 0
       Output0 "Diff_01"
-      Output1 "Diff_02"
-     }}
+      Output1 "{"Diff_Rear" if feet else "Diff_02"}"
+     }}{split}
     }}
     Gearbox Gearbox Gearbox {{
      Output "Diff_Centre"
     }}
     Axles {{
-{indent(trailer_axle(0, TR["radius"], 130, round((side / 9.81 - 130) * 9.81 / 0.12 / 1000), (4300, 6300), (0.18, 0.12), 8000), 5)}
-{indent(trailer_axle(1, TR["skid"], 10, round(nose / 2 / 0.05 / 1000), (1000, 1300), (0.12, 0.05), 0), 5)}
+{indent(trailer_axle(0, TR["radius"], on.wheel_mass, round((side / 9.81 - on.wheel_mass) * 9.81 / 0.12 / 1000), (4300, 6300), (0.18, 0.12), 8000), 5)}
+{indent(trailer_axle(1, TR["skid"], 10, front, (1500, 2000) if feet else (1000, 1300), (0.12, drop), 0, "Diff_Rear" if feet else "Diff_Centre"), 5)}{rear}
     }}
     TyreModel Pacejka2002 {I("trailerpacejka")} : "{{3A2522678B881097}}{CORE}Configs/Pacejka/Pacejka2002_Truck_80s.conf" {{
      NominalLoad {side:.0f}
@@ -291,7 +334,7 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
   }}
   CarProcAnimComponent "{{A201E6A6F82F2CDA}}" {{
    Parameters {{
-{indent(nl.join(T_PROCS), 4)}
+{indent(nl.join(on.procs), 4)}
    }}
   }}
   VehicleAnimationComponent "{{50B803EAA459B0AF}}" {{
@@ -306,30 +349,22 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
    m_sLeft "2"
    m_eSymbol {symbol}
   }}
-  Andx_TrailersWarningBoardsComponent {I("warningboards")} {{
-   m_sModel {ref(XOB["T15_Warning"])}
-  }}
-  Andx_CoreSignalsComponent {I("signalvalues")} {{
+{BOARDS if on is CHASSIS else ""}  Andx_CoreSignalsComponent {I("signalvalues")} {{
   }}
   Andx_CoreTrailerComponent {I("trailer")} {{
    m_vEye {eye[0]:g} {eye[2]:g} {eye[1]:g}
-   m_sSupportSignal "Trailers_T15_Support"
-   m_sCrankSignal "Trailers_T15_Crank"
+   m_sSupportSignal "Trailers_{on.name}Support"
+   m_sCrankSignal "Trailers_{on.name}Crank"
    m_fCrankTime {T_STAND}
   }}
 {more}  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
-{indent(nl.join([*(wheel(s, 1) for s in "LR"), f"""RegisteringComponentSlotInfo Body {{
- PivotID "v_root"
- MergePhysics 1
- Prefab {ref(main)}
- RegisterDamage 1
-}}""", *hold, *slots]), 4)}
+{indent(nl.join([*(wheel(s, 1, on.wheel) for s in "LR"), *([main_slot(main)] if main else []), *hold, *slots]), 4)}
    }}
   }}
   ActionsManagerComponent "{{C97BE5489221AE18}}" {{
    ActionContexts {{
-{indent(nl.join([context("drawbar", "eye", "0 0.1 -0.6", 0.9), context("plate_rear", "v_root", f"-0.88 0.93 {TR['rear']}", 0.35, "0 180 0"), *contexts]), 4)}
+{indent(nl.join([context("drawbar", "eye", "0 0.1 -0.6", 0.9), context("plate_rear", "v_root", on.plate, 0.35, "0 180 0"), *contexts]), 4)}
    }}
    additionalActions {{
     Andx_CoreCoupleAction {I("actcouple")} {{

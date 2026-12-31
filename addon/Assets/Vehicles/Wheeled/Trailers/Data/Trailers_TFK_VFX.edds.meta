@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{13AE98830C84E254}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_TFK_VFX.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_TFK_VFX.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

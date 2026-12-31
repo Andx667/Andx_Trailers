@@ -72,6 +72,25 @@ The water trailer carries an insulated tank for 1200 litres of drinking water. T
 
 The trailer has no function yet: it gives no water.
 
+## Field kitchen
+
+![Field kitchen on the road](images/kitchen.jpg)
+
+The field kitchen TFK 250 has four kettles and two ovens under a folding roof. Open it from the outside:
+
+- **Open left side** or **Open right side**, beside the trailer: that wall goes up as a roof and its worktop folds down. The walls at the front and at the rear go up with it. The other side stays shut, against wind or a wall.
+- **Open both sides**, at the rear: the whole roof at once.
+
+![Open on both sides](images/kitchen-open.jpg)
+
+![Only the right side open](images/kitchen-one-side.jpg)
+
+With the roof up, each of the four kettles has a lid to open, such as **Open rear left lid**. The two oven doors at the rear open at any time. Everything closes by itself when the trailer drives off, and the lids also close with the last wall.
+
+![Kettles and ovens](images/kitchen-lids.jpg)
+
+The kitchen has no function yet: nothing can be cooked or handed out.
+
 ## Number plate
 
 Tape the plate over at the rear, and take the tape off again.

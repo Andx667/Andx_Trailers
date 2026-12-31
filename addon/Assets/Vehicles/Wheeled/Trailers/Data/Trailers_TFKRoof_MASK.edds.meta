@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{F87587640FCB4CF7}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_TFKRoof_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_TFKRoof_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "79D38227565662B0"
+ components {
+  MeshObject "{BF8384C9E581D813}" {
+   Object "{917DF4824EF27337}Assets/Vehicles/Wheeled/Trailers/TFK_Wing_R.xob"
+  }
+  Hierarchy "{F865DA82BC096AA4}" {
+  }
+  RigidBody "{D23BF99DD6231DCB}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_TrailersPartComponent "{CD1D094D27A95B6C}" {
+  }
+ }
+}

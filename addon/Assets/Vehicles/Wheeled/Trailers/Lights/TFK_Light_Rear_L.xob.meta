@@ -1,0 +1,46 @@
+MetaFileClass {
+ Name "{C9418AB4944E2BFD}Assets/Vehicles/Wheeled/Trailers/Lights/TFK_Light_Rear_L.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "TFK_Light_Rear_L.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{E87D2380BB07EA19}" {
+     SourceMaterial "Glow_Light_Red"
+     AssignedMaterial "{DC1C0886ED6E59BC}Assets/Vehicles/Wheeled/Trailers/Lights/Data/Lamp_Red.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Light {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{979682359EDD197C}Common/Materials/Game/Glass/glass_4mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{8C746682207FC021}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{3C40429C0AD762C8}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{12B133AB9962B3AC}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{0A9BD542621B0D2C}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{52F5F1C9184DC1BB}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

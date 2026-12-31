@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1213C50ED7C696EB}Prefabs/Vehicles/Wheeled/Trailers/Lights/TFK_ES_Brake_L.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

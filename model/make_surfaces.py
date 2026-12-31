@@ -1,9 +1,9 @@
-"""Surfaces of the trailers. After the script of the LKW 2t mil; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [T15] [T15Bed] [KPA] [KPAIn] [GEN] [GENIn] [WTR] [WTRIn] [Water] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)"""
+"""Surfaces of the trailers. After the script of the LKW 2t mil; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [T15] [T15Bed] [KPA] [KPAIn] [GEN] [GENIn] [WTR] [WTRIn] [Water] [TFK] [TFKRoof] [TFKTop] [Kitchen] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True; import camo_pattern as CP
-Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Trailers', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'T15', 'T15Bed', 'KPA', 'KPAIn', 'GEN', 'GENIn', 'WTR', 'WTRIn', 'Water', 'Wreck']
+Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Trailers', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'T15', 'T15Bed', 'KPA', 'KPAIn', 'GEN', 'GENIn', 'WTR', 'WTRIn', 'Water', 'TFK', 'TFKRoof', 'TFKTop', 'Kitchen', 'Wreck']
 fx = np.fft.fftfreq(T, 1 / T)[:, None]; fy = np.fft.rfftfreq(T, 1 / T)[None]; R = np.hypot(fx, fy)
 
 
@@ -57,13 +57,13 @@ PAINTED = 40
 
 
 def surface(s):
-    near = s in ('Cab', 'Room', 'Bat', 'Post'); clean = .2 if s in ('Room', 'Bat', 'Post') else .6 if s in ('Cab', 'KPAIn', 'GENIn', 'WTRIn') else 1.      # the room is kept clean
+    near = s in ('Cab', 'Room', 'Bat', 'Post'); clean = .2 if s in ('Room', 'Bat', 'Post') else .6 if s in ('Cab', 'KPAIn', 'GENIn', 'WTRIn', 'TFKTop') else 1.      # the room is kept clean
     cloud, blot, grit, fine = noise(1, 2, 14, 1.), noise(2, 12, 90, .8), noise(3, 90, 420, .4), noise(4, *((420, 900) if near else (200, 560)), 0.)
     A, B, Q = (Image.open(os.path.join(H, 'export', f'surf_{s}_{k}.png')).convert('RGB') for k in 'ABN'); blur = lambda im, r: im.filter(ImageFilter.GaussianBlur(r)); ch = lambda im, i: np.asarray(im.getchannel(i), F) / 255
     As = blur(A, .8); dent, edge, wide, soft = ch(As, 0), ch(As, 1), ch(blur(A, 2.5), 2), ch(blur(A, 4), 1)
     ident = np.floor(np.asarray(B.getchannel(0).filter(ImageFilter.ModeFilter(5)), F) / 255 * 64).astype(int); hgt, up = ch(B, 1) * 3.6, ch(B, 2) * 2 - 1
     paint = ident == PAINTED; ident = np.where(ident < len(WHAT), ident, 0); tab = np.array([[*c, r, m, *KIND[k][0], *KIND[k][1:]] for c, r, m, k in WHAT], F); L = lambda i: tab[:, i][ident]; K = lambda n: np.array([w[3] == n for w in WHAT])[ident] & ~paint
-    amount = np.where(paint, .7, L(10)); recess = np.clip(dent * .8 + wide * .5, 0, 1)
+    roof = s == 'TFKRoof'; amount = np.where(paint, 0 if roof else .7, L(10)); recess = np.clip(dent * .8 + wide * .5, 0, 1)
     worn = np.clip(step(edge, .12, .55) * step(grit * .5 + blot * .7, -.1, 1.2) + step(soft, .10, .45) * step(blot, .7, 1.7) * .4, 0, 1) * (1 - step(dent, .5, .85)) * amount
     dirt = np.clip(step(recess, .18, .85) * (.5 + .22 * blot), 0, .85) * np.where(paint, .8, L(12)) * (clean + 1) / 2
     low = step(-hgt, *((-1.42, -1.17) if near else (-1.45, -.45))) * clean; lie = clean * step(up, .55, .95) * (.45 + .30 * cloud + .18 * blot); care = np.where(K('gun') | K('metal'), .12, 1) if s == 'Gun' else 1.; dust = np.clip((low * (.42 + .11 * blot) + lie * .34) * (1 - .5 * edge) * care, 0, .75)      # on what faces up, and low down; the crew keeps the steel of its gun clean
@@ -74,7 +74,7 @@ def surface(s):
     u = dust * np.where(K('gloss'), .15, .8) * .6; col = col * (1 - u[..., None]) + np.array([.155, .130, .095], F) * u[..., None]; rough = rough * (1 - u) + .93 * u; metal = np.where(paint, 0, np.clip(metal * (1 - u), 0, 1))
     save(s + '_BCR', srgb(col * (1 - .25 * wide[..., None])), np.clip(rough, .05, 1))
     # normals (the game reads green downwards): rounded edges from the bake, grain by kind of surface, chips are dents
-    q = np.asarray(Q, F) / 255 * 2 - 1; g = np.where(paint, .06, L(11)) * np.where(K('cloth') & (s == 'Bed'), .3, 1);      # tarpaulin of the winch: fine grain only, this sheet has few pixels per metre
+    q = np.asarray(Q, F) / 255 * 2 - 1; g = np.where(paint, .45 if roof else .06, L(11)) * np.where(K('cloth') & (s == 'Bed'), .3, 1);      # tarpaulin of the winch: fine grain only, this sheet has few pixels per metre
     h = (fine * .5 * g + grit * (.12 if near else .35) * g - worn * .55).astype(F); dy, dx = np.gradient(h); nz = np.maximum(q[..., 2], .25); nx, ny = q[..., 0] / nz - dx * .5, q[..., 1] / nz + dy * .5
     empty = np.asarray(B.convert('L'), F) == 0; nx[empty] = ny[empty] = 0; ln = np.sqrt(nx * nx + ny * ny + 1); save(s + '_NMO', nx / ln * .5 + .5, -ny / ln * .5 + .5, metal, np.clip(1 - .5 * dent - .5 * wide, .35, 1))
     flat = np.ones((N, N), F); save(s + '_Metal_NMO', flat * .5, flat * .5, metal, flat, size=1024)
@@ -94,4 +94,4 @@ def wreck():
 
 
 os.makedirs(OUT, exist_ok=True)
-for t in TODO: (paint(), paint(name='Paint_Green_BCR', plain=True)) if t == 'Paint' else paint(name='Paint_Green_BCR', plain=True) if t == 'Green' else paint(CP.WTR, 'Paint_Flecktarn_Water_BCR') if t == 'Water' else wreck() if t == 'Wreck' else surface(t)
+for t in TODO: (paint(), paint(name='Paint_Green_BCR', plain=True)) if t == 'Paint' else paint(name='Paint_Green_BCR', plain=True) if t == 'Green' else paint(CP.WTR, 'Paint_Flecktarn_Water_BCR') if t == 'Water' else paint(CP.TFK, 'Paint_Flecktarn_Kitchen_BCR') if t == 'Kitchen' else wreck() if t == 'Wreck' else surface(t)

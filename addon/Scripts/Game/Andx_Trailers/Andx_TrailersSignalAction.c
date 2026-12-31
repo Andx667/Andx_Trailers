@@ -7,6 +7,15 @@ class Andx_TrailersSignalAction : ScriptedUserAction
 	[Attribute("", UIWidgets.Auto, "Signals of other parts that also need all but the first signal: while one of them is open, closing leaves those as they are")]
 	protected ref array<string> m_aOthers;
 
+	[Attribute("0", UIWidgets.CheckBox, "The parts only count as open when all signals are on")]
+	protected bool m_bAll;
+
+	[Attribute("", UIWidgets.EditBox, "Signal that has to be on for the action to be offered")]
+	protected string m_sOnlyWith;
+
+	[Attribute("", UIWidgets.Auto, "Signals of parts that close as well as soon as nothing is left open")]
+	protected ref array<string> m_aInside;
+
 	[Attribute("Open", UIWidgets.EditBox, "Text while the parts are closed")]
 	protected string m_sTextOn;
 
@@ -24,7 +33,17 @@ class Andx_TrailersSignalAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	protected bool IsOpen()
 	{
-		return m_Signals && !m_aSignals.IsEmpty() && m_Signals.GetSignalValue(m_Signals.AddOrFindSignal(m_aSignals[0])) > 0.5;
+		if (!m_Signals || m_aSignals.IsEmpty())
+			return false;
+
+		foreach (string signalName : m_aSignals)
+		{
+			bool on = m_Signals.GetSignalValue(m_Signals.AddOrFindSignal(signalName)) > 0.5;
+			if (!on || !m_bAll)
+				return on;
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -43,7 +62,10 @@ class Andx_TrailersSignalAction : ScriptedUserAction
 	//! Nothing moves on a wreck
 	override bool CanBeShownScript(IEntity user)
 	{
-		return !Andx_CoreVehicle.IsWreck(GetOwner());
+		if (Andx_CoreVehicle.IsWreck(GetOwner()))
+			return false;
+
+		return m_sOnlyWith.IsEmpty() || Andx_CoreSignalsComponent.IsOn(GetOwner().GetRootParent(), m_sOnlyWith);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -60,6 +82,12 @@ class Andx_TrailersSignalAction : ScriptedUserAction
 			if (i == 0 || !shared)
 				Andx_CoreSignalsComponent.Set(pOwnerEntity.GetRootParent(), signalName, open);
 		}
+
+		if (open || shared)
+			return;
+
+		foreach (string signalName : m_aInside)
+			Andx_CoreSignalsComponent.Set(pOwnerEntity.GetRootParent(), signalName, 0);
 	}
 
 	//------------------------------------------------------------------------------------------------

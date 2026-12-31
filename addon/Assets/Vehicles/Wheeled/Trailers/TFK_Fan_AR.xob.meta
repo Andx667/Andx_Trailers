@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{A3A235AA880B6072}Assets/Vehicles/Wheeled/Trailers/TFK_Fan_AR.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "TFK_Fan_AR.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{93D2EA0F9508F702}" {
+     SourceMaterial "Paint_TFKRoof"
+     AssignedMaterial "{BC40FB09F371F2B1}Assets/Vehicles/Wheeled/Trailers/Data/Paint_TFKRoof.emat"
+    }
+    MaterialAssignClass "{A742F0323ED836BF}" {
+     SourceMaterial "Parts_TFKRoof"
+     AssignedMaterial "{7B4FD50310D5A8A1}Assets/Vehicles/Wheeled/Trailers/Data/Parts_TFKRoof.emat"
+    }
+   }
+   Common TXOCommonClass "{E933A5A96329A634}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6827DE62864EDB1C}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{16BEA7D8E2B540C1}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{5B72C8E90E445BFD}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{41649265E81C15C1}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

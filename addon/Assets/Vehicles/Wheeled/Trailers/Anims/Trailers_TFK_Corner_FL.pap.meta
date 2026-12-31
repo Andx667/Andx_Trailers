@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{61B0A2FFFD4A02A1}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_TFK_Corner_FL.pap"
+ Configurations {
+  ProcAnimProjectResourceClass PC {
+  }
+  ProcAnimProjectResourceClass XBOX_ONE : PC {
+  }
+  ProcAnimProjectResourceClass XBOX_SERIES : PC {
+  }
+  ProcAnimProjectResourceClass PS4 : PC {
+  }
+  ProcAnimProjectResourceClass PS5 : PC {
+  }
+  ProcAnimProjectResourceClass HEADLESS : PC {
+  }
+ }
+}
