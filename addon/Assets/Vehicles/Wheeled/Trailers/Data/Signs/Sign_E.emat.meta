@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{329FFBA3EE649978}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_E.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

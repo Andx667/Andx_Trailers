@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{22C3B2D73E3D0D60}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Supply.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

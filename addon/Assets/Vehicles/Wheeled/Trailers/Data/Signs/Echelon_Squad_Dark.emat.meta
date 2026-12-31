@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2095E170D21185BB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Squad_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

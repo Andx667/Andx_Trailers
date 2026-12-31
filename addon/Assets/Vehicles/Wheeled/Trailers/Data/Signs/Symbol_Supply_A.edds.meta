@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{01CF8B53922C9A01}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Supply_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Symbol_Supply_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

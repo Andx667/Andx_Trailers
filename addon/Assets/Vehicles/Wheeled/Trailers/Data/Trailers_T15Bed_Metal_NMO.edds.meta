@@ -1,0 +1,21 @@
+MetaFileClass {
+ Name "{B52D639C893BCCAA}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_T15Bed_Metal_NMO.edds"
+ Configurations {
+  TIFFResourceClass PC : "{A968DA7F9A1E3A3E}Configs/System/ResourceTypes/PC/TextureNType.conf" {
+   SourceFile "Trailers_T15Bed_Metal_NMO.tif"
+  }
+  TIFFResourceClass XBOX_ONE : "{7F6A4D372443A88D}Configs/System/ResourceTypes/XBOX_ONE/TextureNType.conf" {
+   SourceFile "Trailers_T15Bed_Metal_NMO.tif"
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : "{29DF4A6CBBABE916}Configs/System/ResourceTypes/PS4/TextureNType.conf" {
+   SourceFile "Trailers_T15Bed_Metal_NMO.tif"
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : "{AFD658E4D0EB5FBC}Configs/System/ResourceTypes/HEADLESS/TextureNType.conf" {
+   SourceFile "Trailers_T15Bed_Metal_NMO.tif"
+  }
+ }
+}

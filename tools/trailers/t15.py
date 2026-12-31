@@ -1,0 +1,335 @@
+"""Single-axle trailer 1.5 t (model/trailer.py): chassis with coupling, support wheel and lamps, body with boards. Part of tools/build_addon.py"""
+from trailers.base import *
+
+sheets(("T15", "T15Bed"), "Flecktarn")
+XOB = {n: model(n) for n in MAN if n.startswith("T15_") and "_Light_" not in n}
+TR = MAN["t15"]; T_ = "T15_"
+T_MASS = 1820 + 600      # empty with the multi-purpose body (data) and part of a load, estimate: the game does not weigh supplies
+T_STAND = 2.5      # seconds of the support wheel
+WHEEL = prefab("T15_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{4B42E716914465B9}}" {{
+   Object {ref(XOB["T15_Wheel"])}
+  }}
+  SCR_DamageManagerComponent "{{3EBB276D48AFFF41}}" {{
+   "Additional hit zones" {{
+    SCR_WheelHitZone Wheel : "{{47C1960CC52E85C0}}Prefabs/Vehicles/Core/Configs/HitZones/Wheel_Offroad.conf" {{
+     HZDefault 1
+     m_pDestructionHandler SCR_DestructionBaseHandler {I("wheel_destruction")} {{
+      m_bAllowHideWreck 0
+     }}
+    }}
+   }}
+  }}
+ }}
+}}''')
+
+
+def wheel(side, i):
+    n = f"{side}0{i}"
+    return f'''SCR_WheelSlotInfo Wheel_{n} {{
+ PivotID "v_wheel_{n.lower()}"{nl + " Angles 0 180 0" if side == "L" else ""}
+ MergePhysics 1
+ Prefab {ref(WHEEL)}
+ DisablePhysicsInteraction 1
+ RegisterDamage 1
+ m_iWheelIndex {2 * (i - 1) + (side == "R")}
+}}'''
+
+
+T_LIGHTS = {n[len(T_ + "Light_"):]: model(n, "Lights") for n in MAN if n.startswith(T_ + "Light_")}
+T_SURFACE = {n: prefab("T15_ES_" + n, "Lights", f'''GameEntity : "{{A50B7F75B249F351}}{CORE}Lights/VehicleEmissiveSurface_Base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{54DEF48745980A1F}}" {{
+   Object {ref(x)}
+  }}
+ }}
+}}''') for n, x in T_LIGHTS.items()}
+
+
+def trailer_light(key, conf, lamp):
+    x, y, z = MAN[T_ + "Light_" + lamp]["centre"]
+    return f'''SCR_LightSlot {I("trailerlight" + key)} : "{conf}" {{
+ LightPositionInfo EntitySlotInfo {I("trailerlightpos" + key)} {{
+  Offset {x} {z} {y}
+  Angles 0 180 0
+ }}
+ ParentSurface "Light_{lamp}"
+}}'''
+
+
+T_LIGHT_SLOTS = [q for s in "LR" for q in (trailer_light("rear" + s, TAIL, "Rear_" + s), trailer_light("brake" + s, STOP, "Brake_" + s), trailer_light("ind" + s, HAZARD[s], "Indicator_R" + s))]
+T_SURFACES = [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(x)}\n RegisterDamage 1\n LightType {KIND[n.split('_')[0]][0]}" + (f"\n LightSide {int(n[-1] == 'R')}" if n[0] == "I" else "") + f"\n EmissiveOnMultiplier {KIND[n.split('_')[0]][1]}\n}}" for n, x in T_SURFACE.items()]
+# what moves: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds. The model is as on the road, the signal of the coupling script lets support wheel and rear supports down.
+# Warning boards and gate share one signal and one time: turning alike they never meet, whichever way it goes
+T_MOVES = {"T15_Support": ("v_support", "Rotation", 0, TR["fold"], T_STAND, "T15_Support"), "T15_Legs": ("v_legs", "Translate", 1, -TR["up"], T_STAND, "T15_Support"),
+           "T15_Board_L": ("v_board_l", "Rotation", 2, -130, 1.3, "T15_Board_L"), "T15_Board_R": ("v_board_r", "Rotation", 2, 130, 1.3, "T15_Board_R"),
+           "T15_Gate": ("v_board_rear", "Rotation", 0, 130, 1.6, "T15_Gate"), "T15_Warning": ("v_warning", "Rotation", 0, 125, 1.6, "T15_Gate")}
+T_PROCS = [proc(s + "01", ROLL, [f"v_wheel_{s}01"]) for s in "lr"] + [proc(n, ref(animation(n, *v[:5], XOB["T15_Chassis"], v[5])), [v[0]]) for n, v in T_MOVES.items()]
+
+
+def trailer_axle(i, radius, mass, spring, damper, travel, brake):
+    """the second one is the pair of rollers at the support wheel"""
+    n = i + 1
+    return f'''Axle "{{{("4D8B26DF957A8E1C", "4D8B26DF8CF2F3D8")[i]}}}" {{
+ TorqueShare 0
+ HasHandbrake {int(not i)}
+ Differential Differential Diff_0{n} {{
+  Parent "Diff_Centre"
+  Type LSD
+  Ratio 1
+  Strength 0
+  Output0 "Wheel_L0{n}"
+  Output1 "Wheel_R0{n}"
+ }}
+ Steering Steering {I(f"trailersteering{i}")} : "{("{2D65BD5AB26950B0}", "{68D2AC912EAFE640}")[i]}{CORE}Configs/Steering/{("Steering_NonSteeringAxle", "Steering_Hydraulic_Truck")[i]}.conf" {{
+ }}
+ Suspension Suspension {I(f"trailersusp{i}")} {{
+  MaxSteeringAngle 0
+  SpringRate {spring}
+  CompressionDamper {damper[0]}
+  RelaxationDamper {damper[1]}
+  MaxTravelUp {travel[0]}
+  MaxTravelDown {travel[1]}
+ }}
+ Wheel Wheel {I(f"trailerwhl{i}")} {{
+  Parent "Diff_0{n}"
+  Radius {radius}
+  Mass {mass}
+  BrakeTorque {brake}
+ }}
+ Tyre Tyre {I(f"trailertyre{i}")} : "{{753E4702500A4043}}{CORE}Configs/VehicleSimulationTire_Truck_Offroad.conf" {{
+ }}
+ Swaybar Swaybar {I(f"trailersway{i}")} {{
+  Stiffness {(8000, 0)[i]}
+ }}
+ WheelPositions {{
+  WheelPosition Wheel_L0{n} {{
+   PivotID "v_wheel_l0{n}"
+  }}
+  WheelPosition Wheel_R0{n} {{
+   PivotID "v_wheel_r0{n}"
+  }}
+ }}
+}}'''
+
+
+def body(name):
+    """what stands on the chassis, with its burnt model"""
+    return prefab(T_ + name.lower(), "VehParts", f'''GenericEntity : "{{278E487E19D82680}}{CORE}Vehicle_Cargo_Base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{4B42E716914465B9}}" {{
+   Object {ref(XOB[T_ + name])}
+  }}
+  SCR_BaseCompartmentManagerComponent "{{2CD4A765A7D52986}}" {{
+   Enabled 0
+  }}
+  SCR_UniversalInventoryStorageComponent "{{5E58C207959A9200}}" {{
+   Enabled 0
+  }}
+  SCR_DamageManagerComponent "{{3EBB276D48AFFF41}}" {{
+   "Additional hit zones" {{
+    SCR_DestructibleHitzone Cargo {{
+     m_pDestructionHandler SCR_DestructionBaseHandler "{{5C77025948537C40}}" {{
+      m_sWreckModel {ref(XOB[T_ + name + "_Wreck"])}
+      m_bAllowHideWreck 0
+      m_bDeleteAfterParentDestroyed 0
+     }}
+    }}
+   }}
+  }}
+  Andx_TrailersPartComponent {I("part")} {{
+   m_sWreckModel {ref(XOB[T_ + name + "_Wreck"])}
+  }}
+ }}
+}}''')
+
+
+T_PARTS = {n: prefab(T_ + n, "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I(T_ + n + "mesh")} {{
+   Object {ref(XOB[T_ + n])}
+  }}
+  Hierarchy {I(T_ + n + "hierarchy")} {{
+  }}
+  RigidBody {I(T_ + n + "body")} {{
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }}
+  Andx_TrailersPartComponent {I(T_ + n + "part")} {{
+  }}
+ }}
+}}''') for n in ("Board_L", "Board_R", "Gate", "Warning")}      # burnt, they are part of the wrecks
+
+
+def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", mass=T_MASS, com=None, cost=60, symbol=5, labels="TRAIT_SUPPLYSTORAGE_LARGE", tail=""):
+    """main: prefab of the body; parts: moving parts from T_PARTS and their bones"""
+    eye, support = TR["eye"], TR["support"]; ahead = MAN["T15_Chassis"]["points"]["COM_Trailer"][1]
+    nose = mass * 9.81 * ahead / support[1]; side = (mass * 9.81 - nose) / 2      # load of the support wheel and of each wheel, N
+    hold = [f'''EntitySlotInfo {n} {{
+ PivotID "{b}"
+ MergePhysics 1
+ Prefab {ref(T_PARTS[n])}
+}}''' for n, b in parts.items()]
+    return prefab(name, "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheeled_Truck_Base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{51DAA09FEFBFC0E7}}" {{
+   Object {ref(XOB["T15_Chassis"])}
+  }}
+  RigidBody "{{51DAA09FECF52BBF}}" {{
+   Mass {mass}
+  }}
+  BaseLightManagerComponent "{{51E210F17D2534F7}}" {{
+   LightSlots {{
+{indent(nl.join(T_LIGHT_SLOTS), 4)}
+   }}
+   EmissiveSurfaceSlots {{
+{indent(nl.join(T_SURFACES), 4)}
+   }}
+  }}
+  SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
+   m_UIInfo SCR_EditableVehicleUIInfo "{{5298E609432D192D}}" {{
+    Name "{title}"
+    Icon "{{9EBE212C91B36BBE}}UI/Textures/Editor/EditableEntities/Vehicles/EditableEntity_Vehicle_Truck.edds"
+    m_Image {ref(f"{PREVIEWS}/{name}.edds")}
+    m_sFaction "{FACTION}"
+    m_aAuthoredLabels + {{
+     VEHICLE_TRUCK CONTENT_MODDED {labels}
+    }}
+    m_aAutoLabels {{
+     FACTION_BWAR SIZE_S
+    }}
+    m_EntityBudgetCost {{
+     SCR_EntityBudgetValue "{{5EDC86E4AF8908B6}}" {{
+      m_Value {cost}
+     }}
+    }}
+   }}
+  }}
+  SCR_VehicleFactionAffiliationComponent "{{5882CBD9AC741CEC}}" {{
+   "faction affiliation" "{FACTION}"
+  }}
+  SCR_WheeledDamageManagerComponent "{{141326E9FD94FE40}}" {{
+   "Additional hit zones" {{
+    SCR_FlammableHitZone Hull {{
+     MaxHealth 1500
+     m_pDestructionHandler SCR_DestructionBaseHandler {I("trailerdestruction")} {{
+      m_sWreckModel {ref(XOB["T15_Wreck"])}
+      m_iWreckDelay 1
+     }}
+    }}
+   }}
+  }}
+  VehicleWheeledSimulation "{{731B26FCA2F19855}}" {{
+   Simulation Wheeled "{{4D8B26DEA5F25978}}" {{
+    Differentials {{
+     Differential Diff_Centre {{
+      Parent "Gearbox"
+      Type LSD
+      Ratio 1
+      Strength 0
+      Output0 "Diff_01"
+      Output1 "Diff_02"
+     }}
+    }}
+    Gearbox Gearbox Gearbox {{
+     Output "Diff_Centre"
+    }}
+    Axles {{
+{indent(trailer_axle(0, TR["radius"], 130, round((side / 9.81 - 130) * 9.81 / 0.12 / 1000), (4300, 6300), (0.18, 0.12), 8000), 5)}
+{indent(trailer_axle(1, TR["skid"], 10, round(nose / 2 / 0.05 / 1000), (1000, 1300), (0.12, 0.05), 0), 5)}
+    }}
+    TyreModel Pacejka2002 {I("trailerpacejka")} : "{{3A2522678B881097}}{CORE}Configs/Pacejka/Pacejka2002_Truck_80s.conf" {{
+     NominalLoad {side:.0f}
+     NominalRadius {TR["radius"]}
+    }}
+   }}
+  }}
+  BaseVehicleNodeComponent "{{20FB66C5B2237133}}" {{
+   components {{
+    SCR_CarControllerComponent "{{20FB66C5BC92275B}}" {{
+    }}
+   }}
+  }}
+  CarProcAnimComponent "{{A201E6A6F82F2CDA}}" {{
+   Parameters {{
+{indent(nl.join(T_PROCS), 4)}
+   }}
+  }}
+  VehicleAnimationComponent "{{50B803EAA459B0AF}}" {{
+   AnimInjection AnimationAttachmentInfo "{{50B803EA8AD25BC8}}" {{
+    AnimGraph "{{509522ED511E9EFE}}Assets/Vehicles/Wheeled/Ural4320/workspaces/URAL.agr"
+    AnimInstance "{{D8F84469B3F2854B}}Assets/Vehicles/Wheeled/Ural4320/workspaces/URAL_player.asi"
+   }}
+  }}
+  Andx_TrailersMarkingsComponent {I("markings")} {{
+   m_sPlateNumber "450744"
+   m_sTape {ref(TAPED)}
+   m_sLeft "2"
+   m_eSymbol {symbol}
+  }}
+  Andx_CoreSignalsComponent {I("signalvalues")} {{
+  }}
+  Andx_CoreTrailerComponent {I("trailer")} {{
+   m_vEye {eye[0]:g} {eye[2]:g} {eye[1]:g}
+   m_sSupportSignal "Trailers_T15_Support"
+  }}
+{more}  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
+   Slots {{
+{indent(nl.join([*(wheel(s, 1) for s in "LR"), f"""RegisteringComponentSlotInfo Body {{
+ PivotID "v_root"
+ MergePhysics 1
+ Prefab {ref(main)}
+ RegisterDamage 1
+}}""", *hold, *slots]), 4)}
+   }}
+  }}
+  ActionsManagerComponent "{{C97BE5489221AE18}}" {{
+   ActionContexts {{
+{indent(nl.join([context("drawbar", "eye", "0 0.1 -0.6", 0.9), context("plate_rear", "v_root", f"-0.88 0.93 {TR['rear']}", 0.35, "0 180 0"), *contexts]), 4)}
+   }}
+   additionalActions {{
+    Andx_CoreCoupleAction {I("actcouple")} {{
+     ParentContextList {{
+      "drawbar"
+     }}
+     Duration 2
+    }}
+{indent(nl.join([*TAPE, *acts]), 4)}
+   }}
+   AllowCrossHierarchy 1
+  }}
+ }}{tail}
+}}''')
+
+
+# ---------------------------------------------------------------- flatbed: the multi-purpose body, open. Boards on three sides, 400 supplies in two stacks
+T_BOARDS = {"Board_L": "v_board_l", "Board_R": "v_board_r", "Gate": "v_board_rear", "Warning": "v_warning"}
+T_REAR = context("door_rear", "v_root", f"0 1.45 {TR['rear']}", 0.75, "0 180 0")
+T_FLAPS = [flap("trailergate", ("T15_Gate",), ["door_rear"], "Open tailgate", "Close tailgate"), *(flap("trailerboard" + s, ("T15_Board_" + s,), ["board_" + s.lower()], "Open side board", "Close side board") for s in "LR")]
+T_SIDES = [context(f"board_{s}", f"v_board_{s}", "0 0.25 0", 0.8, f"0 {a} 0") for s, a in (("l", -90), ("r", 90))]
+T_TRUNK = f'''  SCR_UniversalInventoryStorageComponent "{{5916C58171230A92}}" {{
+   Attributes SCR_ItemAttributeCollection "{{5916C58172622508}}" {{
+    ItemDisplayName SCR_InventoryUIInfo "{{5916C5816FDAFC22}}" {{
+     Name "#AR-Inventory_Trunk"
+    }}
+   }}
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 400000
+   m_fMaxWeight 1680
+  }}
+'''
+FLATBED = trailer("Trailer_1_5t_Flatbed", "Trailer 1.5 t", body("Body_Flatbed"), T_BOARDS, [f'''EntitySlotInfo SupplyStorage_{i + 1:02} {{
+ PivotID "v_root"
+ Offset {(-0.52, 0.52)[i]} {TR["floor"]} -0.165
+ Angles 0 {(1.2, 179.1)[i]} 0
+ MergePhysics 1
+ Prefab {ref(stack(200))}
+}}''' for i in range(2)], [T_REAR, *T_SIDES], [*T_FLAPS, STORAGE, *supply_actions("door_rear")], T_TRUNK + STORE, tail=nl + " m_eVehicleType SUPPLY_TRUCK")
+T15 = [FLATBED]

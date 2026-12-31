@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6A76901D96068644}Assets/Vehicles/Wheeled/Trailers/Data/Paint_T15Bed.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

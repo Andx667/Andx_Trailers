@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8FBF7EB54D05E6F1}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Armour.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

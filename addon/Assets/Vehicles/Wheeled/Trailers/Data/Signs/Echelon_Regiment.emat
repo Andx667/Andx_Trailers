@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.31 0.34 0.35 1
+ OpacityMap "{F4F2D56A1CB36B03}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Regiment_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

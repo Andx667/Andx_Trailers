@@ -1,0 +1,8 @@
+GameEntity : "{A50B7F75B249F351}Prefabs/Vehicles/Core/Lights/VehicleEmissiveSurface_Base.et" {
+ ID "277C15234FA7C15C"
+ components {
+  MeshObject "{54DEF48745980A1F}" {
+   Object "{74222EEE26377918}Assets/Vehicles/Wheeled/Trailers/Lights/T15_Light_Indicator_RR.xob"
+  }
+ }
+}

@@ -1,0 +1,557 @@
+Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
+ ID "90133FC3308424B2"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Object "{95C04F31BE202E72}Assets/Vehicles/Wheeled/Trailers/T15_Chassis.xob"
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 2420
+  }
+  BaseLightManagerComponent "{51E210F17D2534F7}" {
+   LightSlots {
+    SCR_LightSlot "{EFA20AC740D58182}" : "{88DADCB91DCE5E4A}Prefabs/Vehicles/Core/Lights/Light_Rear.conf" {
+     LightPositionInfo EntitySlotInfo "{8AF8FAD46E12A69F}" {
+      Offset -0.799 1.135 -1.469
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Rear_L"
+    }
+    SCR_LightSlot "{38004B941AB20A15}" : "{3F796555FD10152A}Prefabs/Vehicles/Core/Lights/Light_Brake.conf" {
+     LightPositionInfo EntitySlotInfo "{1E510DB6A86989E3}" {
+      Offset -0.738 1.135 -1.469
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Brake_L"
+    }
+    SCR_LightSlot "{60A50C071403E146}" : "{2F2322478D3C2660}Prefabs/Vehicles/Core/Lights/Light_HazardLeft.conf" {
+     LightPositionInfo EntitySlotInfo "{1323C76AB9FC1381}" {
+      Offset -0.859 1.135 -1.469
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Indicator_RL"
+    }
+    SCR_LightSlot "{84292D39E6C05CFB}" : "{88DADCB91DCE5E4A}Prefabs/Vehicles/Core/Lights/Light_Rear.conf" {
+     LightPositionInfo EntitySlotInfo "{15BCE29FF956FF32}" {
+      Offset 0.799 1.135 -1.469
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Rear_R"
+    }
+    SCR_LightSlot "{1D4066BB14926989}" : "{3F796555FD10152A}Prefabs/Vehicles/Core/Lights/Light_Brake.conf" {
+     LightPositionInfo EntitySlotInfo "{4865E14C2AB25D20}" {
+      Offset 0.738 1.135 -1.469
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Brake_R"
+    }
+    SCR_LightSlot "{DFD023303E4A23D6}" : "{40762EC709F75183}Prefabs/Vehicles/Core/Lights/Light_HazardRight.conf" {
+     LightPositionInfo EntitySlotInfo "{B71A0A811C85A5A0}" {
+      Offset 0.859 1.135 -1.469
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Indicator_RR"
+    }
+   }
+   EmissiveSurfaceSlots {
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_RL {
+     Prefab "{54AC91CD37B1F0F6}Prefabs/Vehicles/Wheeled/Trailers/Lights/T15_ES_Indicator_RL.et"
+     RegisterDamage 1
+     LightType 256
+     LightSide 0
+     EmissiveOnMultiplier 15
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Rear_L {
+     Prefab "{477FACBDC873D489}Prefabs/Vehicles/Wheeled/Trailers/Lights/T15_ES_Rear_L.et"
+     RegisterDamage 1
+     LightType 18
+     EmissiveOnMultiplier 20
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Brake_L {
+     Prefab "{9DB9FC6163198671}Prefabs/Vehicles/Wheeled/Trailers/Lights/T15_ES_Brake_L.et"
+     RegisterDamage 1
+     LightType 64
+     EmissiveOnMultiplier 30
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_RR {
+     Prefab "{277C15234FA7C15C}Prefabs/Vehicles/Wheeled/Trailers/Lights/T15_ES_Indicator_RR.et"
+     RegisterDamage 1
+     LightType 256
+     LightSide 1
+     EmissiveOnMultiplier 15
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Rear_R {
+     Prefab "{0D7F911DE778E663}Prefabs/Vehicles/Wheeled/Trailers/Lights/T15_ES_Rear_R.et"
+     RegisterDamage 1
+     LightType 18
+     EmissiveOnMultiplier 20
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Brake_R {
+     Prefab "{CF64C5CF4670324C}Prefabs/Vehicles/Wheeled/Trailers/Lights/T15_ES_Brake_R.et"
+     RegisterDamage 1
+     LightType 64
+     EmissiveOnMultiplier 30
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Trailer 1.5 t"
+    Icon "{9EBE212C91B36BBE}UI/Textures/Editor/EditableEntities/Vehicles/EditableEntity_Vehicle_Truck.edds"
+    m_Image "{8D64ACE3DC93CE7D}UI/Textures/EditorPreviews/Trailers/Trailer_1_5t_Flatbed.edds"
+    m_sFaction "BWAR"
+    m_aAuthoredLabels + {
+     VEHICLE_TRUCK CONTENT_MODDED TRAIT_SUPPLYSTORAGE_LARGE
+    }
+    m_aAutoLabels {
+     FACTION_BWAR SIZE_S
+    }
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
+      m_Value 60
+     }
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{5882CBD9AC741CEC}" {
+   "faction affiliation" "BWAR"
+  }
+  SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     MaxHealth 1500
+     m_pDestructionHandler SCR_DestructionBaseHandler "{8FAB8A7B66C40AE7}" {
+      m_sWreckModel "{FEF8867D6F72ED9D}Assets/Vehicles/Wheeled/Trailers/T15_Wreck.xob"
+      m_iWreckDelay 1
+     }
+    }
+   }
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Differentials {
+     Differential Diff_Centre {
+      Parent "Gearbox"
+      Type LSD
+      Ratio 1
+      Strength 0
+      Output0 "Diff_01"
+      Output1 "Diff_02"
+     }
+    }
+    Gearbox Gearbox Gearbox {
+     Output "Diff_Centre"
+    }
+    Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      TorqueShare 0
+      HasHandbrake 1
+      Differential Differential Diff_01 {
+       Parent "Diff_Centre"
+       Type LSD
+       Ratio 1
+       Strength 0
+       Output0 "Wheel_L01"
+       Output1 "Wheel_R01"
+      }
+      Steering Steering "{4E2DB94673C4AE4F}" : "{2D65BD5AB26950B0}Prefabs/Vehicles/Core/Configs/Steering/Steering_NonSteeringAxle.conf" {
+      }
+      Suspension Suspension "{39AECDD2A6ABDA2E}" {
+       MaxSteeringAngle 0
+       SpringRate 80
+       CompressionDamper 4300
+       RelaxationDamper 6300
+       MaxTravelUp 0.18
+       MaxTravelDown 0.12
+      }
+      Wheel Wheel "{AD66FE136B6BE7DA}" {
+       Parent "Diff_01"
+       Radius 0.51
+       Mass 130
+       BrakeTorque 8000
+      }
+      Tyre Tyre "{17AFA096495B0E53}" : "{753E4702500A4043}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Truck_Offroad.conf" {
+      }
+      Swaybar Swaybar "{76DC3A240B7EA25C}" {
+       Stiffness 8000
+      }
+      WheelPositions {
+       WheelPosition Wheel_L01 {
+        PivotID "v_wheel_l01"
+       }
+       WheelPosition Wheel_R01 {
+        PivotID "v_wheel_r01"
+       }
+      }
+     }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      TorqueShare 0
+      HasHandbrake 0
+      Differential Differential Diff_02 {
+       Parent "Diff_Centre"
+       Type LSD
+       Ratio 1
+       Strength 0
+       Output0 "Wheel_L02"
+       Output1 "Wheel_R02"
+      }
+      Steering Steering "{0983EEA7F507EF25}" : "{68D2AC912EAFE640}Prefabs/Vehicles/Core/Configs/Steering/Steering_Hydraulic_Truck.conf" {
+      }
+      Suspension Suspension "{0FD268601D6E468F}" {
+       MaxSteeringAngle 0
+       SpringRate 19
+       CompressionDamper 1000
+       RelaxationDamper 1300
+       MaxTravelUp 0.12
+       MaxTravelDown 0.05
+      }
+      Wheel Wheel "{E437BD624EF7858E}" {
+       Parent "Diff_02"
+       Radius 0.112
+       Mass 10
+       BrakeTorque 0
+      }
+      Tyre Tyre "{843E62D1EDBE1B0C}" : "{753E4702500A4043}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Truck_Offroad.conf" {
+      }
+      Swaybar Swaybar "{8A166FBE3B67E882}" {
+       Stiffness 0
+      }
+      WheelPositions {
+       WheelPosition Wheel_L02 {
+        PivotID "v_wheel_l02"
+       }
+       WheelPosition Wheel_R02 {
+        PivotID "v_wheel_r02"
+       }
+      }
+     }
+    }
+    TyreModel Pacejka2002 "{540384DC06DCAAEC}" : "{3A2522678B881097}Prefabs/Vehicles/Core/Configs/Pacejka/Pacejka2002_Truck_80s.conf" {
+     NominalLoad 10920
+     NominalRadius 0.51
+    }
+   }
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    SCR_CarControllerComponent "{20FB66C5BC92275B}" {
+    }
+   }
+  }
+  CarProcAnimComponent "{A201E6A6F82F2CDA}" {
+   Parameters {
+    ProcAnimParams "{8BF49386FEE62682}" {
+     ResourceName "{21E337B6F88155D7}anims/proc/wheel.pap"
+     BoneNames {
+      "v_wheel_l01"
+     }
+    }
+    ProcAnimParams "{DB8EE3AF9DB3A909}" {
+     ResourceName "{21E337B6F88155D7}anims/proc/wheel.pap"
+     BoneNames {
+      "v_wheel_r01"
+     }
+    }
+    ProcAnimParams "{A26637B4BC5A0DDE}" {
+     ResourceName "{9CBA56559437B7E5}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Support.pap"
+     BoneNames {
+      "v_support"
+     }
+    }
+    ProcAnimParams "{B6AE16065D389DD8}" {
+     ResourceName "{8B4301FA4B2069DC}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Legs.pap"
+     BoneNames {
+      "v_legs"
+     }
+    }
+    ProcAnimParams "{7BBA07FD1D679724}" {
+     ResourceName "{F3B76A3FED32FE64}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Board_L.pap"
+     BoneNames {
+      "v_board_l"
+     }
+    }
+    ProcAnimParams "{B23F92A6C1621B99}" {
+     ResourceName "{768448D0BB4D2381}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Board_R.pap"
+     BoneNames {
+      "v_board_r"
+     }
+    }
+    ProcAnimParams "{EBD7F69B13DBA38C}" {
+     ResourceName "{FD95FBCA86298CE7}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Gate.pap"
+     BoneNames {
+      "v_board_rear"
+     }
+    }
+    ProcAnimParams "{9EE7C782BDB51223}" {
+     ResourceName "{4BCED11AFE313BAE}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Warning.pap"
+     BoneNames {
+      "v_warning"
+     }
+    }
+   }
+  }
+  VehicleAnimationComponent "{50B803EAA459B0AF}" {
+   AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
+    AnimGraph "{509522ED511E9EFE}Assets/Vehicles/Wheeled/Ural4320/workspaces/URAL.agr"
+    AnimInstance "{D8F84469B3F2854B}Assets/Vehicles/Wheeled/Ural4320/workspaces/URAL_player.asi"
+   }
+  }
+  Andx_TrailersMarkingsComponent "{28C3354A5C794F85}" {
+   m_sPlateNumber "450744"
+   m_sTape "{2E1E490E56A55D4E}Assets/Vehicles/Wheeled/Trailers/Data/Number_Plate_Taped.emat"
+   m_sLeft "2"
+   m_eSymbol 5
+  }
+  Andx_CoreSignalsComponent "{5285503858E4B2AB}" {
+  }
+  Andx_CoreTrailerComponent "{CA9CBD04249C278A}" {
+   m_vEye 0 0.9 2.985
+   m_sSupportSignal "Trailers_T15_Support"
+  }
+  SCR_UniversalInventoryStorageComponent "{5916C58171230A92}" {
+   Attributes SCR_ItemAttributeCollection "{5916C58172622508}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5916C5816FDAFC22}" {
+     Name "#AR-Inventory_Trunk"
+    }
+   }
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 400000
+   m_fMaxWeight 1680
+  }
+  SCR_ResourceComponent "{F47B303E61B8835C}" {
+   m_aContainers {
+    SCR_ResourceContainer "{A044AF205576060A}" {
+     m_eResourceRights FACTION
+     m_eStorageType CARGO_VEHICLE
+    }
+   }
+   m_aEncapsulators {
+    SCR_ResourceEncapsulator "{4091868FD7D4C954}" {
+     m_sDebugName "Encapsulator - Trailer"
+     m_eResourceRights ALL
+     m_ContainerQueue SCR_ResourceEncapsulatorContainerQueue "{32770459E063FA3D}" : "{F214C17E1F29E70A}Configs/Resources/Supplies/ContainerQueues/Encapsulator/Queue_Encapsulator_Vehicle.conf" {
+     }
+     m_aActions {
+      SCR_ResourceEncapsulatorActionChangeDecay "{1A2ACB0A72EA9FCE}" {
+      }
+      SCR_ResourceEncapsulatorActionChangeGain "{2DE512A4820012E7}" {
+      }
+      SCR_ResourceEncapsulatorActionChangeOnEmptyBehavior "{60297D346501A920}" {
+       m_eOnEmptyBehavior HIDE
+      }
+      SCR_ResourceEncapsulatorActionChangeResourceValue "{AE37A898F398B424}" {
+       m_fResourceValueCurrent 0
+      }
+     }
+    }
+   }
+   m_aConsumers {
+    SCR_ResourceConsumer "{882454B5DBF242CD}" : "{2AAF7114BB83B5E8}Configs/Resources/Supplies/Consumers/Generic/Consumer_Vehicle.conf" {
+    }
+    SCR_ResourceConsumer "{5ACEEE53BEB0D239}" : "{4126DC9D9F44E513}Configs/Resources/Supplies/Consumers/Consumer_VehicleLoad.conf" {
+    }
+    SCR_ResourceConsumer "{13BBF43DB81E894A}" : "{3FF0B8C036F14239}Configs/Resources/Supplies/Consumers/Consumer_VehicleUnload.conf" {
+    }
+   }
+   m_aGenerators {
+    SCR_ResourceGenerator "{3804C90D59F5186F}" : "{48782547A13061E2}Configs/Resources/Supplies/Generators/Generator_VehicleLoad.conf" {
+    }
+    SCR_ResourceGenerator "{6E91B02B9B45FCE7}" : "{F8496BD9E1CE43B3}Configs/Resources/Supplies/Generators/Generator_VehicleUnload.conf" {
+    }
+   }
+  }
+  Andx_TrailersSuppliesComponent "{BA316EA5D3E153F7}" {
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    SCR_WheelSlotInfo Wheel_L01 {
+     PivotID "v_wheel_l01"
+     Angles 0 180 0
+     MergePhysics 1
+     Prefab "{5D217AEAE4C57BC9}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 0
+    }
+    SCR_WheelSlotInfo Wheel_R01 {
+     PivotID "v_wheel_r01"
+     MergePhysics 1
+     Prefab "{5D217AEAE4C57BC9}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 1
+    }
+    RegisteringComponentSlotInfo Body {
+     PivotID "v_root"
+     MergePhysics 1
+     Prefab "{97FD5B52F0467F97}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_body_flatbed.et"
+     RegisterDamage 1
+    }
+    EntitySlotInfo Board_L {
+     PivotID "v_board_l"
+     MergePhysics 1
+     Prefab "{3542E54F686B5333}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_Board_L.et"
+    }
+    EntitySlotInfo Board_R {
+     PivotID "v_board_r"
+     MergePhysics 1
+     Prefab "{5D1671567D49E3CB}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_Board_R.et"
+    }
+    EntitySlotInfo Gate {
+     PivotID "v_board_rear"
+     MergePhysics 1
+     Prefab "{4AF9A7AFC5478B94}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_Gate.et"
+    }
+    EntitySlotInfo Warning {
+     PivotID "v_warning"
+     MergePhysics 1
+     Prefab "{DF7676280265A44C}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_Warning.et"
+    }
+    EntitySlotInfo SupplyStorage_01 {
+     PivotID "v_root"
+     Offset -0.52 1.335 -0.165
+     Angles 0 1.2 0
+     MergePhysics 1
+     Prefab "{D5A90B6C8D9FD222}Prefabs/Vehicles/Wheeled/Trailers/VehParts/Trailers_supply_stack_200.et"
+    }
+    EntitySlotInfo SupplyStorage_02 {
+     PivotID "v_root"
+     Offset 0.52 1.335 -0.165
+     Angles 0 179.1 0
+     MergePhysics 1
+     Prefab "{D5A90B6C8D9FD222}Prefabs/Vehicles/Wheeled/Trailers/VehParts/Trailers_supply_stack_200.et"
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{DCAB191E040CAF17}" {
+     ContextName "drawbar"
+     Position PointInfo "{B7104B6D2DABC292}" {
+      PivotID "eye"
+      Offset 0 0.1 -0.6
+     }
+     Radius 0.9
+     Omnidirectional 1
+    }
+    UserActionContext "{8A91B39296F4F9E0}" {
+     ContextName "plate_rear"
+     Position PointInfo "{CB83FD7EB0346EBF}" {
+      PivotID "v_root"
+      Offset -0.88 0.93 -1.49
+      Angles 0 180 0
+     }
+     Radius 0.35
+     Omnidirectional 0
+    }
+    UserActionContext "{C31949D49CB3F584}" {
+     ContextName "door_rear"
+     Position PointInfo "{FF87B635FC80D2EE}" {
+      PivotID "v_root"
+      Offset 0 1.45 -1.49
+      Angles 0 180 0
+     }
+     Radius 0.75
+     Omnidirectional 0
+    }
+    UserActionContext "{C50456D822A968FE}" {
+     ContextName "board_l"
+     Position PointInfo "{6186FE35B663F8DA}" {
+      PivotID "v_board_l"
+      Offset 0 0.25 0
+      Angles 0 -90 0
+     }
+     Radius 0.8
+     Omnidirectional 0
+    }
+    UserActionContext "{443DFF520946B024}" {
+     ContextName "board_r"
+     Position PointInfo "{8BBFDEA7A9728FF1}" {
+      PivotID "v_board_r"
+      Offset 0 0.25 0
+      Angles 0 90 0
+     }
+     Radius 0.8
+     Omnidirectional 0
+    }
+   }
+   additionalActions {
+    Andx_CoreCoupleAction "{4C4F0C0B4E60EDE3}" {
+     ParentContextList {
+      "drawbar"
+     }
+     Duration 2
+    }
+    Andx_CorePlateTapeAction "{EF4ACC74FEDAFF0F}" {
+     ParentContextList {
+      "plate_rear"
+     }
+     Duration 5
+     m_bTape 1
+    }
+    Andx_CorePlateTapeAction "{69C45AFBEFCFDC3B}" {
+     ParentContextList {
+      "plate_rear"
+     }
+     Duration 5
+     m_bTape 0
+    }
+    Andx_TrailersSignalAction "{722BAC27252E3847}" {
+     ParentContextList {
+      "door_rear"
+     }
+     Duration 0.3
+     "Sort Priority" 20
+     m_aSignals {
+      "Trailers_T15_Gate"
+     }
+     m_sTextOn "Open tailgate"
+     m_sTextOff "Close tailgate"
+    }
+    Andx_TrailersSignalAction "{E6B344736FC6893F}" {
+     ParentContextList {
+      "board_l"
+     }
+     Duration 0.3
+     "Sort Priority" 20
+     m_aSignals {
+      "Trailers_T15_Board_L"
+     }
+     m_sTextOn "Open side board"
+     m_sTextOff "Close side board"
+    }
+    Andx_TrailersSignalAction "{17F5BF2BAECC8257}" {
+     ParentContextList {
+      "board_r"
+     }
+     Duration 0.3
+     "Sort Priority" 20
+     m_aSignals {
+      "Trailers_T15_Board_R"
+     }
+     m_sTextOn "Open side board"
+     m_sTextOff "Close side board"
+    }
+    SCR_OpenVehicleStorageAction "{CB95FB542FF7C50B}" : "{4758882BA3638A5D}Prefabs/Vehicles/Core/Configs/Actions/OpenVehicleStorageAction.conf" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 16
+    }
+    SCR_ResourceContainerVehicleLoadAction "{A845F99C0736ADDE}" : "{A0E53319BFA4E848}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Load.conf" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 14
+    }
+    SCR_ResourceContainerVehicleUnloadAction "{B65EB50312C63C6A}" : "{F10C4B3E2E87F15B}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Unload.conf" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 15
+    }
+   }
+   AllowCrossHierarchy 1
+  }
+ }
+ m_eVehicleType SUPPLY_TRUCK
+}

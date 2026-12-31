@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{2AEAE1915A88AFD0}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Recon_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Symbol_Recon_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

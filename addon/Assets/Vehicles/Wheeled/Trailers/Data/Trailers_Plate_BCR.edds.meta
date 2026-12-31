@@ -1,0 +1,22 @@
+MetaFileClass {
+ Name "{929F4506CE849B19}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_Plate_BCR.edds"
+ Configurations {
+  TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
+   SourceFile "Trailers_Plate_BCR.tif"
+  }
+  TIFFResourceClass XBOX_ONE : "{91D862F89991BFBE}Configs/System/ResourceTypes/XBOX_ONE/TextureColorMap.conf" {
+   SourceFile "Trailers_Plate_BCR.tif"
+  }
+  TIFFResourceClass XBOX_SERIES : "{5FEAED1642ECE679}Configs/System/ResourceTypes/XBOX_SERIES/TextureColorMap.conf" {
+   SourceFile "Trailers_Plate_BCR.tif"
+  }
+  TIFFResourceClass PS4 : "{12273E1A0928F0C4}Configs/System/ResourceTypes/PS4/TextureColorMap.conf" {
+   SourceFile "Trailers_Plate_BCR.tif"
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : "{BEAF5CD0C438676E}Configs/System/ResourceTypes/HEADLESS/TextureColorMap.conf" {
+   SourceFile "Trailers_Plate_BCR.tif"
+  }
+ }
+}

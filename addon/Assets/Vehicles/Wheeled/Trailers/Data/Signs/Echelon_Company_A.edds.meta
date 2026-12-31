@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{FDAF161225CB697B}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Company_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Echelon_Company_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

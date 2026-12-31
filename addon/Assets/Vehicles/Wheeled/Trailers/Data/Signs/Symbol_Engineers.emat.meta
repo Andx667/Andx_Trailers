@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3D24532AC8EB5708}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Engineers.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

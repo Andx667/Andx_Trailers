@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{97FD5B52F0467F97}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_body_flatbed.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

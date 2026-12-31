@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.31 0.34 0.35 1
+ OpacityMap "{63CAA8B568D2D1E9}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_MedicalCentre_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{446F5CBF4B826608}Assets/Vehicles/Wheeled/Trailers/Data/Wreck_Burnt.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

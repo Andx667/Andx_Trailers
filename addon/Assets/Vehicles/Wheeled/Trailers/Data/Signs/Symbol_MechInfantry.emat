@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.31 0.34 0.35 1
+ OpacityMap "{CE08FAC54D58C469}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_MechInfantry_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

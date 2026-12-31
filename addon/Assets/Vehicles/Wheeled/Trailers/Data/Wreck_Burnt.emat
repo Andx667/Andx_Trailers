@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{9F07EBA009167C19}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_Wreck_BCR.edds"
+ NMOMap "{7E1EB6FAC01A6EF3}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_Paint_NMO.edds"
+}

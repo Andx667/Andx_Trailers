@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DF69D1B7346BAA03}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Signals_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

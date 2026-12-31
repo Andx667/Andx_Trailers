@@ -1,0 +1,23 @@
+GameProject {
+ ID "Andx_Trailers"
+ GUID "12FC47C098967964"
+ TITLE "Andx Trailers"
+ Dependencies {
+  "58D0FB3206B6F859" "59673B087BFF710C" "FF96AC6B3F21D326"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 : PC {
+   PlatformHardware PS5
+  }
+ }
+}

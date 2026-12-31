@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{CE08FAC54D58C469}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_MechInfantry_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Symbol_MechInfantry_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

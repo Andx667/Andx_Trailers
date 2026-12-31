@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D5A90B6C8D9FD222}Prefabs/Vehicles/Wheeled/Trailers/VehParts/Trailers_supply_stack_200.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

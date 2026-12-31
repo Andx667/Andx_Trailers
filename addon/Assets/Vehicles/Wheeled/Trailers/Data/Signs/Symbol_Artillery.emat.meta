@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{968993185AF1C38D}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Artillery.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{A042624BC8254536}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_Plate_Tape_BCR.edds"
+ NMOMap "{BD20158563C2F416}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_Plate_Tape_NMO.edds"
+}

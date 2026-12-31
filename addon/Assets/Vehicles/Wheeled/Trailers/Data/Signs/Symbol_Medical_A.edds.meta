@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{1BB1A47C23E62574}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Medical_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Symbol_Medical_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E052072027557659}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_O_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

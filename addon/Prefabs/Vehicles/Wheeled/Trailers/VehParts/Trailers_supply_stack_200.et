@@ -1,0 +1,13 @@
+GenericEntity : "{0527710F8BE6CB02}Prefabs/Props/Military/SupplyBox/SupplyStack/SupplyStack_Small_01/SupplyStack_Small_01_Vehicle_CanvasTruck.et" {
+ ID "D5A90B6C8D9FD222"
+ components {
+  SCR_ResourceComponent "{5D247A59598D71AE}" {
+   m_aContainers {
+    SCR_ResourceContainer "{5D3CDAE74F1A6127}" {
+     m_fResourceValueCurrent 200
+     m_fResourceValueMax 200
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{59F225D8E96150A0}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Battalion_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Echelon_Battalion_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

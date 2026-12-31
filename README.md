@@ -1,0 +1,27 @@
+# Andx Trailers
+
+Bundeswehr trailers for Arma Reforger, by [Andx](https://github.com/Andx667). They fit every truck whose mod uses the coupling of Andx Core: Andx' KAT1 and Andx' LKW 2t mil from version 2.0.0.
+
+| Trailer | Load |
+| --- | --- |
+| **Trailer 1.5 t, flatbed** | 400 supplies. Side boards and tailgate fold down |
+
+Back the truck up to the trailer and use **Couple trailer** at its drawbar. Support wheel and rear supports fold away by themselves. Lamps and brakes follow the truck.
+
+**Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB) and Andx Core.
+
+**Status:** in development, not released.
+
+## Quick start
+
+1. Install Arma Reforger and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game's Workshop. Put the repository `Andx_Core` next to this one.
+2. Run `python tools/workbench.py start`, then `python tools/workbench.py import` to build the resources.
+3. Place a trailer from `Prefabs/Vehicles/Wheeled/Trailers/` in the World Editor.
+
+[CLAUDE.md](CLAUDE.md) describes how models and prefabs are built, [the plan](model/PLAN.md) lists sizes, sources and estimates.
+
+## License
+
+[Arma Public License](LICENSE): non-commercial use in Arma games only, with attribution.
+
+A fan project, not affiliated with or endorsed by Bohemia Interactive, Mercedes-Benz, Daimler Truck, Kärcher or the Bundeswehr.

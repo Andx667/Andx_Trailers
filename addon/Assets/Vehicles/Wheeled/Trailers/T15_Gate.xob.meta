@@ -1,0 +1,86 @@
+MetaFileClass {
+ Name "{11ABC24389F8D9B2}Assets/Vehicles/Wheeled/Trailers/T15_Gate.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "T15_Gate.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{5799121675A98873}" {
+     SourceMaterial "Paint_T15Bed"
+     AssignedMaterial "{6A76901D96068644}Assets/Vehicles/Wheeled/Trailers/Data/Paint_T15Bed.emat"
+    }
+    MaterialAssignClass "{51DE2AA28DA30678}" {
+     SourceMaterial "Parts_T15Bed"
+     AssignedMaterial "{1941A6E4E9E97016}Assets/Vehicles/Wheeled/Trailers/Data/Parts_T15Bed.emat"
+    }
+    MaterialAssignClass "{3E0345488DBDB6E6}" {
+     SourceMaterial "Sign_Echelon"
+     AssignedMaterial "{D7AC91DABABC4A74}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Company.emat"
+    }
+    MaterialAssignClass "{EE3B392126C077F4}" {
+     SourceMaterial "Sign_Left1"
+     AssignedMaterial "{CAC7C84798825A4B}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{2E7186AF95135A47}" {
+     SourceMaterial "Sign_Left2"
+     AssignedMaterial "{66FE867069DB0329}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_2.emat"
+    }
+    MaterialAssignClass "{8B3AED6C3010E353}" {
+     SourceMaterial "Sign_Right1"
+     AssignedMaterial "{CAC7C84798825A4B}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{018C337BD08D06A6}" {
+     SourceMaterial "Sign_Right2"
+     AssignedMaterial "{CAC7C84798825A4B}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{7284D5DD2FB10C7D}" {
+     SourceMaterial "Sign_Right3"
+     AssignedMaterial "{CAC7C84798825A4B}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{1A445F99853ED021}" {
+     SourceMaterial "Sign_Symbol"
+     AssignedMaterial "{22C3B2D73E3D0D60}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Supply.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Leaf_0 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_0 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{55EECCE26FC61DA1}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{ADE9E8E47AE2FBF4}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{85F907271C53AD00}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{A515491D3E13EC08}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{C3F41D44747A146E}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

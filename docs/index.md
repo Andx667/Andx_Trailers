@@ -1,0 +1,19 @@
+# Andx Trailers
+
+![Trailer 1.5 t behind an LKW 2t mil](images/hero.jpg)
+
+Bundeswehr trailers for **Arma Reforger**. They fit every truck with the coupling of Andx Core: Andx' KAT1 and Andx' LKW 2t mil from version 2.0.0.
+
+[Using a trailer](using.md){ .md-button .md-button--primary }
+
+| Trailer | Load | Weight |
+| --- | --- | --- |
+| **Trailer 1.5 t, flatbed** | 400 supplies | 2.4 t |
+
+## Install
+
+Find **Andx Trailers** in the Workshop of the game. It needs the **Bundeswehr Mod** (about 4 GB) and the small **Andx Core**; the game downloads both with it. You also need a truck that can pull a trailer.
+
+!!! note "Not released yet"
+
+    The mod is in development. These steps work once it is on the Workshop.

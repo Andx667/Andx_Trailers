@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{CBE11C78A74CD5F7}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_7_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Sign_7_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

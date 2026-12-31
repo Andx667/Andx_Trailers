@@ -1,0 +1,29 @@
+Bundeswehr trailers for Arma Reforger. They fit every truck with the coupling of Andx Core: Andx' KAT1 and Andx' LKW 2t mil from version 2.0.0.
+
+This mod was made with major contributions from AI. See "Made with AI" below.
+
+TRAILERS (all in Flecktarn)
+- Trailer 1.5 t, flatbed: 400 supplies, side boards and tailgate fold down
+
+ON THE ROAD
+- Back up, use "Couple trailer" at the drawbar, drive off
+- Support wheel and rear supports fold away by themselves
+- Lamps, indicators and brakes follow the truck
+
+FOR GAME MASTERS AND MISSION MAKERS
+The trailers are in the vehicle list of the Bundeswehr. Prefabs: folder Prefabs/Vehicles/Wheeled/Trailers. Number plate and tactical sign can be set for each trailer.
+Conflict: vehicle depots offer the trailer when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
+
+REQUIRED MODS
+Bundeswehr Mod (about 4 GB) and Andx Core. This mod brings no truck.
+
+MADE WITH AI
+Most of this mod was made by an AI, Claude by Anthropic: the 3D models, the textures, the scripts and the texts. It built the models from scratch, following reference photos of the real trailers. Andx directed the work and made the decisions.
+
+THANKS TO THE BUNDESWEHR MOD
+Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the trailers their faction. This mod contains none of its files.
+
+CREDITS
+Project by Andx. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Supplies, sounds and effects come from Arma Reforger.
+
+Fan project, not affiliated with or endorsed by the BWmod team, Bohemia Interactive, Mercedes-Benz, Daimler Truck, Kärcher or the Bundeswehr.

@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{213C4428EFE61A02}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_T15Bed_MCR.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_T15Bed_MCR.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

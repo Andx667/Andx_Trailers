@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "DF7676280265A44C"
+ components {
+  MeshObject "{7A6D043D2A3ED4DB}" {
+   Object "{92F12EE2F999BC88}Assets/Vehicles/Wheeled/Trailers/T15_Warning.xob"
+  }
+  Hierarchy "{0410A8437A67F783}" {
+  }
+  RigidBody "{378544CB97B35390}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_TrailersPartComponent "{383C14A260C4552D}" {
+  }
+ }
+}

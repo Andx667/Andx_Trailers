@@ -1,0 +1,15 @@
+# reference photos stay on this machine, only their sources are in git
+model/refs/*/
+# made by the scripts or by Workbench
+model/export/
+model/renders/
+*.blend
+*.blend1
+__pycache__/
+resourceDatabase.rdb
+*.xob
+*.txo
+*.edds
+site/
+# but the wheel is a source
+!model/parts/*.blend

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A65E12CFF0A1F136}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Artillery_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

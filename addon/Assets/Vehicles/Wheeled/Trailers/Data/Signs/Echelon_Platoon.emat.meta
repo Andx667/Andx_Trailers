@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ECDCD7992B1B3A46}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Platoon.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
