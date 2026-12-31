@@ -1,6 +1,6 @@
 """Export of the trailer 1.5 t for the game: chassis with skeleton, body, boards, warning boards, lamps, wrecks. Uses game_export.py.
 Run after t15.py: blender -b --factory-startup model/t15.blend -P model/export_t15.py   -> export/t15_export.blend, bake that one next (-- t15).
-The rest pose is the one on the road: support wheel wound in and folded back along the drawbar, rear supports up. The signal of the coupling script turns them down. v_wheel_l02 and r02 are small rollers at the support wheel that nobody sees: the engine wants something to stand on"""
+The rest pose is the one on the road: support wheel wound in and folded back along the drawbar, rear supports up. The signal of the coupling script turns them down. v_wheel_l02 and r02 are small rollers at the support wheel that nobody sees: the engine wants something to stand on. l03 and r03 hang in the air at the rear supports and catch the trailer on a slope"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from game_export import *
 from bodies import FLAPS
@@ -17,7 +17,8 @@ for n in MESH:
     if n.startswith('Support_'): MESH[n].transform(BACK @ T((0, 0, LIFT * bool(re.match(OUT, n)))))
     if re.match(r'Leg_(?!Sleeve)', n): MESH[n].transform(T((0, 0, UP)))
 BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_support', 'v_body', FORE), *((f'v_support_{n}', 'v_support', BACK @ T((P['support'].x, P['support'].y, z))) for n, z in (('crank', 1.155), ('wheel', .30))), ('v_legs', 'v_body', T(P['legs']))] + [('v_' + n, 'v_body', T(P[n])) for n in ('warning', 'board_l', 'board_r', 'board_rear')] + [('v_' + n, 'v_body', T(p)) for n, p in FLAPS.items()]      # flaps of all bodies hang on the chassis: only its bones move
-for i, y, r, x in ((1, WY, RADIUS, TX), (2, P['support'].y, SKID, .36)):
+FEET = (round(P['legs'].y, 3), SKID + .16)      # rollers for the two rear supports: 11 cm above the ground with the spring let out by 5, 3 to 4 of them left behind the higher KAT1
+for i, y, r, x in ((1, WY, RADIUS, TX), (2, P['support'].y, SKID, .36), (3, *FEET, .80)):
     for s, side in ((-1, 'l'), (1, 'r')): m = T((s * x, y, r)); BONES += [(f'v_suspension_{side}0{i}', 'v_body', m), (f'v_wheel_{side}0{i}', f'v_suspension_{side}0{i}', m)]
 bone = lambda n: 'v_support_crank' if n == 'Support_Crank' else 'v_support_wheel' if re.match(OUT, n) else 'v_support' if n.startswith('Support_') else 'v_legs' if re.match(r'Leg_(?!Sleeve)', n) else 'v_body'
 by = {}; [by.setdefault(part(n), []).append(n) for n in MESH]
@@ -84,6 +85,6 @@ for name, k in ((K + 'Wreck', ('chassis', 'wheel')), (K + 'Body_Flatbed_Wreck', 
         for n, (x, y, z) in {**SOLID, 'Axle': ((-1.08, 1.08), (WY - .25, WY + .25), (-d, rim * 2 - d))}.items(): cube('UCX_' + n, x, y, (z[0] + d, z[1] + d), C, 'Vehicle'); cube('UCX_FG_' + n, x, y, (z[0] + d, z[1] + d), C, 'FireGeo')
     save(C)
 v3 = lambda v: [round(q, 4) for q in v]
-MAN['t15'] = {'eye': v3(P['eye']), 'support': v3(P['support']), 'skid': SKID, 'track': TX, 'axle': WY, 'radius': RADIUS, 'floor': round(floor, 3), 'rear': round(by_[0], 3), 'up': UP, 'fold': FOLD, 'lift': LIFT, 'wreck': [round(d, 4), 1.2]}
+MAN['t15'] = {'eye': v3(P['eye']), 'support': v3(P['support']), 'skid': SKID, 'feet': FEET, 'track': TX, 'axle': WY, 'radius': RADIUS, 'floor': round(floor, 3), 'rear': round(by_[0], 3), 'up': UP, 'fold': FOLD, 'lift': LIFT, 'wreck': [round(d, 4), 1.2]}
 MAN['lift'] = {K + 'Wheel': RADIUS, **{K + n: round(P[p].z, 4) for p, n in LEAVES.items()}}; MAN['places'] = {K + n: v3(P[p]) for p, n in LEAVES.items()}
 manifest.merge(MAN, ('lift', 'places')); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'export', 't15_export.blend'), compress=False); print('EXPORT DONE')
