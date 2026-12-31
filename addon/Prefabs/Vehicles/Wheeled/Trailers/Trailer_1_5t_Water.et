@@ -135,7 +135,15 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       Ratio 1
       Strength 0
       Output0 "Diff_01"
-      Output1 "Diff_02"
+      Output1 "Diff_Rear"
+     }
+     Differential Diff_Rear {
+      Parent "Diff_Centre"
+      Type LSD
+      Ratio 1
+      Strength 0
+      Output0 "Diff_02"
+      Output1 "Diff_03"
      }
     }
     Gearbox Gearbox Gearbox {
@@ -187,7 +195,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       TorqueShare 0
       HasHandbrake 0
       Differential Differential Diff_02 {
-       Parent "Diff_Centre"
+       Parent "Diff_Rear"
        Type LSD
        Ratio 1
        Strength 0
@@ -198,11 +206,11 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       }
       Suspension Suspension "{0FD268601D6E468F}" {
        MaxSteeringAngle 0
-       SpringRate 23
-       CompressionDamper 1000
-       RelaxationDamper 1300
+       SpringRate 60
+       CompressionDamper 1500
+       RelaxationDamper 2000
        MaxTravelUp 0.12
-       MaxTravelDown 0.05
+       MaxTravelDown 0.0195
       }
       Wheel Wheel "{E437BD624EF7858E}" {
        Parent "Diff_02"
@@ -221,6 +229,47 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
        }
        WheelPosition Wheel_R02 {
         PivotID "v_wheel_r02"
+       }
+      }
+     }
+     Axle "{20215F056C5FF47D}" {
+      TorqueShare 0
+      HasHandbrake 0
+      Differential Differential Diff_03 {
+       Parent "Diff_Rear"
+       Type LSD
+       Ratio 1
+       Strength 0
+       Output0 "Wheel_L03"
+       Output1 "Wheel_R03"
+      }
+      Steering Steering "{41A67CC55EB28ED0}" : "{2D65BD5AB26950B0}Prefabs/Vehicles/Core/Configs/Steering/Steering_NonSteeringAxle.conf" {
+      }
+      Suspension Suspension "{622A44BF02BC27D9}" {
+       MaxSteeringAngle 0
+       SpringRate 82
+       CompressionDamper 1500
+       RelaxationDamper 2000
+       MaxTravelUp 0.12
+       MaxTravelDown 0.05
+      }
+      Wheel Wheel "{2A73C69CAB7B9B0E}" {
+       Parent "Diff_03"
+       Radius 0.112
+       Mass 10
+       BrakeTorque 0
+      }
+      Tyre Tyre "{6959C0AC1A6DD958}" : "{753E4702500A4043}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Truck_Offroad.conf" {
+      }
+      Swaybar Swaybar "{E25C3B27A4943C29}" {
+       Stiffness 0
+      }
+      WheelPositions {
+       WheelPosition Wheel_L03 {
+        PivotID "v_wheel_l03"
+       }
+       WheelPosition Wheel_R03 {
+        PivotID "v_wheel_r03"
        }
       }
      }

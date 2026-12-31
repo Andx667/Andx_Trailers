@@ -233,7 +233,7 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
     """main: prefab of the body, None if it belongs to the chassis; parts: moving parts from T_PARTS (or their prefabs) and their bones; on: the chassis"""
     TR = on.data; eye, support = TR["eye"], TR["support"]; ahead = on.com[1] - TR["axle"]
     nose = mass * 9.81 * ahead / (support[1] - TR["axle"]); side = (mass * 9.81 - nose) / 2      # load of the support wheel and of each wheel, N
-    feet = TR.get("feet")      # rollers in the air at the rear, for ground supports: a trailer standing alone on a slope sinks onto them instead of tipping over backwards
+    feet = TR.get("feet")      # rollers in the air at the rear, for ground supports: a trailer standing alone on a slope sinks onto them instead of tipping over backwards. The heavier it is, the stiffer their spring
     split = nl + indent('''Differential Diff_Rear {
  Parent "Diff_Centre"
  Type LSD
@@ -243,7 +243,7 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
  Output1 "Diff_03"
 }''', 5) if feet else ""
     front, drop = (60, round(nose / 2 / 60000, 4)) if feet else (round(nose / 2 / 0.05 / 1000), 0.05)      # spring of the support wheel, kN/m, and how far it sinks on level ground
-    rear = nl + indent(trailer_axle(2, TR["skid"], 10, 60, (1500, 2000), (0.12, 0.05), 0, "Diff_Rear"), 5) if feet else ""
+    rear = nl + indent(trailer_axle(2, TR["skid"], 10, round(mass / 40), (1500, 2000), (0.12, 0.05), 0, "Diff_Rear"), 5) if feet else ""
     hold = [f'''EntitySlotInfo {n} {{
  PivotID "{b}"
  MergePhysics 1

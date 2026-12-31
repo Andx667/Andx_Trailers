@@ -74,6 +74,6 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 - Pillow: `font.getbbox()` counts the space before a character, cut to the ink before measuring or fitting its width.
 - An export that stops says so without the word Error (`material ... has no swatch`): look for `EXPORT DONE`. Two calls of `mat()` with one name make two materials.
 - `hull()` joins points closer than 5 cm: a collider of a thin sloped plate needs 6 cm, or it comes out flat and the engine drops it.
-- Park every new trailer on a slope as well: with the centre of mass 0.1 m ahead of the axle it tips over backwards from 6 degrees. `feet` in the manifest gives it rollers in the air at the rear, which stand for the ground supports (field kitchen). The 1.5 t trailer has none yet and tips from about 13 degrees.
+- Park every new trailer on a slope as well: with the centre of mass 0.1 m ahead of the axle it tips over backwards from 6 degrees. `feet` in the manifest gives it rollers in the air at the rear, which stand for the ground supports (`v_wheel_l03` and `r03`, on both chassis). They must stay clear of the road behind the KAT1, whose coupling sits 20 cm higher. Look at a spot before testing on it: among trees a trailer hangs on a trunk and reads like one that tipped over.
 - `spawn` deletes the vehicle before it unless the fifth word is `keep`.
 - A soldier on the bed walks over a closed board, on the LKW as well: a trait of the game. Whether a board has a collider shows `trace`, not walking.
