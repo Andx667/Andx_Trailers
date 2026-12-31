@@ -34,14 +34,23 @@ Photos 305 to 332. Model and opening flaps only, it pumps nothing yet (Andx). Al
 
 **Tested** (31 December 2026): Workbench: each flap, warning boards with the rear flap, flaps closing by themselves when driving off, wreck, tape. Behind the LKW 2t mil (36 km/h) and the KAT1 7 t (46 km/h), straight, both bends, braking and reverse: eye and coupling at most 4 mm apart, no script errors. Saving: tape, warning boards and paint come back, flaps closed. Local server with one client: every flap, tape and warning boards the same on both sides before and after driving, eye off by at most 68 mm in 95 % of the time and 218 mm for a moment on the client, 40 mm on the server. Not tested: buying it at a depot, several players.
 
+### Generator 30 kW, second generation
+Photos 63 to 118. Model with opening flaps and doors only, like the fuel pump. All of it is plain green.
+
+Data from its plates (63, 69): 2.28 x 1.50 x 1.385 m, 1,790 kg without trailer, centre of mass 1.14 m from the rear edge (plate partly worn), 0.73 m from the left, 0.50 m above the platform. 400/230 V, 50 Hz, diesel, 9.8 l/h.
+
+**Measured:** along the side in photo 112 (length and height from the plate give the scale, the platform checks it), across in 88, 74 and 115: rear edge 10 mm before that of the platform, base 0.36 m high, flaps 1.41 x 0.83 m, doors, windows, socket panel, silencer.
+
+**Estimates:** everything inside the hood (places and sizes by eye from 81, 86, 90, 92, 93), depth of cabinet and shelves, back of the instrument panels, how the racks of the jerrycans stand on the drawbar, angles (flaps 78, doors 105 degrees), depot price 120, mass in the game 3,250 kg (chassis 1,300, generator 1,790, eight cans 160). Number Y-51 6446. Tables and instruments carry lines instead of text. Doors start 7 cm higher than in photo 88, so that they pass the warning boards.
+
+**Left out:** the plate that stands out at the rear corner of the base (71, 90), the hood sliding forward on its rollers (72), the exhaust hose hanging down while it runs (106, 108 to 113), the maker's sign.
+
+**Tested** (31 December 2026): Workbench: both flaps and both doors, also with the warning boards up, all closing by themselves when driving off, inside hidden once shut, wreck. Behind the LKW 2t mil and the KAT1 7 t, straight, both bends, braking and reverse: eye and coupling at most 4 mm apart, no script errors. Saving: tape, warning boards and paint come back, flaps and doors closed. Local server with one client: flaps, doors and tape the same on both sides before and after driving, eye off by at most 17 mm in 95 % of the time and 96 mm for a moment on the client, 41 mm on the server. Not tested: buying it at a depot, several players.
+
 ### Versions to come
 Same chassis, photos in `refs/ulrich_anh127`.
 
-1. **Generator 30 kW, second generation** (63 to 118)
-    - Data from its plates (63, 69): 2.28 x 1.50 x 1.385 m, 1,790 kg without trailer, centre of mass 1.14 m from the rear edge (plate partly worn), 0.73 m from the left, 0.50 m above the platform. 400/230 V, 50 Hz, diesel, 9.8 l/h
-    - To open: a large flap on each long side, hinged at the top (80, 81, 84 to 90, 98 to 101), doors at the rear with a window before the instruments (82, 83). Behind them engine and tool box (92, 93)
-    - Below the hood an open shelf with silencer, exhaust hose and earth rods (70, 71, 83, 91, 117). While it runs the hose hangs down at the rear (106, 108 to 113). Two racks with four jerrycans each at the front (94 to 97)
-2. **Water, 1200 l** (333 to 345)
+1. **Water, 1200 l** (333 to 345)
     - The only one with camouflage on the body: lying round tank with dome and lid that opens upwards, long low locker at the front, locker with two doors at the rear, white stripe along the tank. Scheme of the body on photo 334
     - Rear locker open (337 to 340): hand pump, valves, hoses, couplings; its doors open to the sides
     - Gross weight 3.5 t, tank insulated and heated: only from adverts of dealers, no data sheet found. Sizes have to be measured in the photos

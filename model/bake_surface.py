@@ -1,5 +1,5 @@
 """Gives every part its own place on a sheet (second UV set) and bakes edges, recesses and rounded normals. After the KAT1's script of the same name.
-Sheets: chassis with wheel (T15), flatbed with boards (T15Bed), fuel pump (KPA) and what is inside it (KPAIn). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
+Sheets: chassis with wheel (T15), flatbed with boards (T15Bed), fuel pump (KPA) and what is inside it (KPAIn), generator the same (GEN, GENIn). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
 Run after the export: blender -b export/t15_export.blend -P bake_surface.py -- t15   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. Close Workbench first, it takes the graphics memory"""
 import bpy, bmesh, json, math, os, re, subprocess, sys, time
 import numpy as np
@@ -12,7 +12,7 @@ say = lambda *a: print('SURF %5.1f s' % (time.time() - t0), *a, flush=True)
 SHEETS = [s for q, _ in manifest.GROUPS.values() for s in q]; LODS = {}; GROUP = manifest.asked(sys.argv)
 if GROUP: SHEETS = manifest.sheets_of(GROUP, SHEETS)
 for o in O:
-    m = re.match(r'((?:T[^_]+|KPA)_(?!Light|\w*Wreck)\w+)_LOD(\d)$', o.name)
+    m = re.match(r'((?:T[^_]+|KPA|GEN)_(?!Light|\w*Wreck)\w+)_LOD(\d)$', o.name)
     if o.type == 'MESH' and m and (not GROUP or manifest.group_of(m[1]) == GROUP): LODS.setdefault(m[1], {})[int(m[2])] = o
 BASE = {n: d[0] for n, d in LODS.items()}; LIFT = manifest.read()['lift']
 PICTURE = ('Glass', 'Dials', 'Emblem', 'Net', 'Number_Plate', 'Plate_Digit', 'Sign_', 'Radio', 'Stencil')      # not on the sheets

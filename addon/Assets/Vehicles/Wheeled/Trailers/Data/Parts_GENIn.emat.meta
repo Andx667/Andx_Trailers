@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{73182D8F7A2B97BE}Assets/Vehicles/Wheeled/Trailers/Data/Parts_GENIn.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

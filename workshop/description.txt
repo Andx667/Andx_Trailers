@@ -6,6 +6,7 @@ TRAILERS
 - Trailer 1.5 t, flatbed, in Flecktarn: 400 supplies, side boards and tailgate fold down
 - Its canvas is put up and taken down by the players, camouflaged or olive, rear flap rolls up
 - Trailer 1.5 t, fuel pump, in green: four flaps open to show pipes, gauges and engine. Only a model so far, it refuels nothing
+- Trailer 1.5 t, generator 30 kW, in green: two flaps open to the engine, two doors to the instruments. Only a model so far, it makes no power
 
 ON THE ROAD
 - Back up, use "Couple trailer" at the drawbar, drive off

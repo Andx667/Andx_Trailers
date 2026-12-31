@@ -1,0 +1,23 @@
+MetaFileClass {
+ Name "{6D2A9264C4F5F834}UI/Textures/EditorPreviews/Trailers/Trailer_1_5t_Generator.edds"
+ Configurations {
+  TIFFResourceClass PC : "{865CD89AB649BDB4}Configs/System/ResourceTypes/PC/TextureEntityPreview.conf" {
+   SourceFile "Trailer_1_5t_Generator.tif"
+  }
+  TIFFResourceClass XBOX_ONE : "{695C2F012C2F4577}Configs/System/ResourceTypes/XBOX_ONE/TextureEntityPreview.conf" {
+   SourceFile "Trailer_1_5t_Generator.tif"
+  }
+  TIFFResourceClass XBOX_SERIES : "{95AF36FCAEB55435}Configs/System/ResourceTypes/XBOX_SERIES/TextureEntityPreview.conf" {
+   SourceFile "Trailer_1_5t_Generator.tif"
+  }
+  TIFFResourceClass PS4 : "{6A6C8AB20CB27BA5}Configs/System/ResourceTypes/PS4/TextureEntityPreview.conf" {
+   SourceFile "Trailer_1_5t_Generator.tif"
+  }
+  TIFFResourceClass PS5 : "{59E8F4BEF772ED8F}Configs/System/ResourceTypes/PS5/TextureEntityPreview.conf" {
+   SourceFile "Trailer_1_5t_Generator.tif"
+  }
+  TIFFResourceClass HEADLESS : "{EFB15B79EE1CA4D1}Configs/System/ResourceTypes/HEADLESS/TextureEntityPreview.conf" {
+   SourceFile "Trailer_1_5t_Generator.tif"
+  }
+ }
+}

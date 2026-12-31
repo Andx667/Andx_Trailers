@@ -1,6 +1,6 @@
 """Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
 Before: a Workbench with this addon and a mod that brings the truck (an empty addon of your own that depends on both, its profile in REFORGER_PROFILE), no other Workbench, a World Editor window as wide as possible, at least 1400 pixels. Then: tool open worlds/GameMaster/GM_Arland.ent, tool play.
-Run: python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump]      without names: all.
+Run: python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump] [generator]      without names: all.
 After previews: tools/build_addon.py and import .edds. In every picture with a truck the trailer stands straight behind it"""
 import math
 import re
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import workbench as wb
 
 FOLDER = "Prefabs/Vehicles/Wheeled/Trailers/"
-TRAILERS = ["Trailer_1_5t_Flatbed", "Trailer_1_5t_FuelPump"]
+TRAILERS = ["Trailer_1_5t_Flatbed", "Trailer_1_5t_FuelPump", "Trailer_1_5t_Generator"]
 TRUCK, PIN = "Prefabs/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Troops.et", 6.015      # LKW 2t mil, distance of the two origins when coupled
 X, Z, YAW = 2960, 1640, 200
 DOCS, SHOP = wb.ROOT.parent / "docs/images", wb.ROOT.parent / "workshop"
@@ -109,7 +109,7 @@ def previews():
         shot(name, LOOK, 800, 600).save(folder / f"{name}.tif", compression="tiff_lzw")
 
 
-SIDE = "9.2 3.3 9.6 0 1.1 3.5 37"
+SIDE = "9.2 3.3 9.6 0 1.1 3.5 41.4"
 
 
 def thumbnail():
@@ -146,7 +146,15 @@ def pump():
     t("user", "-14 0 -25", 1); guide("pump-open", "-4.0 2.1 3.4 0 1.7 0 42", "07"); guide("pump-engine", "2.9 2.2 -3.4 0 1.75 -.3 42")
 
 
-ALL = (previews, thumbnail, behind, details, canvas, pump)
+def generator():
+    train(TRAILERS[2]); guide("generator", SIDE, "08")
+    trailer(TRAILERS[2])
+    for leaf, place in (("left flap", "-1.9 0 0"), ("right flap", "1.9 0 0"), ("left door", "-0.6 0 -2.6"), ("right door", "0.6 0 -2.6")):
+        t("user", place, 1); act(f"Open {leaf}")
+    t("user", "-14 0 -25", 1); guide("generator-engine", "3.4 2.3 1.6 0 1.75 -.2 42", "09"); guide("generator-panel", "1.0 2.1 -4.4 0 1.65 -.8 40")
+
+
+ALL = (previews, thumbnail, behind, details, canvas, pump, generator)
 if __name__ == "__main__":
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:

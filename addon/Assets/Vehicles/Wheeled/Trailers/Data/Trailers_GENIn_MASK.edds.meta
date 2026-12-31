@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{9B889ED2257A50F3}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_GENIn_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_GENIn_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

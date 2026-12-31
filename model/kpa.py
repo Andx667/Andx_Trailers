@@ -6,13 +6,10 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 from closeup import *
 from bodies import KPA
-CHROME = mat('Chrome', (.5, .5, .5), .3); ALU = mat('Alu', (.42, .43, .43), .5); BRASS = mat('Brass', (.17, .13, .06), .45); LABEL = mat('Label_White', (.70, .70, .68), .5); GREY = mat('Cooler_Grey', (.20, .22, .23), .55); OLIVE = mat('Kit_Olive', (.075, .080, .044), .6); LINING = mat('Case_Beige', (.36, .295, .20), .45)
+CHROME = mat('Chrome', (.5, .5, .5), .3); BRASS = mat('Brass', (.17, .13, .06), .45); GREY = mat('Cooler_Grey', (.20, .22, .23), .55); OLIVE = mat('Kit_Olive', (.075, .080, .044), .6); LINING = mat('Case_Beige', (.36, .295, .20), .45)
 YELLOW = mat('Warn_Yellow', (.80, .42, .01), .4); SRED = mat('Signal_Red', (.55, .05, .014), .4); BLUE = mat('Tape_Blue', (.01, .16, .5), .45); GUN = mat('Gun_Black', (.019, .0195, .021), .74)
 HX, Y0, Y1, Z0, Z1 = 1.128, -1.418, 1.028, 1.42, 2.335      # outer faces, top of the base frame, lower edge of the roof
 IX, WALL = HX - .075, -.455      # inside of the posts; wall between pump and engine
-cyl = lambda c, d, r, l, n=28, e=.004: turned([(r - e, 0), (r, e), (r, l - e), (r - e, l)], c, d, n)
-flange = lambda c, d, r, t=.018, n=32: turned([(r - .003, 0), (r, .003), (r, t - .003), (r - .003, t)], c, d, n)
-around = lambda c, d, r, n, h=0: [(V(c) + V(d).normalized() * h + V(d).to_track_quat('Z', 'Y') @ V((r * math.cos(2 * math.pi * (i + .5) / n), r * math.sin(2 * math.pi * (i + .5) / n), 0)), d) for i in range(n)]
 since = names()
 # ---- base frame: channels all round, hollow side outwards, with gussets; floor [329, 325, 318]
 zc, h_, d_ = 1.332, .176, .062
@@ -40,12 +37,6 @@ many('Silencer_Pipe', [cyl((.02, -.36, 2.462), -Y, .034, .05, 20), pipe(bend([(.
 blocks('Wall', [((-IX - .02, IX + .02), (WALL - .004, WALL + .004), (1.275, Z1 - .02))], GREEN, None, .001); blocks('Wall_Edges', [(tuple(sorted((s * (IX - .012), s * (HX - .004)))), (WALL - .028, WALL + .028), (Z0, Z1 - .03)) for s in (-1, 1)], GREEN, None, .003)
 CX, CY = (-HX + .012, -.34), (-.905, WALL - .028); blocks('Cupboard', [(CX, CY, (Z0 - .01, Z1 - .05))], GREEN, None, .004); prism('Cupboard_Door', rect((CY[0] + .025, CY[1] - .020), (Z0 + .020, Z1 - .075), .012), 'x', -HX + .004, -HX + .013, GREEN, .002)
 many('Cupboard_Hinges', [pipe([(-HX + .004, CY[0] + .020, z), (-HX + .004, CY[0] + .020, z + .06)], .006, 8) for z in (1.52, 1.86, 2.14)] + [turned([(.018, 0), (.018, .004), (.012, .008), (.004, .009)], (-HX + .004, CY[1] - .045, 1.93), -X, 18)], DARK, .1)
-def plate(name, c, right, w, h, rows, seed=0):
-    """white plate with printed lines"""
-    right = V(right); out = right.cross(Z); c = V(c); at = lambda u, z, o: c + right * u + Z * z + out * o
-    q = lambda u0, u1, z0, z1, o: ([at(u0, z0, o), at(u1, z0, o), at(u1, z1, o), at(u0, z1, o)], [(0, 1, 2, 3)])
-    many(name, [q(-w / 2, w / 2, -h / 2, h / 2, .0022)], LABEL, .2, look=out); many(name + '_Back', [([at(u, z, o) for o in (0, .002) for u, z in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))], [(4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])], ALU, .2)
-    p = h * .86 / rows; many(name + '_Print', [q(-w * .42, -w * .42 + w * .84 * (.55 + .45 * abs(math.sin(i * 2.4 + seed))), h * .43 - (i + .75) * p, h * .43 - (i + .75) * p + p * .42, .0030) for i in range(rows)], DARK, .06, look=out)
 plate('Label_Use', (-HX + .003, -.690, 1.80), -Y, .150, .260, 16)
 for i, (z, h) in enumerate(((2.02, .115), (1.905, .05), (1.825, .06))): plate(f'Label_Wall_{i}', (.86, WALL - .005, z), X, .150, h, max(3, int(h / .018)), i)
 blocks('Engine_Partition', [((-.135, -.125), (-1.00, WALL - .03), (1.275, Z1 - .04)), ((-.150, -.110), (-1.010, -.996), (1.275, Z1 - .04))], GREEN, None, .002)

@@ -2,4 +2,5 @@
 - Trailer 1.5 t, flatbed: 400 supplies, side boards and tailgate fold down, lamps and brakes follow the truck. For every truck with the coupling of Andx Core, such as Andx' KAT1 and LKW 2t mil from 2.0.0
 - Canvas for the flatbed: players put it up or take it down, camouflaged or olive, rear flap rolls up
 - Trailer 1.5 t, fuel pump: the KPA 800 with four opening flaps, without a function so far
+- Trailer 1.5 t, generator 30 kW: second generation, with two flaps, two doors and eight jerrycans, without a function so far
 - Red and yellow warning boards at the rear for every trailer, off at the start, switched by the Game Master or in the World Editor
