@@ -9,7 +9,7 @@ me = bpy.data.meshes.new('Ground'); me.from_pydata([(-30, -30, 0), (30, -30, 0),
 cam = bpy.data.objects.new('Cam', bpy.data.cameras.new('Cam')); sc.collection.objects.link(cam); sc.camera = cam
 for o in list(bpy.data.objects):      # the left wheel
     if 'coarse' in o: o.hide_render = True
-    elif o.get('part') == 'wheel': q = o.copy(); q.matrix_world = Matrix.Rotation(math.pi, 4, 'Z'); sc.collection.objects.link(q)
+    elif o.get('part') == 'wheel': q = o.copy(); a = Matrix.Translation((0, bpy.data.objects['P_axle'].location.y, 0)); q.matrix_world = a @ Matrix.Rotation(math.pi, 4, 'Z') @ a.inverted(); sc.collection.objects.link(q)
 for e in ('BLENDER_EEVEE', 'BLENDER_EEVEE_NEXT'):
     try: sc.render.engine = e; break
     except TypeError: pass

@@ -56,6 +56,8 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 **Wheel:** `model/parts/wheel.blend`, saved once from the LKW 2t mil with `save_wheel.py`: same tyre.
 
 ## Lessons
+- Check a measured place in several photos, best in cameras solved together: the axle, taken from one photo, was 0.16 m too far forward on three trailers.
+- A bent sheet as one thin polygon is split into wrong triangles and closes the whole opening: build it piece by piece (mudguards).
 - Faces that lie alone have no inside: `many(..., look=direction)` tells which way they look, or half of them are black in the game.
 - A trailer without a driver's seat crashes the engine: it has one that Andx Core locks. Without a crew animation graph the same.
 - Keep the two axles with the IDs of the base prefab, new ones are added to them.

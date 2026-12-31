@@ -10,14 +10,14 @@ for n, me in MESH.items():      # sheets and camouflage: only the body and the b
     for i, m in enumerate(list(me.materials)):
         k = ('Paint' if s == 'T15Bed' or n.startswith('Locker') else 'Plain') if m.name == 'Paint_Green' else m.name
         if not PICTURE.match(k): me.materials[i] = material(f'{k}@{s}')
-(tx0, tx1), _, (z0, z1) = bb('Tyre_R1'); TX, RADIUS = round((tx0 + tx1) / 2, 3), .51; SKID = .112; UP = .36; YAW = -20.2; FOLD = 86; LIFT = .10
+(tx0, tx1), _, (z0, z1) = bb('Tyre_R1'); TX, RADIUS = round((tx0 + tx1) / 2, 3), .51; WY = P['axle'].y; SKID = .112; UP = .36; YAW = -20.2; FOLD = 86; LIFT = .10
 OUT = r'Support_(Inner|Fork|Yoke|Tyre|Rim|Axle)'      # wound out of the tube by the crank, wound in on the road
 FORE = T(P['support']) @ Matrix.Rotation(math.radians(YAW), 4, 'Z'); BACK = FORE @ Matrix.Rotation(math.radians(-FOLD), 4, 'X') @ FORE.inverted()
 for n in MESH:
     if n.startswith('Support_'): MESH[n].transform(BACK @ T((0, 0, LIFT * bool(re.match(OUT, n)))))
     if re.match(r'Leg_(?!Sleeve)', n): MESH[n].transform(T((0, 0, UP)))
 BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_support', 'v_body', FORE), *((f'v_support_{n}', 'v_support', BACK @ T((P['support'].x, P['support'].y, z))) for n, z in (('crank', 1.155), ('wheel', .30))), ('v_legs', 'v_body', T(P['legs']))] + [('v_' + n, 'v_body', T(P[n])) for n in ('warning', 'board_l', 'board_r', 'board_rear')] + [('v_' + n, 'v_body', T(p)) for n, p in FLAPS.items()]      # flaps of all bodies hang on the chassis: only its bones move
-for i, y, r, x in ((1, 0, RADIUS, TX), (2, P['support'].y, SKID, .36)):
+for i, y, r, x in ((1, WY, RADIUS, TX), (2, P['support'].y, SKID, .36)):
     for s, side in ((-1, 'l'), (1, 'r')): m = T((s * x, y, r)); BONES += [(f'v_suspension_{side}0{i}', 'v_body', m), (f'v_wheel_{side}0{i}', f'v_suspension_{side}0{i}', m)]
 bone = lambda n: 'v_support_crank' if n == 'Support_Crank' else 'v_support_wheel' if re.match(OUT, n) else 'v_support' if n.startswith('Support_') else 'v_legs' if re.match(r'Leg_(?!Sleeve)', n) else 'v_body'
 by = {}; [by.setdefault(part(n), []).append(n) for n in MESH]
@@ -29,13 +29,13 @@ SOLID = {'Frame': ((-1.16, 1.16), (-1.42, 1.02), (1.08, 1.235)), 'Locker_L': bb(
 for n, r in SOLID.items(): cube('UCX_' + n, *r, C, 'Vehicle', arm=A); cube('UCX_FG_' + n, *r, C, 'FireGeo', arm=A)
 for s in 'LR':
     for pre, u in (('UCX_', 'Vehicle'), ('UCX_FG_', 'FireGeo')): collider(f'{pre}Beam_{s}', hull(raw([f'Bar_Beam_{s}'])), C, u, arm=A)
-    for k, q in enumerate((((-.540, 1.190), (-.780, .690)), ((.470, 1.190), (.735, .690)))):      # sloped plates of 4 mm: 6 cm towards the wheel, hull() joins what is closer than 5
+    for k, q in enumerate((((WY - .540, 1.190), (WY - .780, .690)), ((WY + .470, 1.190), (WY + .735, .690)))):      # sloped plates of 4 mm: 6 cm towards the wheel, hull() joins what is closer than 5
         b = bmesh.new(); [b.verts.new(((-1 if s == 'L' else 1) * x, y + d, z)) for x in (.80, 1.15) for y, z in q for d in (0, .06 if k == 0 else -.06)]
         collider(f'UCX_FG_Guard_{s}{k}', hull(b), C, 'FireGeo', arm=A)
     cube(f'UCX_FG_Arm_{s}', *bb(f'Rear_Arm_{s}'), C, 'FireGeo', arm=A); cube(f'UCX_FG_Leg_{s}', *bb(f'Leg_{s}'), C, 'FireGeo', arm=A, b='v_legs')
 for n, r in (('Bar', bb('Rear_Bar')), ('Axle', bb('Axle_Beam')), ('Rack', bb('Rack')), ('Tank', bb('Air_Tank'))): cube('UCX_FG_' + n, *r, C, 'FireGeo', arm=A)
 collider('UCX_FG_Spare', hull(raw(['Spare_Tyre'])), C, 'FireGeo', TYRE, A); collider('UCX_FG_Support', hull(raw(['Support_Tube', 'Support_Tyre'])), C, 'FireGeo', arm=A, b='v_support')
-for s, side in ((-1, 'l'), (1, 'r')): cube(f'UCX_MT_wheel_{side}01', (s * TX - .16, s * TX + .16), (-.4, .4), (.02, 1.0), C, 'MineTrigger', 'rubber_tire_8F1BCCA995D7FA4B', A)
+for s, side in ((-1, 'l'), (1, 'r')): cube(f'UCX_MT_wheel_{side}01', (s * TX - .16, s * TX + .16), (WY - .4, WY + .4), (.02, 1.0), C, 'MineTrigger', 'rubber_tire_8F1BCCA995D7FA4B', A)
 for n, p in (('eye', 'eye'), ('COM_Trailer', 'com')): point(n, P[p], C, A)
 save(C)
 # ---- body: floor, front wall and posts; the boards bring colliders of their own
@@ -48,7 +48,7 @@ def flat(C, d=0, more=()):
 
 flat(C); save(C)
 # ---- wheel: the nearest level with the close-up parts, behind it the plain ones
-C = coll(K + 'Wheel'); inv = T((-TX, 0, -RADIUS)); near = [n for n in by['wheel'] if 'coarse' not in O[n]]; far = [n for n in by['wheel'] if 'fine' not in O[n]]
+C = coll(K + 'Wheel'); inv = T((-TX, -WY, -RADIUS)); near = [n for n in by['wheel'] if 'coarse' not in O[n]]; far = [n for n in by['wheel'] if 'fine' not in O[n]]
 lod(K + 'Wheel', near, 0, C, inv=inv)
 for k in range(LEVELS - 1): lod(K + 'Wheel', far, k + 1, C, inv=inv, as_=k)
 for n, u in (('VC', 'VehicleComplex'), ('FG', 'FireGeo')): collider(f'UCX_{n}_Wheel', hull(raw(['Tyre_R1'], inv)), C, u, TYRE)
@@ -73,7 +73,7 @@ for s in 'LR':
 # ---- burnt: on the rims, a little lopsided, without tyres, lamps and small parts
 GONE = re.compile(r'Tyre|Tread|Spare|^Mark_|Lamp|Lens|Reflector|Rear_(Tail|Brake|Indicator)|^Marker|^Fog|Number|Hose|Cap|Flap|Label|Bolts|Nuts|Screws|Seams|Ring|Holes|Chain|Hinges|Valve|Convoy|Warn_(Yellow|Red|Rivets)|Floor|^Pipe')
 rim = (bb('Rim_R1')[2][1] - bb('Rim_R1')[2][0]) / 2; d = rim - RADIUS; DN = T((0, 0, d)) @ Matrix.Rotation(math.radians(1.2), 4, 'Y')
-for n in [n for n in by['wheel'] if re.match('Rim|Hub', n) and 'fine' not in O[n]]: me = MESH[n].copy(); me.transform(Matrix.Rotation(math.pi, 4, 'Z')); O.new(n + '_Left', me)['part'] = 'wheel'; MESH[n + '_Left'] = me; by['wheel'].append(n + '_Left')
+for n in [n for n in by['wheel'] if re.match('Rim|Hub', n) and 'fine' not in O[n]]: me = MESH[n].copy(); me.transform(T((0, WY, 0)) @ Matrix.Rotation(math.pi, 4, 'Z') @ T((0, -WY, 0))); O.new(n + '_Left', me)['part'] = 'wheel'; MESH[n + '_Left'] = me; by['wheel'].append(n + '_Left')
 by['wheel'] = [n for n in by['wheel'] if 'fine' not in O[n]]
 burnt = lambda *k: [n for q in k for n in by[q] if not GONE.search(n) and Vector(b - a for a, b in bb(n)).length > .12]
 for name, k in ((K + 'Wreck', ('chassis', 'wheel')), (K + 'Body_Flatbed_Wreck', ('bed', 'board_l', 'board_r', 'board_rear'))):
@@ -81,9 +81,9 @@ for name, k in ((K + 'Wreck', ('chassis', 'wheel')), (K + 'Body_Flatbed_Wreck', 
     for i in range(1, LEVELS): lod(name, burnt(*k), i - 1, C, inv=DN, only='Wreck_Burnt', as_=i)
     if name.endswith('_Flatbed_Wreck'): flat(C, d, [('Leaf_' + p, LEAF[p][0]) for p in LEAF])
     else:
-        for n, (x, y, z) in {**SOLID, 'Axle': ((-1.08, 1.08), (-.25, .25), (-d, rim * 2 - d))}.items(): cube('UCX_' + n, x, y, (z[0] + d, z[1] + d), C, 'Vehicle'); cube('UCX_FG_' + n, x, y, (z[0] + d, z[1] + d), C, 'FireGeo')
+        for n, (x, y, z) in {**SOLID, 'Axle': ((-1.08, 1.08), (WY - .25, WY + .25), (-d, rim * 2 - d))}.items(): cube('UCX_' + n, x, y, (z[0] + d, z[1] + d), C, 'Vehicle'); cube('UCX_FG_' + n, x, y, (z[0] + d, z[1] + d), C, 'FireGeo')
     save(C)
 v3 = lambda v: [round(q, 4) for q in v]
-MAN['t15'] = {'eye': v3(P['eye']), 'support': v3(P['support']), 'skid': SKID, 'track': TX, 'radius': RADIUS, 'floor': round(floor, 3), 'rear': round(by_[0], 3), 'up': UP, 'fold': FOLD, 'lift': LIFT, 'wreck': [round(d, 4), 1.2]}
+MAN['t15'] = {'eye': v3(P['eye']), 'support': v3(P['support']), 'skid': SKID, 'track': TX, 'axle': WY, 'radius': RADIUS, 'floor': round(floor, 3), 'rear': round(by_[0], 3), 'up': UP, 'fold': FOLD, 'lift': LIFT, 'wreck': [round(d, 4), 1.2]}
 MAN['lift'] = {K + 'Wheel': RADIUS, **{K + n: round(P[p].z, 4) for p, n in LEAVES.items()}}; MAN['places'] = {K + n: v3(P[p]) for p, n in LEAVES.items()}
 manifest.merge(MAN, ('lift', 'places')); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'export', 't15_export.blend'), compress=False); print('EXPORT DONE')
