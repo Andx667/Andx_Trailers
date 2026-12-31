@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "9924FDF5177A5C48"
+ components {
+  MeshObject "{740F0C14A28724F4}" {
+   Object "{658F4812D20EF568}Assets/Vehicles/Wheeled/Trailers/KPA_Flap_F.xob"
+  }
+  Hierarchy "{64C82F733C8CE217}" {
+  }
+  RigidBody "{B133DF60AC5B5407}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_TrailersPartComponent "{CCD2CD71F3BA12B5}" {
+  }
+ }
+}

@@ -18,6 +18,15 @@ def glyph(ch, wide=1., n=512):
 
 for c in '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ': save('Sign_' + c, glyph(c).resize((128, 128), Image.LANCZOS))
 save('Sign_Blank', Image.new('L', (16, 16)))
+
+
+def plate_glyph(ch, w=50, h=84, k=12):
+    """one character of a number plate on w x h mm, 75 mm high: the font as it is, which fits photo 186 (strokes 10.6 mm, 0 is 43 mm wide, Y 52 mm). Cut to the ink, getbbox also counts the space before it"""
+    f = FONT(75 * k); hx = f.getbbox('H'); q = 75 * k / (hx[3] - hx[1]); im = Image.new('L', (200 * k, 200 * k)); ImageDraw.Draw(im).text((20 * k, 20 * k), ch, font=f, fill=255); g = im.crop(im.getbbox())
+    g = g.resize((round(g.width * q), round(g.height * q)), Image.LANCZOS); im = Image.new('L', (w * k, h * k)); im.paste(g, ((w * k - g.width) // 2, (h * k - g.height) // 2)); return im
+
+
+for c in '0123456789': save('Plate_' + c, plate_glyph(c).resize((128, 256), Image.LANCZOS))
 # symbols: surface of 200 x 150 mm, 8 px per mm, frame 180 x 130 mm
 P = 8; L = 7 * P; p = lambda x, y: ((100 + x) * P, (75 - y) * P)
 def line(d, *q): d.line([p(*a) for a in q], fill=255, width=L, joint='curve')
@@ -45,25 +54,27 @@ for n, dots, bars in (('None', 0, 0), ('Squad', 1, 0), ('Section', 2, 0), ('Plat
     for i in range(k): x = 50 + (i - (k - 1) / 2) * 18; d.ellipse(((x - 6) * P, 10 * P, (x + 6) * P, 22 * P), fill=255) if dots else d.rectangle(((x - 3.5) * P, 4 * P, (x + 3.5) * P, 30 * P), fill=255)
     save('Echelon_' + n, im.resize((256, 128), Image.LANCZOS))
 
-# ---- plate: everything but the digits. 1 px = 540 mm / 2048 (places in markings.py)
+# ---- plates: everything but the digits. 1 px = 540 mm / 2048, x0 and y0 are pixels. The places of the digits are in t15.py
 N = 2048; K = N / 540; im = Image.new('RGB', (N, N), (196, 196, 192)); d = ImageDraw.Draw(im)
 
 
-def plate(x0, y0, w, h, flag, items, seal):
-    B = lambda a, b: (x0 + a * w * K, y0 + b * h * K); d.rounded_rectangle((*B(.004, .012), *B(.996, .988)), 5 * K, outline=(24, 24, 24), width=round(1.6 * K))
+def plate(x0, y0, w, h, flag, items, seal, frame=1.6, dash=(9, 4), screw=(12, 4, (98, 96, 92))):
+    B = lambda a, b: (x0 + a * w * K, y0 + b * h * K); d.rounded_rectangle((*B(.004, .012), *B(.996, .988)), 5 * K, outline=(24, 24, 24), width=round(frame * K))
     a, b = B(*flag[:2]), B(*flag[2:]); t = (b[1] - a[1]) / 3
     for i, c in enumerate(((22, 22, 22), (186, 30, 24), (226, 172, 32))): d.rectangle((a[0], a[1] + i * t, b[0], a[1] + (i + 1) * t), fill=c)
     for ch, x, y, high in items:      # the letter is drawn like the digits, the dash as a bar
-        if ch == '-': q = B(x, y); d.rectangle((q[0] - 9 * K * high / 75, q[1] - 14 * K * high / 75 - 4 * K, q[0] + 9 * K * high / 75, q[1] - 14 * K * high / 75 + 4 * K), fill=(18, 18, 18)); continue
-        g = glyph(ch).resize((round(52 * K * high / 75), round(84 * K * high / 75)), Image.LANCZOS); q = B(x, y); im.paste((18, 18, 18), (round(q[0] - g.width / 2), round(q[1] - g.height / 2)), g)
+        if ch == '-': q = B(x, y); d.rectangle((q[0] - dash[0] * K * high / 75, q[1] - 14 * K * high / 75 - dash[1] * K, q[0] + dash[0] * K * high / 75, q[1] - 14 * K * high / 75 + dash[1] * K), fill=(18, 18, 18)); continue
+        g = plate_glyph(ch, 60).resize((round(60 * K * high / 75), round(84 * K * high / 75)), Image.LANCZOS); q = B(x, y); im.paste((18, 18, 18), (round(q[0] - g.width / 2), round(q[1] - g.height / 2)), g)
     q, r = B(*seal[:2]), seal[2] * K; e = lambda f: (q[0] - r * f, q[1] - r * f, q[0] + r * f, q[1] + r * f)      # seal: ring, and an eagle too small to need detail
-    if r > 8 * K: d.ellipse(e(1), outline=(40, 40, 40), width=round(.8 * K)); d.ellipse(e(.72), outline=(90, 90, 90), width=round(.4 * K)); r *= .55
+    if r > 8 * K:      # ring of small grey letters, too small to read: strokes
+        for i in range(34): u, v = math.cos(2 * math.pi * i / 34), math.sin(2 * math.pi * i / 34); d.line((q[0] + .80 * r * u, q[1] + .80 * r * v, q[0] + .98 * r * u, q[1] + .98 * r * v), fill=(120, 120, 118), width=round(1.1 * K))
+        r *= .55
     d.polygon([(q[0] + r * x, q[1] + r * y) for x, y in ((0, -1), (.18, -.7), (.2, -.45), (.95, -.75), (.9, .1), (.45, .15), (.3, .5), (.5, .95), (0, .75), (-.5, .95), (-.3, .5), (-.45, .15), (-.9, .1), (-.95, -.75), (-.2, -.45), (-.18, -.7))], fill=(28, 28, 28))
-    for a, b in ((0, 0), (1, 0), (0, 1), (1, 1)): q = B(a + (1 - 2 * a) * 12 / w, b + (1 - 2 * b) * 12 / h); d.ellipse((q[0] - 4 * K, q[1] - 4 * K, q[0] + 4 * K, q[1] + 4 * K), fill=(98, 96, 92), outline=(60, 58, 55))
+    for a, b in ((0, 0), (1, 0), (0, 1), (1, 1)): s, z = screw[0], screw[1] * K; q = B(a + (1 - 2 * a) * s / w, b + (1 - 2 * b) * s / h); d.ellipse((q[0] - z, q[1] - z, q[0] + z, q[1] + z), fill=screw[2], outline=(60, 58, 55))
 
 
 plate(0, 0, 540, 110, (.037, .24, .108, .78), (('Y', .170, .5, 75), ('-', .285, .5, 75)), (.285, .72, 6))
-plate(0, 120, 340, 200, (.06, .36, .18, .72), (('Y', .35, .27, 72), ('-', .52, .27, 72)), (.52, .42, 7))      # of two lines, for trailers; it lies below the long one
+plate(0, 120 * K, 340, 200, (15 / 340, 68 / 200, 54.5 / 340, 142 / 200), (('Y', 113 / 340, 56 / 200, 75), ('-', 169 / 340, 60 / 200, 75)), (170 / 340, 76 / 200, 17), 3, (12, 5.5), (10, 7, (150, 151, 147)))      # of two lines, for trailers, below the long one. Places in mm from photo 186, straightened
 a = np.asarray(im, 'f4'); dirt = np.clip(.07 + .04 * noise(N, N, 300, 200) + .035 * noise(N, N, 24, 18), 0, .5); 
 for y0, h in ((0, 110), (120, 200)): y = (np.arange(N) / K - y0) / h; dirt += (np.clip((y - .70) * .7, 0, .22) * ((y >= 0) & (y <= 1)))[:, None]
 a = a * (1 - dirt[..., None]) + np.array((104, 94, 74), 'f4') * dirt[..., None]; Image.fromarray(np.dstack([a, 120 + 130 * dirt]).clip(0, 255).astype('u1'), 'RGBA').resize((1024, 1024), Image.BOX).save(f'{DATA}/Trailers_Plate_BCR.tif', compression='tiff_lzw')

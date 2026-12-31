@@ -1,6 +1,6 @@
 # Known limits
 
-So far the trailer was tested in the Workbench and on a local server with one connected player.
+So far the trailers were tested in the Workbench and on a local server with one connected player.
 
 ## Not tested
 
@@ -12,8 +12,9 @@ So far the trailer was tested in the Workbench and on a local server with one co
 
 ## Good to know
 
-- **On a server**, the trailer can look up to about 20 cm off the coupling for a moment. It is only drawn that way, truck and trailer stay together.
+- **On a server**, the trailer can look up to about 22 cm off the coupling for a moment. It is only drawn that way, truck and trailer stay together.
 - **Behind a KAT1** the trailer leans back a little, because that coupling sits about 20 cm higher.
-- **Side boards and tailgate** come back closed when a saved game is loaded.
+- **The fuel pump** is only a model with opening flaps, it cannot refuel vehicles.
+- **Side boards, tailgate and flaps** come back closed when a saved game is loaded.
 - **Closed boards** do not stop a soldier on the bed: the game lets people step over anything this low.
 - **Lockers, tools and spare wheel** are only for show.

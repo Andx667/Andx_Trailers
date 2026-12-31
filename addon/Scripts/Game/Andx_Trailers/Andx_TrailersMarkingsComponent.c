@@ -30,6 +30,21 @@ class Andx_TrailersMarkingsComponent : Andx_CoreMarkingsComponent
 	[Attribute(defvalue: "3", uiwidget: UIWidgets.ComboBox, desc: "Symbol in the frame", enumType: Andx_ETrailersSymbol, category: "Tactical sign")]
 	protected Andx_ETrailersSymbol m_eSymbol;
 
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of the chassis, empty: camouflage", params: "emat", category: "Paint")]
+	protected ResourceName m_sChassisPaint;
+
+	protected static const string CHASSIS_PAINT = "Paint_T15";
+
+	//------------------------------------------------------------------------------------------------
+	//! The prefab cannot do this: setting plate and signs would reset it
+	override protected string GetMore(notnull array<string> slots)
+	{
+		if (m_sChassisPaint.IsEmpty())
+			return string.Empty;
+
+		return RemapTo(slots, CHASSIS_PAINT, m_sChassisPaint);
+	}
+
 	//------------------------------------------------------------------------------------------------
 	override protected string GetSymbol()
 	{

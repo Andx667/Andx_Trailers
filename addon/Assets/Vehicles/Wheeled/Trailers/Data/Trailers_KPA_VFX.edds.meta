@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{3E343033CAADDF48}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_KPA_VFX.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_KPA_VFX.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

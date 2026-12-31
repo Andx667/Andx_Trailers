@@ -32,6 +32,16 @@ class Andx_TrailersSignTable
 		s_mMaterials.Insert("Echelon_Section_Dark", "{954A2C302AACE6BE}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Section_Dark.emat");
 		s_mMaterials.Insert("Echelon_Squad", "{71201C9F88C538A2}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Squad.emat");
 		s_mMaterials.Insert("Echelon_Squad_Dark", "{2095E170D21185BB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Echelon_Squad_Dark.emat");
+		s_mMaterials.Insert("Plate_0_Dark", "{A927F0E312359817}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_0_Dark.emat");
+		s_mMaterials.Insert("Plate_1_Dark", "{A8E04457C51C14A3}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_1_Dark.emat");
+		s_mMaterials.Insert("Plate_2_Dark", "{71F7E85FA5A4BAC6}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_2_Dark.emat");
+		s_mMaterials.Insert("Plate_3_Dark", "{F0B5C2A90B7A423A}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_3_Dark.emat");
+		s_mMaterials.Insert("Plate_4_Dark", "{62ED3F82149D7A57}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_4_Dark.emat");
+		s_mMaterials.Insert("Plate_5_Dark", "{CF2FC3F00213EDDE}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_5_Dark.emat");
+		s_mMaterials.Insert("Plate_6_Dark", "{F7CDCFF841A8935E}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_6_Dark.emat");
+		s_mMaterials.Insert("Plate_7_Dark", "{FF6A680FBCAA91FB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_7_Dark.emat");
+		s_mMaterials.Insert("Plate_8_Dark", "{13E6A8D2E6E8FDFE}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_8_Dark.emat");
+		s_mMaterials.Insert("Plate_9_Dark", "{7E124C3AF1286914}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_9_Dark.emat");
 		s_mMaterials.Insert("Sign_0", "{3B350B50109569E7}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_0.emat");
 		s_mMaterials.Insert("Sign_0_Dark", "{4D4C01EF5FC3CFB2}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_0_Dark.emat");
 		s_mMaterials.Insert("Sign_1", "{D4A02700B8C9FDEF}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_1.emat");
@@ -136,16 +146,16 @@ class Andx_TrailersSignTable
 		s_mMaterials.Insert("Symbol_Supply_Dark", "{8328C58D1950F6DF}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Supply_Dark.emat");
 		s_mMaterials.Insert("Symbol_Transport", "{B7D0FDBED909FECB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Transport.emat");
 		s_mMaterials.Insert("Symbol_Transport_Dark", "{BDDA8159C0D5DEBF}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Symbol_Transport_Dark.emat");
-		s_mMaterials.Insert("Plate_0", "{4D4C01EF5FC3CFB2}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_0_Dark.emat");
-		s_mMaterials.Insert("Plate_1", "{BE0F5F67BBD28FF0}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_1_Dark.emat");
-		s_mMaterials.Insert("Plate_2", "{4E3AF617B2E3D1F5}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_2_Dark.emat");
-		s_mMaterials.Insert("Plate_3", "{E44E6A3780CE3844}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_3_Dark.emat");
-		s_mMaterials.Insert("Plate_4", "{0DA0F1CE629CE687}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_4_Dark.emat");
-		s_mMaterials.Insert("Plate_5", "{63DA5EAAD1C98159}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_5_Dark.emat");
-		s_mMaterials.Insert("Plate_6", "{573C38D8B82C8F2B}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_6_Dark.emat");
-		s_mMaterials.Insert("Plate_7", "{47C9DFE5DB10F1EB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_7_Dark.emat");
-		s_mMaterials.Insert("Plate_8", "{6818DEE42BD32DDB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_8_Dark.emat");
-		s_mMaterials.Insert("Plate_9", "{9BEDC07F8FBC0A17}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_9_Dark.emat");
+		s_mMaterials.Insert("Plate_0", "{A927F0E312359817}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_0_Dark.emat");
+		s_mMaterials.Insert("Plate_1", "{A8E04457C51C14A3}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_1_Dark.emat");
+		s_mMaterials.Insert("Plate_2", "{71F7E85FA5A4BAC6}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_2_Dark.emat");
+		s_mMaterials.Insert("Plate_3", "{F0B5C2A90B7A423A}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_3_Dark.emat");
+		s_mMaterials.Insert("Plate_4", "{62ED3F82149D7A57}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_4_Dark.emat");
+		s_mMaterials.Insert("Plate_5", "{CF2FC3F00213EDDE}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_5_Dark.emat");
+		s_mMaterials.Insert("Plate_6", "{F7CDCFF841A8935E}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_6_Dark.emat");
+		s_mMaterials.Insert("Plate_7", "{FF6A680FBCAA91FB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_7_Dark.emat");
+		s_mMaterials.Insert("Plate_8", "{13E6A8D2E6E8FDFE}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_8_Dark.emat");
+		s_mMaterials.Insert("Plate_9", "{7E124C3AF1286914}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_9_Dark.emat");
 		s_mMaterials.Insert("Plate_Blank", "{CAC7C84798825A4B}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_Blank.emat");
 	}
 }

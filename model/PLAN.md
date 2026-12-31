@@ -19,14 +19,52 @@ Width 2.33 m, boards 0.50 m, tyres 12.5 R 20, gross 3500 kg, ground clearance 0.
 
 **Measured** along the side in photo 184, scale the tyre: length of the bed and height of the platform come out as in the table.
 
+**Number plate:** 340 x 200 mm, straightened photo 186: places of flag, characters, dash, seal and screws, strokes 10.6 mm. The seal is only hinted at: an eagle in a ring of strokes.
+
 **Estimates:** track (1.89 m), height of the eye (0.90 m), springs, axle, brakes and air tank below the platform, how the support wheel folds (back along the drawbar) and how far its crank winds it out (0.10 m in four turns), red and yellow plates at the rear read as warning boards, angles of the opened boards (130 degrees, more would touch the platform), camouflage of the rear, depot price 60. Number Y-45 0744 is that of the photographed one. Mass in the game 2,420 kg, always: supplies weigh nothing there.
 
 **Tested** (31 December 2026, Workbench and local server with one client): empty flatbed behind the LKW 2t mil (up to 37 km/h) and the KAT1 7 t (46 km/h), straight, both bends, braking and reverse: eye and coupling at most 4 mm apart, no script errors. On the client of a server at most 15 mm at 36 km/h while the server simulates it, in bad moments up to 14 cm with the client driving. With 400 supplies only straight behind the LKW (34 km/h). Boards, tailgate, support wheel with crank (both directions, watched on film), lamps, tape, wreck, saving, Game Master list. Canvas, flap and warning boards: every action and what blocks it, Game Master settings, World Editor, wreck, saving, same state on server and client. Not tested: loaded bends, buying it at a depot, several players, shot-out wheels, rough ground.
 
+### Fuel pump KPA 800 (Kroll, 1984)
+Photos 305 to 332. Model and opening flaps only, it pumps nothing yet (Andx). All of it is plain green, chassis included.
+
+**Measured** in photo 312, scale the tyre: flaps from 1.42 to 2.35 m, roof 2.38 m, as long and wide as the platform. Inside from 318, 320, 323 to 326 and 329 to 331 between the corner posts.
+
+**Estimates:** what the photos do not show of the inside (behind the engine, below the pipes), depth of the parts, how far the flaps open (76 degrees), mass in the game 2,600 kg, depot price 100. Number Y-58 9878. Labels carry lines instead of text.
+
+**Tested** (31 December 2026): Workbench: each flap, warning boards with the rear flap, flaps closing by themselves when driving off, wreck, tape. Behind the LKW 2t mil (36 km/h) and the KAT1 7 t (46 km/h), straight, both bends, braking and reverse: eye and coupling at most 4 mm apart, no script errors. Saving: tape, warning boards and paint come back, flaps closed. Local server with one client: every flap, tape and warning boards the same on both sides before and after driving, eye off by at most 68 mm in 95 % of the time and 218 mm for a moment on the client, 40 mm on the server. Not tested: buying it at a depot, several players.
+
 ### Versions to come
-1. Generator (14 to 138)
-2. Water, 1200 l (333 to 345)
-3. Fuel pump KPA 800 (305 to 332)
+Same chassis, photos in `refs/ulrich_anh127`.
+
+1. **Generator 30 kW, second generation** (63 to 118)
+    - Data from its plates (63, 69): 2.28 x 1.50 x 1.385 m, 1,790 kg without trailer, centre of mass 1.14 m from the rear edge (plate partly worn), 0.73 m from the left, 0.50 m above the platform. 400/230 V, 50 Hz, diesel, 9.8 l/h
+    - To open: a large flap on each long side, hinged at the top (80, 81, 84 to 90, 98 to 101), doors at the rear with a window before the instruments (82, 83). Behind them engine and tool box (92, 93)
+    - Below the hood an open shelf with silencer, exhaust hose and earth rods (70, 71, 83, 91, 117). While it runs the hose hangs down at the rear (106, 108 to 113). Two racks with four jerrycans each at the front (94 to 97)
+2. **Water, 1200 l** (333 to 345)
+    - The only one with camouflage on the body: lying round tank with dome and lid that opens upwards, long low locker at the front, locker with two doors at the rear, white stripe along the tank. Scheme of the body on photo 334
+    - Rear locker open (337 to 340): hand pump, valves, hoses, couplings; its doors open to the sides
+    - Gross weight 3.5 t, tank insulated and heated: only from adverts of dealers, no data sheet found. Sizes have to be measured in the photos
 
 ## Field kitchen TFK 250 (Kärcher), last
-A chassis of its own: single axle, empty 2,050 kg, gross 2,500 kg, length 3.97 m, width 2.16 m, height 2.62 m, track 1.91 m, in use 5.20 x 4.78 m. Two pressure kettles of 150 l, two frying kettles of 55 l, hot water 2 x 22 l, two ovens of 78 l, four burners, folding canvas roof, overrun brake, drawbar adjustable in height. Sources differ by up to 0.2 m and 120 kg. Photos are still to be found.
+A chassis of its own. All from the manual in `refs/tfk250`:
+
+| | |
+| --- | --- |
+| Length on the road, with the drawbar lowered | 4.02 m |
+| Rear end to the joint of the drawbar | 2.90 m |
+| Width / height | 2.155 / 2.625 m |
+| Ground clearance | 0.32 m |
+| Track | 1.91 m (from Wikipedia, not in the manual) |
+| Height of the eye | 0.58 to 1.07 m (variant 1, up to 1996), 0.625 to 1.108 m (variant 2, from 1997) |
+| Roof open | 4.78 m lengthwise, 4.84 m across |
+| Empty / gross | 2,170 / 2,500 kg, 50 to 125 kg on the coupling |
+| Tyres, rims | 7.50 R 15, 6.5-15 |
+| Two pressure kettles / two frying kettles | 150 / 55 l, 900 x 640 x 440 mm each |
+| Two water kettles / two ovens | 22 l, 630 x 300 x 320 mm / 78 l, 700 x 530 x 210 mm |
+| Four burners | 710 x 440 x 215 mm, 18 kW |
+
+- The eye can be set to the height of either truck: LKW 2t mil 0.90 m, KAT1 about 1.10 m
+- Overrun brake, torsion spring axle, support wheel at the drawbar, four ground supports in the corner lockers
+- To move: four roof parts, each held by two gas springs, two folding worktops, six lids, two oven doors, burner flaps, corner lockers, ground supports. The spare wheel sits on the rear roof part. Side walls of the tent can be hung in (010)
+- The maker's lettering pressed into the sides (024) is left out

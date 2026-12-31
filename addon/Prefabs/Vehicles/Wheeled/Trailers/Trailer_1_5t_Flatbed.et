@@ -299,6 +299,30 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       "v_warning"
      }
     }
+    ProcAnimParams "{19DF6EC9276D7E27}" {
+     ResourceName "{8F55AF4E195E59EC}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_KPA_Flap_L.pap"
+     BoneNames {
+      "v_kpa_l"
+     }
+    }
+    ProcAnimParams "{F8C7A8B741C1E8DE}" {
+     ResourceName "{9CB4AA5F2508E846}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_KPA_Flap_R.pap"
+     BoneNames {
+      "v_kpa_r"
+     }
+    }
+    ProcAnimParams "{2D513E1A842C0748}" {
+     ResourceName "{28AB29A343E06CD6}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_KPA_Flap_F.pap"
+     BoneNames {
+      "v_kpa_f"
+     }
+    }
+    ProcAnimParams "{773A20DE4A17E293}" {
+     ResourceName "{185190CB5A11B502}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_KPA_Flap_A.pap"
+     BoneNames {
+      "v_kpa_a"
+     }
+    }
    }
   }
   VehicleAnimationComponent "{50B803EAA459B0AF}" {

@@ -5,6 +5,7 @@ Bundeswehr trailers for Arma Reforger, by [Andx](https://github.com/Andx667). Th
 | Trailer | Load |
 | --- | --- |
 | **Trailer 1.5 t, flatbed** | 400 supplies. Side boards and tailgate fold down, players put up the canvas |
+| **Trailer 1.5 t, fuel pump** | The pump KPA 800 behind four opening flaps, without a function so far |
 
 Back the truck up to the trailer and use **Couple trailer** at its drawbar. Support wheel and rear supports fold away by themselves. Lamps and brakes follow the truck. Red and yellow warning boards at the rear can be switched on for each trailer.
 

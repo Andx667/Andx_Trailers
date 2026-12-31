@@ -43,14 +43,17 @@ def surface(sheet, seed, base, dirt, mud, rough, over, tint, **more):
     return out
 
 
-def sheets(names, paint):
-    """two materials for every sheet: painted parts, whose camouflage lies in the first UV set, and parts of plain colour"""
+def sheets(names, paint, suffix=""):
+    """two materials for every sheet: painted parts, whose camouflage lies in the first UV set, and parts of plain colour. With a suffix only the first one, in another paint"""
     for s in names:
-        MATERIAL["Paint_" + s] = emat("Paint_" + s, "MatPBRMulti", **surface(s, "paint", (f"Trailers_Paint_{paint}_BCR", "Trailers_Paint_NMO"), 0.05, 0.12, 1.3, (2, "steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5), True))
+        MATERIAL["Paint_" + s + suffix] = emat("Paint_" + s + suffix, "MatPBRMulti", **surface(s, "paint", (f"Trailers_Paint_{paint}_BCR", "Trailers_Paint_NMO"), 0.05, 0.12, 1.3, (2, "steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5), True))
+        if suffix:
+            continue
         MATERIAL["Parts_" + s] = emat("Parts_" + s, "MatPBRMulti", **surface(s, "parts", (f"Trailers_{s}_BCR", f"Trailers_{s}_Metal_NMO"), 0.2, 0.25, 1.1, (4, "rubber", "0.045 0.045 0.045", 2 * MAN["sheets"][s], 1.2, 0, 0.25), False))
 
 
 MATERIAL["Wreck_Burnt"] = emat("Wreck_Burnt", BCRMap=tex("Trailers_Wreck_BCR"), NMOMap=tex("Trailers_Paint_NMO"))
+MATERIAL["Glass"] = emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, Cull="none", AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 MATERIAL["Number_Plate"] = emat("Number_Plate", BCRMap=tex("Trailers_Plate_BCR"))      # everything but the digits
 TAPED = emat("Number_Plate_Taped", BCRMap=tex("Trailers_Plate_Tape_BCR"), NMOMap=tex("Trailers_Plate_Tape_NMO"))
 CLOTHS = {n: emat(n, BCRMap=tex(f"Trailers_{'Canvas_Camo' if n == 'Canvas_Camo' else 'Canvas'}_BCR"), NMOMap=tex("Trailers_Canvas_NMO"), DetailNormalPower=0.4, DetailNormalMap='"{61DE3875B9DBD343}Assets/_SharedData/Fabric/ST_FabricWrinkles_1m_01_NMO.edds"', DetailNormalMapUVTransform=f"MatUVTransform {I('weave' + n)} {{\n  TilingU 5\n  TilingV 5\n }}") for n in ("Canvas", "Canvas_Camo", "Canvas_Inside")}      # sheet of 4.9 m, see model/canvas.py
@@ -59,11 +62,11 @@ SIGN = {}
 for t in sorted((ROOT / A / "Data/Signs").glob("*_A.tif")):      # one mask per character, coloured by the material
     key = t.stem[:-2]
     for suffix, colour in (("", "0.31 0.34 0.35"), ("_Dark", "0.006 0.006 0.006")):
-        if not suffix or not key.endswith(("Blank", "None")):
+        if not key.endswith(("Blank", "None")) and (suffix or not key.startswith("Plate_")) or key.endswith(("Blank", "None")) and not suffix:
             SIGN[key + suffix] = emat(key + suffix, folder="Data/Signs", Color=colour + " 1", OpacityMap=tex("Signs/" + t.stem), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
 if len(SIGN) < 60:
     sys.exit("Sign textures missing: run model/make_sign_textures.py first")
-SIGN.update({f"Plate_{i}": SIGN[f"Sign_{i}_Dark"] for i in range(10)}, Plate_Blank=SIGN["Sign_Blank"])
+SIGN.update({f"Plate_{i}": SIGN[f"Plate_{i}_Dark"] for i in range(10)}, Plate_Blank=SIGN["Sign_Blank"])
 MATERIAL.update({f"Plate_Digit{i + 1}": SIGN["Plate_" + c] for i, c in enumerate("450744")}, Sign_Symbol=SIGN["Symbol_Supply"], Sign_Echelon=SIGN["Echelon_Company"], Sign_Left1=SIGN["Sign_Blank"], Sign_Left2=SIGN["Sign_2"], **{f"Sign_Right{i}": SIGN["Sign_Blank"] for i in (1, 2, 3)})
 RULE = "\t//" + "-" * 96
 write("Scripts/Game/Andx_Trailers/Andx_TrailersSignTable.c", f"""// Written by tools/build_addon.py

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{06230AB4F9D1C3FF}Assets/Vehicles/Wheeled/Trailers/Data/Parts_KPAIn.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

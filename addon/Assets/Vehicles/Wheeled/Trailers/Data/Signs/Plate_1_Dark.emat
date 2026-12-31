@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.006 0.006 0.006 1
+ OpacityMap "{95B267F16A0C33C0}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_1_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

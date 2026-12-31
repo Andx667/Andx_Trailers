@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{92265876C1F1FF1D}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_0_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Plate_0_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

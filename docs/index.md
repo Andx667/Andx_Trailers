@@ -9,6 +9,7 @@ Bundeswehr trailers for **Arma Reforger**. They fit every truck with the couplin
 | Trailer | Load | Weight |
 | --- | --- | --- |
 | **Trailer 1.5 t**, flatbed with or without canvas | 400 supplies | 2.4 t |
+| **Trailer 1.5 t, fuel pump** (KPA 800) | Pump, only to look at so far | 2.6 t |
 
 ## Install
 

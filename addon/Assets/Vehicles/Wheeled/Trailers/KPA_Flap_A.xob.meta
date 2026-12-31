@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{E2482ED9064A06A1}Assets/Vehicles/Wheeled/Trailers/KPA_Flap_A.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "KPA_Flap_A.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{44E5FDB8B44B5599}" {
+     SourceMaterial "Paint_KPA"
+     AssignedMaterial "{F5B03B4D91405CFB}Assets/Vehicles/Wheeled/Trailers/Data/Paint_KPA.emat"
+    }
+    MaterialAssignClass "{D27B3E1F5DF01019}" {
+     SourceMaterial "Parts_KPA"
+     AssignedMaterial "{A934D3BE7A6FF994}Assets/Vehicles/Wheeled/Trailers/Data/Parts_KPA.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Leaf {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{E87C8596EE442364}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{12AEAEDB40062E4C}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{3D4A83DA25771C4B}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{A116F2EC73FDBD21}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{5FDC7A7155CBD1C3}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}
