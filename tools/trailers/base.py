@@ -62,11 +62,11 @@ SIGN = {}
 for t in sorted((ROOT / A / "Data/Signs").glob("*_A.tif")):      # one mask per character, coloured by the material
     key = t.stem[:-2]
     for suffix, colour in (("", "0.31 0.34 0.35"), ("_Dark", "0.006 0.006 0.006")):
-        if not suffix or not key.endswith(("Blank", "None")):
+        if not key.endswith(("Blank", "None")) and (suffix or not key.startswith("Plate_")) or key.endswith(("Blank", "None")) and not suffix:
             SIGN[key + suffix] = emat(key + suffix, folder="Data/Signs", Color=colour + " 1", OpacityMap=tex("Signs/" + t.stem), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
 if len(SIGN) < 60:
     sys.exit("Sign textures missing: run model/make_sign_textures.py first")
-SIGN.update({f"Plate_{i}": SIGN[f"Sign_{i}_Dark"] for i in range(10)}, Plate_Blank=SIGN["Sign_Blank"])
+SIGN.update({f"Plate_{i}": SIGN[f"Plate_{i}_Dark"] for i in range(10)}, Plate_Blank=SIGN["Sign_Blank"])
 MATERIAL.update({f"Plate_Digit{i + 1}": SIGN["Plate_" + c] for i, c in enumerate("450744")}, Sign_Symbol=SIGN["Symbol_Supply"], Sign_Echelon=SIGN["Echelon_Company"], Sign_Left1=SIGN["Sign_Blank"], Sign_Left2=SIGN["Sign_2"], **{f"Sign_Right{i}": SIGN["Sign_Blank"] for i in (1, 2, 3)})
 RULE = "\t//" + "-" * 96
 write("Scripts/Game/Andx_Trailers/Andx_TrailersSignTable.c", f"""// Written by tools/build_addon.py

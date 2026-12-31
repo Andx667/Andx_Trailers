@@ -19,6 +19,8 @@ Width 2.33 m, boards 0.50 m, tyres 12.5 R 20, gross 3500 kg, ground clearance 0.
 
 **Measured** along the side in photo 184, scale the tyre: length of the bed and height of the platform come out as in the table.
 
+**Number plate:** 340 x 200 mm, straightened photo 186: places of flag, characters, dash, seal and screws, strokes 10.6 mm. The seal is only hinted at: an eagle in a ring of strokes.
+
 **Estimates:** track (1.89 m), height of the eye (0.90 m), springs, axle, brakes and air tank below the platform, how the support wheel folds (back along the drawbar) and how far its crank winds it out (0.10 m in four turns), red and yellow plates at the rear read as warning boards, angles of the opened boards (130 degrees, more would touch the platform), camouflage of the rear, depot price 60. Number Y-45 0744 is that of the photographed one. Mass in the game 2,420 kg, always: supplies weigh nothing there.
 
 **Tested** (31 December 2026, Workbench and local server with one client): empty flatbed behind the LKW 2t mil (up to 37 km/h) and the KAT1 7 t (46 km/h), straight, both bends, braking and reverse: eye and coupling at most 4 mm apart, no script errors. On the client of a server at most 15 mm at 36 km/h while the server simulates it, in bad moments up to 14 cm with the client driving. With 400 supplies only straight behind the LKW (34 km/h). Boards, tailgate, support wheel with crank (both directions, watched on film), lamps, tape, wreck, saving, Game Master list. Canvas, flap and warning boards: every action and what blocks it, Game Master settings, World Editor, wreck, saving, same state on server and client. Not tested: loaded bends, buying it at a depot, several players, shot-out wheels, rough ground.

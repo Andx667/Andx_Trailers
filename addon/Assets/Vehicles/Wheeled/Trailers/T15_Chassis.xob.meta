@@ -20,27 +20,27 @@ MetaFileClass {
     }
     MaterialAssignClass "{64F6652B81A90947}" {
      SourceMaterial "Plate_Digit1"
-     AssignedMaterial "{0DA0F1CE629CE687}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_4_Dark.emat"
+     AssignedMaterial "{62ED3F82149D7A57}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_4_Dark.emat"
     }
     MaterialAssignClass "{B0EEED0C0107DEC3}" {
      SourceMaterial "Plate_Digit2"
-     AssignedMaterial "{63DA5EAAD1C98159}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_5_Dark.emat"
+     AssignedMaterial "{CF2FC3F00213EDDE}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_5_Dark.emat"
     }
     MaterialAssignClass "{B2FCAE3A5BF26148}" {
      SourceMaterial "Plate_Digit3"
-     AssignedMaterial "{4D4C01EF5FC3CFB2}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_0_Dark.emat"
+     AssignedMaterial "{A927F0E312359817}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_0_Dark.emat"
     }
     MaterialAssignClass "{5ABBFE38335A399F}" {
      SourceMaterial "Plate_Digit4"
-     AssignedMaterial "{47C9DFE5DB10F1EB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_7_Dark.emat"
+     AssignedMaterial "{FF6A680FBCAA91FB}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_7_Dark.emat"
     }
     MaterialAssignClass "{848604AFBC5701FF}" {
      SourceMaterial "Plate_Digit5"
-     AssignedMaterial "{0DA0F1CE629CE687}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_4_Dark.emat"
+     AssignedMaterial "{62ED3F82149D7A57}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_4_Dark.emat"
     }
     MaterialAssignClass "{AC386C461CE922B3}" {
      SourceMaterial "Plate_Digit6"
-     AssignedMaterial "{0DA0F1CE629CE687}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Sign_4_Dark.emat"
+     AssignedMaterial "{62ED3F82149D7A57}Assets/Vehicles/Wheeled/Trailers/Data/Signs/Plate_4_Dark.emat"
     }
    }
    GeometryParams {

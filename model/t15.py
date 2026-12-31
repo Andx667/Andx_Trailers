@@ -121,7 +121,7 @@ prism('Rear_Bar', rect((-1.540, -1.490), (.420, .520), .008), 'x', -1.095, 1.095
 for s, n in KS:
     t = lambda k: [(s * .945 + k * math.cos(a), .478 + k * math.sin(a)) for a in (math.pi / 2 + 2 * math.pi * i / 3 for i in range(3))]; prism(f'Reflector_Triangle_{n}', fillet(t(.105), .010), 'y', -1.549, -1.541, DARK, .001)
     many(f'Reflector_Triangle_Red_{n}', [([V((c.x + .0405 * math.cos(a + f * math.pi), -1.5505, c.y + .0405 * math.sin(a + f * math.pi))) for a in (math.pi / 2 + 2 * math.pi * i / 3 for i in range(3))], [(0, 1, 2)]) for f, cs in ((0, [V((s * .945, .478)) + V((math.cos(a), math.sin(a))) * .043 for a in (math.pi / 2 + 2 * math.pi * i / 3 for i in range(3))]), (1, [V((s * .945, .478))])) for c in cs], RED, .2, look=-Y)
-# ---- lamps: wide one with indicator and brake light, two convoy lamps, side marker, fog lamp; number plate of two lines on the left [186, 187, 193]
+# ---- lamps: wide one with indicator and brake light, two convoy lamps, side marker, fog lamp; number plate of two lines on the left, 340 x 200 mm, digits after 186 straightened [186, 187, 193]
 for s, n in KS:
     blocks(f'Lamp_Panel_{n}', [((s * .665, s * 1.125), (-1.440, -1.430), (1.040, 1.226))], GREEN); box(f'Lamp_Case_{n}', tuple(sorted((s * .690, s * .905))), (-1.462, -1.438), (1.092, 1.178), DARK, .006)
     box(f'Rear_Brake_{n}', tuple(sorted((s * .698, s * .778))), (-1.478, -1.460), (1.100, 1.170), RED, .006); box(f'Rear_Tail_{n}', tuple(sorted((s * .782, s * .816))), (-1.478, -1.460), (1.100, 1.170), RED, .006); box(f'Rear_Indicator_{n}', tuple(sorted((s * .820, s * .897))), (-1.478, -1.460), (1.100, 1.170), ORANGE, .006); bolts(f'Lamp_Screws_{n}', [((s * x_, -1.462, 1.135), -Y) for x_ in (.694, .901)], .003, .002)
@@ -130,7 +130,7 @@ for s, n in KS:
 blocks('Fog_Case', [((-.355, -.215), (-1.440, -1.400), (.930, 1.020)), ((-.30, -.27), (-1.42, -1.39), (1.01, 1.08))], DARK, .3); box('Fog_Lens', (-.348, -.222), (-1.456, -1.439), (.937, 1.013), RED, .006)
 PC = V((-.885, -1.462, .930)); prism('Number_Plate_Panel', rect((PC.x - .172, PC.x + .172), (PC.z - .102, PC.z + .102), .012), 'y', -1.461, -1.456, WHITE, .001); blocks('Number_Plate_Stays', [((PC.x + a - .012, PC.x + a + .012), (-1.457, -1.435), (.96, 1.05)) for a in (-.10, .10)], GREEN, .2)
 mark('Mark_Plate_Rear', PC, X, Z, .340, .200, slot('Number_Plate'), (0, 1 - 320 / 540, 340 / 540, 200 / 540), lift=.0005, part_='chassis')
-for i, (x_, z_) in enumerate(((.054, .046), (.105, .046), (-.054, -.040), (-.002, -.040), (.050, -.040), (.102, -.040))): mark(f'Mark_Rear_{i + 1}', PC + X * x_ + Z * z_, X, Z, .050, .084, slot(f'Plate_Digit{i + 1}'), lift=.0015, part_='chassis')
+for i, (x_, z_) in enumerate(((.049, .0435), (.103, .0435), (-.064, -.047), (-.010, -.047), (.0435, -.047), (.0995, -.047))): mark(f'Mark_Rear_{i + 1}', PC + X * x_ + Z * z_, X, Z, .050, .084, slot(f'Plate_Digit{i + 1}'), lift=.0015, part_='chassis')
 part('chassis', since)
 for o in col.objects:
     if re.match(r'(Hub|Rim|Tread|Tyre)_', o.name): o['part'] = 'wheel'

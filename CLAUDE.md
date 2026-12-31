@@ -59,6 +59,7 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 - Parts with colliders that move need `SimState Collision`, `ModelGeometry 1`, `Kinematic 1` and `MergePhysics 1`, and must stay clear of what they turn past, open and closed.
 - Workbench and `build_addon.py` differ in the last line breaks of `.meta` files: reset those before a commit.
 - Materials exchanged in the prefab are lost as soon as a script sets plate or signs (`SetObject`): exchange them in the same call, through `GetMore()`.
+- Pillow: `font.getbbox()` counts the space before a character, cut to the ink before measuring or fitting its width.
 - `hull()` joins points closer than 5 cm: a collider of a thin sloped plate needs 6 cm, or it comes out flat and the engine drops it.
 - `spawn` deletes the vehicle before it unless the fifth word is `keep`.
 - A soldier on the bed walks over a closed board, on the LKW as well: a trait of the game. Whether a board has a collider shows `trace`, not walking.
