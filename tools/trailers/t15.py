@@ -1,10 +1,12 @@
 """Single-axle trailer 1.5 t (model/trailer.py): chassis with coupling, support wheel and lamps, body with boards. Part of tools/build_addon.py"""
 from trailers.base import *
 
-sheets(("T15", "T15Bed"), "Flecktarn")
-XOB = {n: model(n) for n in MAN if n.startswith("T15_") and "_Light_" not in n}
+sheets(("T15", "T15Bed", "KPA", "KPAIn"), "Flecktarn")
+sheets(("T15",), "Green", "_Green")      # generator and fuel pump carry no camouflage: the same chassis with another paint
+XOB = {n: model(n) for n in MAN if n.startswith(("T15_", "KPA_")) and "_Light_" not in n}
 TR = MAN["t15"]; T_ = "T15_"
 T_MASS = 1820 + 600      # empty with the multi-purpose body (data) and part of a load, estimate: the game does not weigh supplies
+T_PUMP = 2600      # fuel pump: estimate, chassis and as much again
 T_STAND = 1.6      # seconds of the support wheel, once for the leg and once for the crank
 WHEEL = prefab("T15_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
  ID "@ID@"
@@ -66,7 +68,8 @@ T_SURFACES = [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(x)}\n Re
 # Warning boards and gate share one signal and one time: turning alike they never meet, whichever way it goes
 T_MOVES = {"T15_Support": ("v_support", "Rotation", 0, TR["fold"], T_STAND, "T15_Support"), "T15_Crank": ("v_support_crank", "Rotation", 1, 4 * 360, T_STAND, "T15_Crank"), "T15_Wind": ("v_support_wheel", "Translate", 1, -TR["lift"], T_STAND, "T15_Crank"), "T15_Legs": ("v_legs", "Translate", 1, -TR["up"], T_STAND, "T15_Support"),
            "T15_Board_L": ("v_board_l", "Rotation", 2, -130, 1.3, "T15_Board_L"), "T15_Board_R": ("v_board_r", "Rotation", 2, 130, 1.3, "T15_Board_R"),
-           "T15_Gate": ("v_board_rear", "Rotation", 0, 130, 1.6, "T15_Gate"), "T15_Warning": ("v_warning", "Rotation", 0, 125, 1.6, "T15_Gate")}
+           "T15_Gate": ("v_board_rear", "Rotation", 0, 130, 1.6, "T15_Gate"), "T15_Warning": ("v_warning", "Rotation", 0, 125, 1.6, "T15_Gate"),
+           **{f"KPA_Flap_{n.upper()}": (f"v_kpa_{n}", "Rotation", axis, angle, 1.6, f"KPA_Flap_{n.upper()}") for n, axis, angle in (("l", 2, 76), ("r", 2, -76), ("f", 0, 76), ("a", 0, -76))}}
 T_PROCS = [proc(s + "01", ROLL, [f"v_wheel_{s}01"]) for s in "lr"] + [proc(n, ref(animation(n, *v[:5], XOB["T15_Chassis"], v[5])), [v[0]]) for n, v in T_MOVES.items()]
 
 
@@ -118,11 +121,11 @@ def trailer_axle(i, radius, mass, spring, damper, travel, brake):
 
 def body(name):
     """what stands on the chassis, with its burnt model"""
-    return prefab(T_ + name.lower(), "VehParts", f'''GenericEntity : "{{278E487E19D82680}}{CORE}Vehicle_Cargo_Base.et" {{
+    return prefab(name[:4] + name[4:].lower(), "VehParts", f'''GenericEntity : "{{278E487E19D82680}}{CORE}Vehicle_Cargo_Base.et" {{
  ID "@ID@"
  components {{
   MeshObject "{{4B42E716914465B9}}" {{
-   Object {ref(XOB[T_ + name])}
+   Object {ref(XOB[name])}
   }}
   SCR_BaseCompartmentManagerComponent "{{2CD4A765A7D52986}}" {{
    Enabled 0
@@ -134,7 +137,7 @@ def body(name):
    "Additional hit zones" {{
     SCR_DestructibleHitzone Cargo {{
      m_pDestructionHandler SCR_DestructionBaseHandler "{{5C77025948537C40}}" {{
-      m_sWreckModel {ref(XOB[T_ + name + "_Wreck"])}
+      m_sWreckModel {ref(XOB[name + "_Wreck"])}
       m_bAllowHideWreck 0
       m_bDeleteAfterParentDestroyed 0
      }}
@@ -142,29 +145,34 @@ def body(name):
    }}
   }}
   Andx_TrailersPartComponent {I("part")} {{
-   m_sWreckModel {ref(XOB[T_ + name + "_Wreck"])}
+   m_sWreckModel {ref(XOB[name + "_Wreck"])}
   }}
  }}
 }}''')
 
 
-T_PARTS = {n: prefab(T_ + n, "VehParts", f'''GenericEntity {{
+def leaf(n):
+    """moving part with colliders of its own, burnt it is part of the wreck"""
+    return prefab(n, "VehParts", f'''GenericEntity {{
  ID "@ID@"
  components {{
-  MeshObject {I(T_ + n + "mesh")} {{
-   Object {ref(XOB[T_ + n])}
+  MeshObject {I(n + "mesh")} {{
+   Object {ref(XOB[n])}
   }}
-  Hierarchy {I(T_ + n + "hierarchy")} {{
+  Hierarchy {I(n + "hierarchy")} {{
   }}
-  RigidBody {I(T_ + n + "body")} {{
+  RigidBody {I(n + "body")} {{
    SimState Collision
    ModelGeometry 1
    Kinematic 1
   }}
-  Andx_TrailersPartComponent {I(T_ + n + "part")} {{
+  Andx_TrailersPartComponent {I(n + "part")} {{
   }}
  }}
-}}''') for n in ("Board_L", "Board_R", "Gate")}      # burnt, they are part of the wrecks
+}}''')
+
+
+T_PARTS = {**{n: leaf(T_ + n) for n in ("Board_L", "Board_R", "Gate")}, **{f"KPA_Flap_{n}": leaf(f"KPA_Flap_{n}") for n in "LRFA"}}
 T_SHOWN = {n: prefab(T_ + n, "VehParts", f'''GenericEntity {{
  ID "@ID@"
  components {{
@@ -175,7 +183,7 @@ T_SHOWN = {n: prefab(T_ + n, "VehParts", f'''GenericEntity {{
   Andx_TrailersPartComponent {I(T_ + n + "part")} {{
   }}
  }}
-}}''') for n in ("Warning", "Canvas", "Canvas_Flap")}      # empty until a component of the trailer gives them a model
+}}''') for n in ("Warning", "Canvas", "Canvas_Flap", "Inside")}      # empty until a component of the trailer gives them a model
 
 
 def shown(name, bone):
@@ -185,7 +193,7 @@ def shown(name, bone):
 }}'''
 
 
-def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", mass=T_MASS, com=None, cost=60, symbol=5, labels="TRAIT_SUPPLYSTORAGE_LARGE", tail=""):
+def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", mass=T_MASS, com=None, cost=60, symbol=5, labels="TRAIT_SUPPLYSTORAGE_LARGE", tail="", number="450744", green=False):
     """main: prefab of the body; parts: moving parts from T_PARTS and their bones"""
     eye, support = TR["eye"], TR["support"]; ahead = MAN["T15_Chassis"]["points"]["COM_Trailer"][1]
     nose = mass * 9.81 * ahead / support[1]; side = (mass * 9.81 - nose) / 2      # load of the support wheel and of each wheel, N
@@ -288,7 +296,7 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
    }}
   }}
   Andx_TrailersMarkingsComponent {I("markings")} {{
-   m_sPlateNumber "450744"
+{f"   m_sChassisPaint {ref(MATERIAL['Paint_T15_Green'])}{nl}" if green else ""}   m_sPlateNumber "{number}"
    m_sTape {ref(TAPED)}
    m_sLeft "2"
    m_eSymbol {symbol}
@@ -374,11 +382,24 @@ CANVAS = f'''  Andx_TrailersCanvasComponent {I("canvas")} {{
 '''
 
 
-FLATBED = trailer("Trailer_1_5t_Flatbed", "Trailer 1.5 t", body("Body_Flatbed"), T_BOARDS, [shown("Canvas", "v_root"), shown("Canvas_Flap", "v_root"), *(f'''EntitySlotInfo SupplyStorage_{i + 1:02} {{
+FLATBED = trailer("Trailer_1_5t_Flatbed", "Trailer 1.5 t", body("T15_Body_Flatbed"), T_BOARDS, [shown("Canvas", "v_root"), shown("Canvas_Flap", "v_root"), *(f'''EntitySlotInfo SupplyStorage_{i + 1:02} {{
  PivotID "v_root"
  Offset {(-0.52, 0.52)[i]} {TR["floor"]} -0.165
  Angles 0 {(1.2, 179.1)[i]} 0
  MergePhysics 1
  Prefab {ref(stack(200))}
 }}''' for i in range(2))], [T_REAR, *T_SIDES, *CLOTH_PLACES], [*T_FLAPS, *CLOTH_ACTS, STORAGE, *supply_actions("door_rear")], CANVAS + T_TRUNK + STORE, tail=nl + " m_eVehicleType SUPPLY_TRUCK")
-T15 = [FLATBED]
+
+
+# ---------------------------------------------------------------- fuel pump KPA 800 on the same chassis: only the flaps work so far, nothing is pumped
+KPA_FLAPS = {"L": ("left", "-0.03 -0.7 0", -90), "R": ("right", "0.03 -0.7 0", 90), "F": ("front", "0 -0.7 0.03", 0), "A": ("rear", "0 -0.7 -0.03", 180)}
+PUMP = trailer("Trailer_1_5t_FuelPump", "Trailer 1.5 t, fuel pump", body("KPA_Body"), {f"KPA_Flap_{n}": f"v_kpa_{n.lower()}" for n in KPA_FLAPS}, [shown("Inside", "v_root")],
+               [context(f"kpa_{n.lower()}", f"v_kpa_{n.lower()}", at, 0.8, f"0 {a} 0") for n, (_, at, a) in KPA_FLAPS.items()],
+               [flap("kpa" + n, (f"KPA_Flap_{n}", *(["T15_Gate"] if n == "A" else [])), [f"kpa_{n.lower()}"], f"Open {t} flap", f"Close {t} flap") for n, (t, *_) in KPA_FLAPS.items()], f'''  Andx_TrailersFlapsComponent {I("flaps")} {{
+   m_aFlaps {{
+    {" ".join(f'"Trailers_KPA_Flap_{n}"' for n in KPA_FLAPS)} "Trailers_T15_Gate"
+   }}
+   m_sInside {ref(XOB["KPA_Inside"])}
+  }}
+''', mass=T_PUMP, cost=100, labels="", number="589878", green=True)
+T15 = [FLATBED, PUMP]

@@ -26,22 +26,25 @@ Arma Reforger mod: Bundeswehr trailers for any truck with a coupling from Andx C
 2. `blender -b --factory-startup model/t15.blend -P model/export_t15.py`: detail levels, skeleton, colliders, lamps, wrecks, `export/manifest.json`
 3. `blender -b --factory-startup model/export/t15_export.blend -P model/bake_surface.py -- t15`: always after 2, second UV set and baked maps, FBX files again. Two minutes, close Workbench first
 4. `python model/make_surfaces.py [Paint] [T15] [T15Bed] [Wreck]`: textures, two can run side by side (numpy and Pillow). `python model/make_sign_textures.py` only after a change to plates or signs
+   Fuel pump: `model/kpa.py` (`kpa.blend`), `model/kpa_pictures.py`, `model/export_kpa.py` (after `export_t15.py`, which writes how the wreck lies), `bake_surface.py -- kpa`, sheets `KPA`, `KPAIn` and `Green` (plain paint of the chassis)
 5. `python tools/build_addon.py` (parts in `tools/trailers/`: base, one file per chassis, game), `python tools/workbench.py start`, `import`
 
 Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <command>` the one of Andx Core.
 
-**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas]` with a running game, see the top of the script. The trailer stands straight behind the truck.
+**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump]` with a running game, see the top of the script. The trailer stands straight behind the truck.
 
 **Tests need a truck:** an empty addon of your own that depends on this mod, LKW and KAT1, all folders in `-addonsDir`, its profile in `REFORGER_PROFILE` (without it `import` waits for the wrong log for 30 minutes). Server: `pwsh -File ../kat1_testserver/run_mod.ps1 -Car trailers`, one and a half minutes, compares every bone and switch of truck and trailer.
 
 ## How it fits together
 **A new trailer** gets a script of its own for model and export, an entry in `GROUPS` (`manifest.py`) and `OF` (`camo_pattern.py`), and a file in `tools/trailers/`. `closeup.py` has the shapes, `game_export.py` what every export needs, `tools/trailers/base.py` materials, signs, lamps, supplies and actions.
 
-**A version of the 1.5 t trailer** is the same chassis with another body: `trailer()` in `tools/trailers/t15.py` takes the body, its moving parts, places and actions. The chassis has a sheet of its own (`T15`), so a new body brings only its own.
+**A version of the 1.5 t trailer** is the same chassis with another body: `trailer()` in `tools/trailers/t15.py` takes the body, its moving parts, places and actions. The chassis has a sheet of its own (`T15`), so a new body brings only its own. Hinges of a body stand in `model/bodies.py`, read by the model, the export and the addon. `green=True` paints the chassis plain green through `m_sChassisPaint` of the markings component.
 
 **Coupling:** `Andx_CoreTrailerComponent`. The model is as on the road, the signal `Trailers_T15_Support` (1 while the trailer stands alone) lets support wheel and rear supports down, `Trailers_T15_Crank` turns the crank and winds the wheel out of its tube. The Core sets them one after the other, `m_fCrankTime` apart. The wheels `v_wheel_l02` and `r02` are rollers at the support wheel that nobody sees.
 
 **Canvas:** taken over from the LKW 2t mil. Three models in two slots (roof with sides and front, flap down or up) without colliders. `Andx_TrailersCanvasComponent` holds the state on the server, every computer changes the models. It is an option of the players, down at the start, not a prefab of its own (Andx). `Andx_TrailersBoardAction` blocks boards the cloth is tied to.
+
+**Fuel pump:** four flaps with a signal each. `Andx_TrailersFlapsComponent` closes them above 1 m/s on the server and hides the slot `Inside` while all are shut. The rear flap also folds the warning boards away. No pumping yet (Andx).
 
 **Warning boards:** on every trailer, off by default (Andx). `Andx_TrailersWarningBoardsComponent` shows them; no colliders, not part of the wreck. Slots `Warning`, `Canvas` and `Canvas_Flap` hold empty entities until their component gives them a model. `tool boards|canvas|camouflage <value>` uses the Game Master's setting, `place` and then `key "component attribute value"` the World Editor's.
 
@@ -55,6 +58,7 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 - Keep the two axles with the IDs of the base prefab, new ones are added to them.
 - Parts with colliders that move need `SimState Collision`, `ModelGeometry 1`, `Kinematic 1` and `MergePhysics 1`, and must stay clear of what they turn past, open and closed.
 - Workbench and `build_addon.py` differ in the last line breaks of `.meta` files: reset those before a commit.
+- Materials exchanged in the prefab are lost as soon as a script sets plate or signs (`SetObject`): exchange them in the same call, through `GetMore()`.
 - `hull()` joins points closer than 5 cm: a collider of a thin sloped plate needs 6 cm, or it comes out flat and the engine drops it.
 - `spawn` deletes the vehicle before it unless the fifth word is `keep`.
 - A soldier on the bed walks over a closed board, on the LKW as well: a trait of the game. Whether a board has a collider shows `trace`, not walking.

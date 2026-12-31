@@ -36,6 +36,18 @@ The trailer holds **400 supplies** in two stacks. It starts empty. Load and unlo
 
 ![400 supplies on the bed](images/supplies.jpg)
 
+## Fuel pump
+
+![Trailer with the fuel pump](images/pump.jpg)
+
+The pump trailer is plain green, like the real one. Four flaps cover its pipes, gauges and engine. Look at one and use **Open left flap**, **Open right flap**, **Open front flap** or **Open rear flap**. Open flaps close by themselves when the trailer drives off. The warning boards at the rear, if fitted, fold down with the rear flap.
+
+![Flaps open, pipes and gauges](images/pump-open.jpg)
+
+![Rear flap open, engine](images/pump-engine.jpg)
+
+The pump has no function yet: it holds no fuel and refuels nothing.
+
 ## Number plate
 
 Tape the plate over at the rear, and take the tape off again.

@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{54A8B72C23229B6A}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_KPA_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_KPA_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}
