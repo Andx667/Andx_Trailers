@@ -1,0 +1,28 @@
+GenericEntity : "{278E487E19D82680}Prefabs/Vehicles/Core/Vehicle_Cargo_Base.et" {
+ ID "D95FC923B9B6A8C8"
+ components {
+  MeshObject "{4B42E716914465B9}" {
+   Object "{E0986A50FDF46DFB}Assets/Vehicles/Wheeled/Trailers/GEN_Body.xob"
+  }
+  SCR_BaseCompartmentManagerComponent "{2CD4A765A7D52986}" {
+   Enabled 0
+  }
+  SCR_UniversalInventoryStorageComponent "{5E58C207959A9200}" {
+   Enabled 0
+  }
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone Cargo {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5C77025948537C40}" {
+      m_sWreckModel "{DBC086B30D7A5EDA}Assets/Vehicles/Wheeled/Trailers/GEN_Body_Wreck.xob"
+      m_bAllowHideWreck 0
+      m_bDeleteAfterParentDestroyed 0
+     }
+    }
+   }
+  }
+  Andx_TrailersPartComponent "{4736ACAF839EF77B}" {
+   m_sWreckModel "{DBC086B30D7A5EDA}Assets/Vehicles/Wheeled/Trailers/GEN_Body_Wreck.xob"
+  }
+ }
+}

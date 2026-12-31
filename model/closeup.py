@@ -152,3 +152,17 @@ def cable(name, pts, r, m=BLACK, n=14, s=None):
     """hose through the points, rounded"""
     P = [V(p) for p in pts]; P = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]; q = [.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3) for a, b, c, d in zip(P, P[1:], P[2:], P[3:]) for t in (i / n for i in range(n))] + [P[-2]]
     return many(name, [pipe(q, r, 8)], m, s)
+
+
+ALU = mat('Alu', (.42, .43, .43), .5); LABEL = mat('Label_White', (.70, .70, .68), .5)
+cyl = lambda c, d, r, l, n=28, e=.004: turned([(r - e, 0), (r, e), (r, l - e), (r - e, l)], c, d, n)
+flange = lambda c, d, r, t=.018, n=32: turned([(r - .003, 0), (r, .003), (r, t - .003), (r - .003, t)], c, d, n)
+around = lambda c, d, r, n, h=0: [(V(c) + V(d).normalized() * h + V(d).to_track_quat('Z', 'Y') @ V((r * math.cos(2 * math.pi * (i + .5) / n), r * math.sin(2 * math.pi * (i + .5) / n), 0)), d) for i in range(n)]
+
+
+def plate(name, c, right, w, h, rows, seed=0):
+    """white plate with printed lines"""
+    right = V(right); out = right.cross(Z); c = V(c); at = lambda u, z, o: c + right * u + Z * z + out * o
+    q = lambda u0, u1, z0, z1, o: ([at(u0, z0, o), at(u1, z0, o), at(u1, z1, o), at(u0, z1, o)], [(0, 1, 2, 3)])
+    many(name, [q(-w / 2, w / 2, -h / 2, h / 2, .0022)], LABEL, .2, look=out); many(name + '_Back', [([at(u, z, o) for o in (0, .002) for u, z in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))], [(4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])], ALU, .2)
+    p = h * .86 / rows; many(name + '_Print', [q(-w * .42, -w * .42 + w * .84 * (.55 + .45 * abs(math.sin(i * 2.4 + seed))), h * .43 - (i + .75) * p, h * .43 - (i + .75) * p + p * .42, .0030) for i in range(rows)], DARK, .06, look=out)

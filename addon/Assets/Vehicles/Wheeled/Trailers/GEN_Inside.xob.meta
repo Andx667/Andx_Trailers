@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{87E509CB35CF46B5}Assets/Vehicles/Wheeled/Trailers/GEN_Inside.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "GEN_Inside.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{A1F5F724F0D8EC72}" {
+     SourceMaterial "Paint_GENIn"
+     AssignedMaterial "{E5DC55648E232379}Assets/Vehicles/Wheeled/Trailers/Data/Paint_GENIn.emat"
+    }
+    MaterialAssignClass "{D920A30ADC5D9D6D}" {
+     SourceMaterial "Parts_GENIn"
+     AssignedMaterial "{73182D8F7A2B97BE}Assets/Vehicles/Wheeled/Trailers/Data/Parts_GENIn.emat"
+    }
+   }
+   Common TXOCommonClass "{62140FD774CEA393}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{8A4CB4D8A95DB6BE}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{C2369C0EE13D8855}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{D4FEA11B9555885C}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{1CC6843C103D8C18}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

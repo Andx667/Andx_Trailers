@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "DABB369528546857"
+ components {
+  MeshObject "{1935FA359D61D18F}" {
+   Object "{DB63982437035402}Assets/Vehicles/Wheeled/Trailers/GEN_Flap_R.xob"
+  }
+  Hierarchy "{975524D8DA3861D1}" {
+  }
+  RigidBody "{FBE51B4C30A9B607}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_TrailersPartComponent "{C5D4C5F8358F7873}" {
+  }
+ }
+}

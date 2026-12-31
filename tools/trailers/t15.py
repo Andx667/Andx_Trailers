@@ -1,11 +1,12 @@
 """Single-axle trailer 1.5 t (model/trailer.py): chassis with coupling, support wheel and lamps, body with boards. Part of tools/build_addon.py"""
 from trailers.base import *
 
-sheets(("T15", "T15Bed", "KPA", "KPAIn"), "Flecktarn")
+sheets(("T15", "T15Bed", "KPA", "KPAIn", "GEN", "GENIn"), "Flecktarn")
 sheets(("T15",), "Green", "_Green")      # generator and fuel pump carry no camouflage: the same chassis with another paint
-XOB = {n: model(n) for n in MAN if n.startswith(("T15_", "KPA_")) and "_Light_" not in n}
+XOB = {n: model(n) for n in MAN if n.startswith(("T15_", "KPA_", "GEN_")) and "_Light_" not in n}
 TR = MAN["t15"]; T_ = "T15_"
 T_MASS = 1820 + 600      # empty with the multi-purpose body (data) and part of a load, estimate: the game does not weigh supplies
+T_GENERATOR = 1300 + 1790 + 160      # chassis and generator from their plates, eight full jerrycans
 T_PUMP = 2600      # fuel pump: estimate, chassis and as much again
 T_STAND = 1.6      # seconds of the support wheel, once for the leg and once for the crank
 WHEEL = prefab("T15_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
@@ -69,7 +70,8 @@ T_SURFACES = [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(x)}\n Re
 T_MOVES = {"T15_Support": ("v_support", "Rotation", 0, TR["fold"], T_STAND, "T15_Support"), "T15_Crank": ("v_support_crank", "Rotation", 1, 4 * 360, T_STAND, "T15_Crank"), "T15_Wind": ("v_support_wheel", "Translate", 1, -TR["lift"], T_STAND, "T15_Crank"), "T15_Legs": ("v_legs", "Translate", 1, -TR["up"], T_STAND, "T15_Support"),
            "T15_Board_L": ("v_board_l", "Rotation", 2, -130, 1.3, "T15_Board_L"), "T15_Board_R": ("v_board_r", "Rotation", 2, 130, 1.3, "T15_Board_R"),
            "T15_Gate": ("v_board_rear", "Rotation", 0, 130, 1.6, "T15_Gate"), "T15_Warning": ("v_warning", "Rotation", 0, 125, 1.6, "T15_Gate"),
-           **{f"KPA_Flap_{n.upper()}": (f"v_kpa_{n}", "Rotation", axis, angle, 1.6, f"KPA_Flap_{n.upper()}") for n, axis, angle in (("l", 2, 76), ("r", 2, -76), ("f", 0, 76), ("a", 0, -76))}}
+           **{f"KPA_Flap_{n.upper()}": (f"v_kpa_{n}", "Rotation", axis, angle, 1.6, f"KPA_Flap_{n.upper()}") for n, axis, angle in (("l", 2, 76), ("r", 2, -76), ("f", 0, 76), ("a", 0, -76))},
+           **{f"GEN_{n}": (bone, "Rotation", axis, angle, seconds, f"GEN_{n}") for n, bone, axis, angle, seconds in (("Flap_L", "v_gen_l", 2, 78, 1.6), ("Flap_R", "v_gen_r", 2, -78, 1.6), ("Door_L", "v_gen_dl", 1, 105, 1.2), ("Door_R", "v_gen_dr", 1, -105, 1.2))}}
 T_PROCS = [proc(s + "01", ROLL, [f"v_wheel_{s}01"]) for s in "lr"] + [proc(n, ref(animation(n, *v[:5], XOB["T15_Chassis"], v[5])), [v[0]]) for n, v in T_MOVES.items()]
 
 
@@ -172,7 +174,7 @@ def leaf(n):
 }}''')
 
 
-T_PARTS = {**{n: leaf(T_ + n) for n in ("Board_L", "Board_R", "Gate")}, **{f"KPA_Flap_{n}": leaf(f"KPA_Flap_{n}") for n in "LRFA"}}
+T_PARTS = {**{n: leaf(T_ + n) for n in ("Board_L", "Board_R", "Gate")}, **{f"KPA_Flap_{n}": leaf(f"KPA_Flap_{n}") for n in "LRFA"}, **{f"GEN_{n}": leaf(f"GEN_{n}") for n in ("Flap_L", "Flap_R", "Door_L", "Door_R")}}
 T_SHOWN = {n: prefab(T_ + n, "VehParts", f'''GenericEntity {{
  ID "@ID@"
  components {{
@@ -402,4 +404,17 @@ PUMP = trailer("Trailer_1_5t_FuelPump", "Trailer 1.5 t, fuel pump", body("KPA_Bo
    m_sInside {ref(XOB["KPA_Inside"])}
   }}
 ''', mass=T_PUMP, cost=100, labels="", number="589878", green=True)
-T15 = [FLATBED, PUMP]
+
+
+# ---------------------------------------------------------------- generator 30 kW on the same chassis: only flaps and doors work so far, it makes no power
+GEN_LEAVES = {"Flap_L": ("gen_l", "left flap", "-0.03 -0.6 0", -90), "Flap_R": ("gen_r", "right flap", "0.03 -0.6 0", 90), "Door_L": ("gen_dl", "left door", "0.42 -0.2 -0.03", 180), "Door_R": ("gen_dr", "right door", "-0.42 -0.2 -0.03", 180)}
+GENERATOR = trailer("Trailer_1_5t_Generator", "Trailer 1.5 t, generator 30 kW", body("GEN_Body"), {f"GEN_{n}": "v_" + v[0] for n, v in GEN_LEAVES.items()}, [shown("Inside", "v_root")],
+                    [context(bone, "v_" + bone, at, 0.8 if "Flap" in n else 0.5, f"0 {a} 0") for n, (bone, _, at, a) in GEN_LEAVES.items()],
+                    [flap(bone, ("GEN_" + n,), [bone], f"Open {text}", f"Close {text}") for n, (bone, text, *_) in GEN_LEAVES.items()], f'''  Andx_TrailersFlapsComponent {I("flaps")} {{
+   m_aFlaps {{
+    {" ".join(f'"Trailers_GEN_{n}"' for n in GEN_LEAVES)}
+   }}
+   m_sInside {ref(XOB["GEN_Inside"])}
+  }}
+''', mass=T_GENERATOR, cost=120, labels="", number="516446", green=True)
+T15 = [FLATBED, PUMP, GENERATOR]

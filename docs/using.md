@@ -48,6 +48,18 @@ The pump trailer is plain green, like the real one. Four flaps cover its pipes, 
 
 The pump has no function yet: it holds no fuel and refuels nothing.
 
+## Generator
+
+![Trailer with the generator](images/generator.jpg)
+
+The generator trailer is plain green too and carries eight jerrycans at the front. Two flaps cover its engine, two doors its instruments. Use **Open left flap**, **Open right flap**, **Open left door** and **Open right door**. All of them close by themselves when the trailer drives off.
+
+![Right flap open, engine](images/generator-engine.jpg)
+
+![Doors open, instruments and sockets](images/generator-panel.jpg)
+
+The generator has no function yet: it does not run and makes no power, and the jerrycans are only for show.
+
 ## Number plate
 
 Tape the plate over at the rear, and take the tape off again.

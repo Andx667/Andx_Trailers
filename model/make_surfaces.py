@@ -1,9 +1,9 @@
-"""Surfaces of the trailers. After the script of the LKW 2t mil; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [T15] [T15Bed] [KPA] [KPAIn] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)"""
+"""Surfaces of the trailers. After the script of the LKW 2t mil; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [T15] [T15Bed] [KPA] [KPAIn] [GEN] [GENIn] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True; import camo_pattern as CP
-Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Trailers', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'T15', 'T15Bed', 'KPA', 'KPAIn', 'Wreck']
+Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Trailers', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'T15', 'T15Bed', 'KPA', 'KPAIn', 'GEN', 'GENIn', 'Wreck']
 fx = np.fft.fftfreq(T, 1 / T)[:, None]; fy = np.fft.rfftfreq(T, 1 / T)[None]; R = np.hypot(fx, fy)
 
 
@@ -57,7 +57,7 @@ PAINTED = 40
 
 
 def surface(s):
-    near = s in ('Cab', 'Room', 'Bat', 'Post'); clean = .2 if s in ('Room', 'Bat', 'Post') else .6 if s in ('Cab', 'KPAIn') else 1.      # the room is kept clean
+    near = s in ('Cab', 'Room', 'Bat', 'Post'); clean = .2 if s in ('Room', 'Bat', 'Post') else .6 if s in ('Cab', 'KPAIn', 'GENIn') else 1.      # the room is kept clean
     cloud, blot, grit, fine = noise(1, 2, 14, 1.), noise(2, 12, 90, .8), noise(3, 90, 420, .4), noise(4, *((420, 900) if near else (200, 560)), 0.)
     A, B, Q = (Image.open(os.path.join(H, 'export', f'surf_{s}_{k}.png')).convert('RGB') for k in 'ABN'); blur = lambda im, r: im.filter(ImageFilter.GaussianBlur(r)); ch = lambda im, i: np.asarray(im.getchannel(i), F) / 255
     As = blur(A, .8); dent, edge, wide, soft = ch(As, 0), ch(As, 1), ch(blur(A, 2.5), 2), ch(blur(A, 4), 1)
