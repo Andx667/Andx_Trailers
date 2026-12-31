@@ -1,0 +1,11 @@
+GenericEntity {
+ ID "F838BC951915F29D"
+ components {
+  MeshObject "{0D8A6E59625D23C6}" {
+  }
+  Hierarchy "{7811F65EBC90CD97}" {
+  }
+  Andx_TrailersPartComponent "{D558ABCE6F094241}" {
+  }
+ }
+}

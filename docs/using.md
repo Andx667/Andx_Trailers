@@ -5,9 +5,9 @@
 1. Back the truck up until its coupling is close to the eye of the drawbar.
 2. Get out and use **Couple trailer** at the drawbar.
 
-If the action is grey, the truck is still too far away. The support wheel and the two supports at the rear fold away by themselves. Lamps, indicators and brakes follow the truck from then on.
+If the action is grey, the truck is still too far away. The crank winds the support wheel in and it folds up, the two supports at the rear slide up, all by themselves. Lamps, indicators and brakes follow the truck from then on.
 
-To leave the trailer, stop and use **Uncouple trailer** at the drawbar.
+To leave the trailer, stop and use **Uncouple trailer** at the drawbar. The support wheel comes down again and is wound out.
 
 ![Drawbar and support wheel](images/drawbar.jpg)
 
@@ -15,11 +15,24 @@ To leave the trailer, stop and use **Uncouple trailer** at the drawbar.
 
 ![Boards and tailgate down](images/boards.jpg)
 
-Look at a board and use **Open side board** or **Open tailgate**. The warning boards at the rear fold away together with the tailgate.
+Look at a board and use **Open side board** or **Open tailgate**.
+
+## Canvas
+
+![Trailer with canvas](images/canvas.jpg)
+
+The canvas is on board from the start, taken down. Put it up at the rear while the trailer stands still:
+
+- **Put up canvas** or **Take down canvas** at the right of the opening, takes 10 seconds
+- **Roll up canvas flap** or **Close canvas flap** at the left of it
+
+The canvas is tied to the boards. Side boards open only while the canvas is down, the tailgate only while the flap is rolled up. Putting the canvas up closes open side boards.
+
+![Flap rolled up, tailgate down](images/canvas-rear.jpg)
 
 ## Supplies
 
-The flatbed holds **400 supplies** in two stacks. It starts empty. Load and unload at the rear, as on the supply trucks of the game.
+The trailer holds **400 supplies** in two stacks. It starts empty. Load and unload at the rear, as on the supply trucks of the game.
 
 ![400 supplies on the bed](images/supplies.jpg)
 

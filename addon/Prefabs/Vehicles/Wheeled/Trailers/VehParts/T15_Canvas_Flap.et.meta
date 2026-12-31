@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F838BC951915F29D}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_Canvas_Flap.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

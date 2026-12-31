@@ -121,12 +121,14 @@ def part(p, since):
         if o.name not in since: o['part'] = p
 
 
-def many(name, parts, m=GREEN, size=None):
-    """(corners, faces) of many pieces in one mesh, not welded together"""
+def many(name, parts, m=GREEN, size=None, look=None):
+    """(corners, faces) of many pieces in one mesh, not welded together. look: where single flat faces look to, Blender guesses that"""
     v, f = [], []
     for a, b in parts: k = len(v); v += a; f += [tuple(k + i for i in q) for q in b]
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in v], [], f); me.materials.append(m); o = bpy.data.objects.new(name, me); col.objects.link(o)
-    b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); smooth(o); return small(o, size) if size else o
+    b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces)
+    if look: b.normal_update(); bmesh.ops.reverse_faces(b, faces=[q for q in b.faces if q.normal.dot(V(look)) < 0])
+    b.to_mesh(me); b.free(); smooth(o); return small(o, size) if size else o
 
 
 def bolts(name, items, r=.009, h=.008, m=DARK, s=.06): return many(name, [p for c, d in items for p in hexa(c, d, r, h)], m, s)

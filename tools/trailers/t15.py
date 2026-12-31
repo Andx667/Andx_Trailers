@@ -5,7 +5,7 @@ sheets(("T15", "T15Bed"), "Flecktarn")
 XOB = {n: model(n) for n in MAN if n.startswith("T15_") and "_Light_" not in n}
 TR = MAN["t15"]; T_ = "T15_"
 T_MASS = 1820 + 600      # empty with the multi-purpose body (data) and part of a load, estimate: the game does not weigh supplies
-T_STAND = 2.5      # seconds of the support wheel
+T_STAND = 1.6      # seconds of the support wheel, once for the leg and once for the crank
 WHEEL = prefab("T15_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
  ID "@ID@"
  components {{
@@ -62,9 +62,9 @@ def trailer_light(key, conf, lamp):
 
 T_LIGHT_SLOTS = [q for s in "LR" for q in (trailer_light("rear" + s, TAIL, "Rear_" + s), trailer_light("brake" + s, STOP, "Brake_" + s), trailer_light("ind" + s, HAZARD[s], "Indicator_R" + s))]
 T_SURFACES = [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(x)}\n RegisterDamage 1\n LightType {KIND[n.split('_')[0]][0]}" + (f"\n LightSide {int(n[-1] == 'R')}" if n[0] == "I" else "") + f"\n EmissiveOnMultiplier {KIND[n.split('_')[0]][1]}\n}}" for n, x in T_SURFACE.items()]
-# what moves: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds. The model is as on the road, the signal of the coupling script lets support wheel and rear supports down.
+# what moves: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds. The model is as on the road, the coupling script lets support wheel and rear supports down with one signal and then winds the wheel out with a second one.
 # Warning boards and gate share one signal and one time: turning alike they never meet, whichever way it goes
-T_MOVES = {"T15_Support": ("v_support", "Rotation", 0, TR["fold"], T_STAND, "T15_Support"), "T15_Legs": ("v_legs", "Translate", 1, -TR["up"], T_STAND, "T15_Support"),
+T_MOVES = {"T15_Support": ("v_support", "Rotation", 0, TR["fold"], T_STAND, "T15_Support"), "T15_Crank": ("v_support_crank", "Rotation", 1, 4 * 360, T_STAND, "T15_Crank"), "T15_Wind": ("v_support_wheel", "Translate", 1, -TR["lift"], T_STAND, "T15_Crank"), "T15_Legs": ("v_legs", "Translate", 1, -TR["up"], T_STAND, "T15_Support"),
            "T15_Board_L": ("v_board_l", "Rotation", 2, -130, 1.3, "T15_Board_L"), "T15_Board_R": ("v_board_r", "Rotation", 2, 130, 1.3, "T15_Board_R"),
            "T15_Gate": ("v_board_rear", "Rotation", 0, 130, 1.6, "T15_Gate"), "T15_Warning": ("v_warning", "Rotation", 0, 125, 1.6, "T15_Gate")}
 T_PROCS = [proc(s + "01", ROLL, [f"v_wheel_{s}01"]) for s in "lr"] + [proc(n, ref(animation(n, *v[:5], XOB["T15_Chassis"], v[5])), [v[0]]) for n, v in T_MOVES.items()]
@@ -164,7 +164,25 @@ T_PARTS = {n: prefab(T_ + n, "VehParts", f'''GenericEntity {{
   Andx_TrailersPartComponent {I(T_ + n + "part")} {{
   }}
  }}
-}}''') for n in ("Board_L", "Board_R", "Gate", "Warning")}      # burnt, they are part of the wrecks
+}}''') for n in ("Board_L", "Board_R", "Gate")}      # burnt, they are part of the wrecks
+T_SHOWN = {n: prefab(T_ + n, "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I(T_ + n + "mesh")} {{
+  }}
+  Hierarchy {I(T_ + n + "hierarchy")} {{
+  }}
+  Andx_TrailersPartComponent {I(T_ + n + "part")} {{
+  }}
+ }}
+}}''') for n in ("Warning", "Canvas", "Canvas_Flap")}      # empty until a component of the trailer gives them a model
+
+
+def shown(name, bone):
+    return f'''EntitySlotInfo {name} {{
+ PivotID "{bone}"
+ Prefab {ref(T_SHOWN[name])}
+}}'''
 
 
 def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", mass=T_MASS, com=None, cost=60, symbol=5, labels="TRAIT_SUPPLYSTORAGE_LARGE", tail=""):
@@ -176,6 +194,7 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
  MergePhysics 1
  Prefab {ref(T_PARTS[n])}
 }}''' for n, b in parts.items()]
+    hold.append(shown("Warning", "v_warning"))
     return prefab(name, "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheeled_Truck_Base.et" {{
  ID "@ID@"
  components {{
@@ -274,11 +293,16 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
    m_sLeft "2"
    m_eSymbol {symbol}
   }}
+  Andx_TrailersWarningBoardsComponent {I("warningboards")} {{
+   m_sModel {ref(XOB["T15_Warning"])}
+  }}
   Andx_CoreSignalsComponent {I("signalvalues")} {{
   }}
   Andx_CoreTrailerComponent {I("trailer")} {{
    m_vEye {eye[0]:g} {eye[2]:g} {eye[1]:g}
    m_sSupportSignal "Trailers_T15_Support"
+   m_sCrankSignal "Trailers_T15_Crank"
+   m_fCrankTime {T_STAND}
   }}
 {more}  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
@@ -309,10 +333,17 @@ def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", m
 }}''')
 
 
-# ---------------------------------------------------------------- flatbed: the multi-purpose body, open. Boards on three sides, 400 supplies in two stacks
-T_BOARDS = {"Board_L": "v_board_l", "Board_R": "v_board_r", "Gate": "v_board_rear", "Warning": "v_warning"}
+# ---------------------------------------------------------------- the multi-purpose body, open. Boards on three sides, 400 supplies in two stacks. The canvas is an option of the players, not a vehicle of its own (Andx)
+
+
+def board(key, signals, contexts, on, off, gate=False):
+    """a flap to which the canvas is tied"""
+    return flap(key, signals, contexts, on, off).replace("Andx_TrailersSignalAction", "Andx_TrailersBoardAction", 1)[:-1] + (" m_bGate 1" + nl if gate else "") + "}"
+
+
+T_BOARDS = {"Board_L": "v_board_l", "Board_R": "v_board_r", "Gate": "v_board_rear"}
 T_REAR = context("door_rear", "v_root", f"0 1.45 {TR['rear']}", 0.75, "0 180 0")
-T_FLAPS = [flap("trailergate", ("T15_Gate",), ["door_rear"], "Open tailgate", "Close tailgate"), *(flap("trailerboard" + s, ("T15_Board_" + s,), ["board_" + s.lower()], "Open side board", "Close side board") for s in "LR")]
+T_FLAPS = [board("trailergate", ("T15_Gate",), ["door_rear"], "Open tailgate", "Close tailgate", True), *(board("trailerboard" + s, ("T15_Board_" + s,), ["board_" + s.lower()], "Open side board", "Close side board") for s in "LR")]
 T_SIDES = [context(f"board_{s}", f"v_board_{s}", "0 0.25 0", 0.8, f"0 {a} 0") for s, a in (("l", -90), ("r", 90))]
 T_TRUNK = f'''  SCR_UniversalInventoryStorageComponent "{{5916C58171230A92}}" {{
    Attributes SCR_ItemAttributeCollection "{{5916C58172622508}}" {{
@@ -325,11 +356,29 @@ T_TRUNK = f'''  SCR_UniversalInventoryStorageComponent "{{5916C58171230A92}}" {{
    m_fMaxWeight 1680
   }}
 '''
-FLATBED = trailer("Trailer_1_5t_Flatbed", "Trailer 1.5 t", body("Body_Flatbed"), T_BOARDS, [f'''EntitySlotInfo SupplyStorage_{i + 1:02} {{
+CLOTH_PLACES = [context("canvas", "v_root", f"0.75 2.2 {TR['rear']}", 0.45, "0 180 0"), context("flap", "v_root", f"-0.35 2.2 {TR['rear']}", 0.45, "0 180 0")]
+CLOTH_ACTS = [f'''Andx_TrailersCanvas{cls}Action {I("canvas" + ctx)} {{
+ ParentContextList {{
+  "{ctx}"
+ }}
+ Duration {t}
+}}''' for cls, ctx, t in (("Fit", "canvas", 10), ("Flap", "flap", 2))]
+
+
+CANVAS = f'''  Andx_TrailersCanvasComponent {I("canvas")} {{
+   m_sCamouflage {ref(CLOTHS["Canvas_Camo"])}
+   m_sRoof {ref(XOB["T15_Canvas"])}
+   m_sFlapDown {ref(XOB["T15_Canvas_Flap"])}
+   m_sFlapUp {ref(XOB["T15_Canvas_Flap_Up"])}
+  }}
+'''
+
+
+FLATBED = trailer("Trailer_1_5t_Flatbed", "Trailer 1.5 t", body("Body_Flatbed"), T_BOARDS, [shown("Canvas", "v_root"), shown("Canvas_Flap", "v_root"), *(f'''EntitySlotInfo SupplyStorage_{i + 1:02} {{
  PivotID "v_root"
  Offset {(-0.52, 0.52)[i]} {TR["floor"]} -0.165
  Angles 0 {(1.2, 179.1)[i]} 0
  MergePhysics 1
  Prefab {ref(stack(200))}
-}}''' for i in range(2)], [T_REAR, *T_SIDES], [*T_FLAPS, STORAGE, *supply_actions("door_rear")], T_TRUNK + STORE, tail=nl + " m_eVehicleType SUPPLY_TRUCK")
+}}''' for i in range(2))], [T_REAR, *T_SIDES, *CLOTH_PLACES], [*T_FLAPS, *CLOTH_ACTS, STORAGE, *supply_actions("door_rear")], CANVAS + T_TRUNK + STORE, tail=nl + " m_eVehicleType SUPPLY_TRUCK")
 T15 = [FLATBED]

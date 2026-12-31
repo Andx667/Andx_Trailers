@@ -110,6 +110,14 @@ class Andx_TrailersTool : NetApiHandler
 		}
 		if (cmd == "place")
 			return Place(arg);
+		if (cmd == "key")
+			return Key(arg);
+		if (cmd == "canvas") // 0 down, 1 up, 2 closed all round
+			return Setting(Andx_TrailersCanvasEditorAttribute, arg);
+		if (cmd == "camouflage")
+			return Setting(Andx_TrailersCamouflageEditorAttribute, arg);
+		if (cmd == "boards")
+			return Setting(Andx_TrailersWarningBoardsEditorAttribute, arg);
 		if (cmd == "pick")
 			return Pick(arg);
 		if (cmd == "fuel")
@@ -571,7 +579,34 @@ class Andx_TrailersTool : NetApiHandler
 		api.BeginEntityAction("Trailers test");
 		IEntitySource source = api.CreateEntity(words[0], "", api.GetCurrentEntityLayerId(), null, position, vector.Zero);
 		api.EndEntityAction();
+		s_Placed = source;
 		return "placed " + (source != null) + " at " + position;
+	}
+
+	protected static IEntitySource s_Placed;
+
+	//! "component attribute value" while editing: changes the vehicle placed last, as its properties in the World Editor do
+	protected string Key(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		WorldEditor editor = Workbench.GetModule(WorldEditor);
+		WorldEditorAPI api = editor.GetApi();
+		if (!s_Placed || !api || words.Count() != 3)
+			return "place a vehicle first";
+		array<ref ContainerIdPathEntry> path = {new ContainerIdPathEntry(words[0])};
+		api.BeginEntityAction("Trailers test");
+		bool done = api.SetVariableValue(s_Placed, path, words[1], words[2]);
+		api.EndEntityAction();
+		string models;
+		IEntity child = api.SourceToEntity(s_Placed).GetChildren();
+		while (child)
+		{
+			if (child.GetVObject())
+				models += " " + FilePath.StripPath(child.GetVObject().GetResourceName());
+			child = child.GetSibling();
+		}
+		return "set " + done + ", models:" + models;
 	}
 
 	//! "x z" in the game: takes the vehicle that stands there for the other commands

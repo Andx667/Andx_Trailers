@@ -257,6 +257,18 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       "v_support"
      }
     }
+    ProcAnimParams "{D4038240F0751556}" {
+     ResourceName "{BE10A4050B1459E7}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Crank.pap"
+     BoneNames {
+      "v_support_crank"
+     }
+    }
+    ProcAnimParams "{D8D3B8D7AD943004}" {
+     ResourceName "{DBE27ACD9ECE0C0D}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Wind.pap"
+     BoneNames {
+      "v_support_wheel"
+     }
+    }
     ProcAnimParams "{B6AE16065D389DD8}" {
      ResourceName "{8B4301FA4B2069DC}Assets/Vehicles/Wheeled/Trailers/Anims/Trailers_T15_Legs.pap"
      BoneNames {
@@ -301,11 +313,22 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
    m_sLeft "2"
    m_eSymbol 5
   }
+  Andx_TrailersWarningBoardsComponent "{C70454D36323D68B}" {
+   m_sModel "{92F12EE2F999BC88}Assets/Vehicles/Wheeled/Trailers/T15_Warning.xob"
+  }
   Andx_CoreSignalsComponent "{5285503858E4B2AB}" {
   }
   Andx_CoreTrailerComponent "{CA9CBD04249C278A}" {
    m_vEye 0 0.9 2.985
    m_sSupportSignal "Trailers_T15_Support"
+   m_sCrankSignal "Trailers_T15_Crank"
+   m_fCrankTime 1.6
+  }
+  Andx_TrailersCanvasComponent "{277E55D97F95E007}" {
+   m_sCamouflage "{04020C61A14C6BCC}Assets/Vehicles/Wheeled/Trailers/Data/Canvas_Camo.emat"
+   m_sRoof "{143FBA9760AF1605}Assets/Vehicles/Wheeled/Trailers/T15_Canvas.xob"
+   m_sFlapDown "{218A634C19FF64A5}Assets/Vehicles/Wheeled/Trailers/T15_Canvas_Flap.xob"
+   m_sFlapUp "{436EC99B2DAEA6B0}Assets/Vehicles/Wheeled/Trailers/T15_Canvas_Flap_Up.xob"
   }
   SCR_UniversalInventoryStorageComponent "{5916C58171230A92}" {
    Attributes SCR_ItemAttributeCollection "{5916C58172622508}" {
@@ -403,8 +426,15 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
     }
     EntitySlotInfo Warning {
      PivotID "v_warning"
-     MergePhysics 1
      Prefab "{DF7676280265A44C}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_Warning.et"
+    }
+    EntitySlotInfo Canvas {
+     PivotID "v_root"
+     Prefab "{DDA6B98936587DBD}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_Canvas.et"
+    }
+    EntitySlotInfo Canvas_Flap {
+     PivotID "v_root"
+     Prefab "{F838BC951915F29D}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_Canvas_Flap.et"
     }
     EntitySlotInfo SupplyStorage_01 {
      PivotID "v_root"
@@ -473,6 +503,26 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      Radius 0.8
      Omnidirectional 0
     }
+    UserActionContext "{22445735D4D089E8}" {
+     ContextName "canvas"
+     Position PointInfo "{EAB577ADB304878A}" {
+      PivotID "v_root"
+      Offset 0.75 2.2 -1.49
+      Angles 0 180 0
+     }
+     Radius 0.45
+     Omnidirectional 0
+    }
+    UserActionContext "{60711E1E6D0B4325}" {
+     ContextName "flap"
+     Position PointInfo "{E6BB2A0DB1B1BE34}" {
+      PivotID "v_root"
+      Offset -0.35 2.2 -1.49
+      Angles 0 180 0
+     }
+     Radius 0.45
+     Omnidirectional 0
+    }
    }
    additionalActions {
     Andx_CoreCoupleAction "{4C4F0C0B4E60EDE3}" {
@@ -495,7 +545,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      Duration 5
      m_bTape 0
     }
-    Andx_TrailersSignalAction "{722BAC27252E3847}" {
+    Andx_TrailersBoardAction "{722BAC27252E3847}" {
      ParentContextList {
       "door_rear"
      }
@@ -506,8 +556,9 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      }
      m_sTextOn "Open tailgate"
      m_sTextOff "Close tailgate"
+     m_bGate 1
     }
-    Andx_TrailersSignalAction "{E6B344736FC6893F}" {
+    Andx_TrailersBoardAction "{E6B344736FC6893F}" {
      ParentContextList {
       "board_l"
      }
@@ -519,7 +570,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      m_sTextOn "Open side board"
      m_sTextOff "Close side board"
     }
-    Andx_TrailersSignalAction "{17F5BF2BAECC8257}" {
+    Andx_TrailersBoardAction "{17F5BF2BAECC8257}" {
      ParentContextList {
       "board_r"
      }
@@ -530,6 +581,18 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      }
      m_sTextOn "Open side board"
      m_sTextOff "Close side board"
+    }
+    Andx_TrailersCanvasFitAction "{9A57C8DD595700D1}" {
+     ParentContextList {
+      "canvas"
+     }
+     Duration 10
+    }
+    Andx_TrailersCanvasFlapAction "{8D0B3D59DFB8F36C}" {
+     ParentContextList {
+      "flap"
+     }
+     Duration 2
     }
     SCR_OpenVehicleStorageAction "{CB95FB542FF7C50B}" : "{4758882BA3638A5D}Prefabs/Vehicles/Core/Configs/Actions/OpenVehicleStorageAction.conf" {
      ParentContextList {

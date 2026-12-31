@@ -53,6 +53,8 @@ def sheets(names, paint):
 MATERIAL["Wreck_Burnt"] = emat("Wreck_Burnt", BCRMap=tex("Trailers_Wreck_BCR"), NMOMap=tex("Trailers_Paint_NMO"))
 MATERIAL["Number_Plate"] = emat("Number_Plate", BCRMap=tex("Trailers_Plate_BCR"))      # everything but the digits
 TAPED = emat("Number_Plate_Taped", BCRMap=tex("Trailers_Plate_Tape_BCR"), NMOMap=tex("Trailers_Plate_Tape_NMO"))
+CLOTHS = {n: emat(n, BCRMap=tex(f"Trailers_{'Canvas_Camo' if n == 'Canvas_Camo' else 'Canvas'}_BCR"), NMOMap=tex("Trailers_Canvas_NMO"), DetailNormalPower=0.4, DetailNormalMap='"{61DE3875B9DBD343}Assets/_SharedData/Fabric/ST_FabricWrinkles_1m_01_NMO.edds"', DetailNormalMapUVTransform=f"MatUVTransform {I('weave' + n)} {{\n  TilingU 5\n  TilingV 5\n }}") for n in ("Canvas", "Canvas_Camo", "Canvas_Inside")}      # sheet of 4.9 m, see model/canvas.py
+MATERIAL.update(Canvas=CLOTHS["Canvas"], Canvas_Inside=CLOTHS["Canvas_Inside"])
 SIGN = {}
 for t in sorted((ROOT / A / "Data/Signs").glob("*_A.tif")):      # one mask per character, coloured by the material
     key = t.stem[:-2]

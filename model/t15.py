@@ -49,7 +49,7 @@ blocks('Bar_Cross', [((-.40, .40), (1.10, 1.17), (.885, .970))]); prism('Bar_Hea
 a, b, d = BEAM['R']; w = V((d.y, -d.x)); at = lambda t, o, z: V((*(a.lerp(b, t) + w * (.0352 + o)), z))      # type plates on the outer face of the right beam [173, 200]
 for i, (t0, t1) in enumerate(((.40, .49), (.51, .60))):
     many(f'Bar_Label_{i}', [([at(t0, 0, .885), at(t1, 0, .885), at(t1, 0, .970), at(t0, 0, .970), at(t0, .0015, .885), at(t1, .0015, .885), at(t1, .0015, .970), at(t0, .0015, .970)], [(4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])], DARK, .15)
-    many(f'Bar_Label_Lines_{i}', [([at(t0 + (t1 - t0) * u, .002, z) for u, z in ((x0, z0), (x1, z0), (x1, z0 + .007), (x0, z0 + .007))], [(0, 1, 2, 3)]) for z0 in (.895, .907, .919, .931, .943, .955) for x0, x1 in ((.07, .45), (.52, .92))], LABEL, .06)
+    many(f'Bar_Label_Lines_{i}', [([at(t0 + (t1 - t0) * u, .002, z) for u, z in ((x0, z0), (x1, z0), (x1, z0 + .007), (x0, z0 + .007))], [(0, 1, 2, 3)]) for z0 in (.895, .907, .919, .931, .943, .955) for x0, x1 in ((.07, .45), (.52, .92))], LABEL, .06, look=X)
 # flange, tube with its bow, hinge with a pin across, shaft, eye [177, 187, 182]
 FZ = .928; hj = V((0, 2.50, .915)); u = (EYE - hj).normalized()
 many('Bar_Flange', [turned([(.060, 0), (.128, 0), (.132, .004), (.132, .020), (.128, .024), (.060, .024)], (0, 1.943, FZ), Y, 40), turned([(.060, 0), (.128, 0), (.132, .004), (.132, .020), (.128, .024), (.072, .024), (.066, .030)], (0, 1.970, FZ), Y, 40)])
@@ -120,7 +120,7 @@ for s, n in KS:
 prism('Rear_Bar', rect((-1.540, -1.490), (.420, .520), .008), 'x', -1.095, 1.095, GREEN, .002); boxes('Rear_Bar_Caps', [((s * 1.0945, s * 1.0975), (-1.536, -1.494), (.424, .516)) for s in (-1, 1)], BLACK, .2)
 for s, n in KS:
     t = lambda k: [(s * .945 + k * math.cos(a), .478 + k * math.sin(a)) for a in (math.pi / 2 + 2 * math.pi * i / 3 for i in range(3))]; prism(f'Reflector_Triangle_{n}', fillet(t(.105), .010), 'y', -1.549, -1.541, DARK, .001)
-    many(f'Reflector_Triangle_Red_{n}', [([V((c.x + .0405 * math.cos(a + f * math.pi), -1.5505, c.y + .0405 * math.sin(a + f * math.pi))) for a in (math.pi / 2 + 2 * math.pi * i / 3 for i in range(3))], [(0, 1, 2)]) for f, cs in ((0, [V((s * .945, .478)) + V((math.cos(a), math.sin(a))) * .043 for a in (math.pi / 2 + 2 * math.pi * i / 3 for i in range(3))]), (1, [V((s * .945, .478))])) for c in cs], RED, .2)
+    many(f'Reflector_Triangle_Red_{n}', [([V((c.x + .0405 * math.cos(a + f * math.pi), -1.5505, c.y + .0405 * math.sin(a + f * math.pi))) for a in (math.pi / 2 + 2 * math.pi * i / 3 for i in range(3))], [(0, 1, 2)]) for f, cs in ((0, [V((s * .945, .478)) + V((math.cos(a), math.sin(a))) * .043 for a in (math.pi / 2 + 2 * math.pi * i / 3 for i in range(3))]), (1, [V((s * .945, .478))])) for c in cs], RED, .2, look=-Y)
 # ---- lamps: wide one with indicator and brake light, two convoy lamps, side marker, fog lamp; number plate of two lines on the left [186, 187, 193]
 for s, n in KS:
     blocks(f'Lamp_Panel_{n}', [((s * .665, s * 1.125), (-1.440, -1.430), (1.040, 1.226))], GREEN); box(f'Lamp_Case_{n}', tuple(sorted((s * .690, s * .905))), (-1.462, -1.438), (1.092, 1.178), DARK, .006)
@@ -141,7 +141,7 @@ for s, n in KS:
     bolts(f'Warn_Bolts_{n}', [((s * (AX + .030), -1.465, 1.13), (s, 0, 0))], .013, .012); c = s * .872; F = rect((c - .2115, c + .2115), (1.290, 1.713), .022)
     prism(f'Warn_Plate_{n}', F, 'y', -1.556, -1.550, GREEN, .001); ring(f'Warn_Rim_{n}', F, rect((c - .2015, c + .2015), (1.300, 1.703), .016), 'y', -1.566, -1.549, GREEN, .002)
     f = lambda q: [V((c + s * a, -1.5572, z)) for a, z in q]      # red from the upper inner edge down to a slanting line, yellow around it: mirror images [180]
-    many(f'Warn_Yellow_{n}', [(f([(-.2015, 1.300), (.2015, 1.300), (.2015, 1.703), (.130, 1.703), (.075, 1.470), (-.2015, 1.430)]), [(0, 1, 4, 5), (1, 2, 3, 4)])], YELLOW); many(f'Warn_Red_{n}', [(f([(-.2015, 1.430), (.075, 1.470), (.130, 1.703), (-.2015, 1.703)]), [(0, 1, 2, 3)])], WRED)
+    many(f'Warn_Yellow_{n}', [(f([(-.2015, 1.300), (.2015, 1.300), (.2015, 1.703), (.130, 1.703), (.075, 1.470), (-.2015, 1.430)]), [(0, 1, 4, 5), (1, 2, 3, 4)])], YELLOW, look=-Y); many(f'Warn_Red_{n}', [(f([(-.2015, 1.430), (.075, 1.470), (.130, 1.703), (-.2015, 1.703)]), [(0, 1, 2, 3)])], WRED, look=-Y)
     many(f'Warn_Rivets_{n}', [rivet((c + a, -1.5572, z), -Y, .006) for a in (-.17, .17) for z in (1.33, 1.67)], CHROME, .05); blocks(f'Warn_Clips_{n}', [((s * (AX + .02), s * (AX + .10)), (-1.549, -1.505), (z, z + .03)) for z in (1.36, 1.60)], GREEN, .2)
 part('warning', since)
 # ==== multi-purpose body ---------------------------------------------------------------------------------------

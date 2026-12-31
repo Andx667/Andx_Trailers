@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{04020C61A14C6BCC}Assets/Vehicles/Wheeled/Trailers/Data/Canvas_Camo.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
