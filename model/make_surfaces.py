@@ -1,9 +1,9 @@
-"""Surfaces of the trailers. After the script of the LKW 2t mil; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [T15] [T15Bed] [KPA] [KPAIn] [GEN] [GENIn] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)"""
+"""Surfaces of the trailers. After the script of the LKW 2t mil; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [T15] [T15Bed] [KPA] [KPAIn] [GEN] [GENIn] [WTR] [WTRIn] [Water] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True; import camo_pattern as CP
-Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Trailers', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'T15', 'T15Bed', 'KPA', 'KPAIn', 'GEN', 'GENIn', 'Wreck']
+Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Trailers', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'T15', 'T15Bed', 'KPA', 'KPAIn', 'GEN', 'GENIn', 'WTR', 'WTRIn', 'Water', 'Wreck']
 fx = np.fft.fftfreq(T, 1 / T)[:, None]; fy = np.fft.rfftfreq(T, 1 / T)[None]; R = np.hypot(fx, fy)
 
 
@@ -38,7 +38,7 @@ def paint(S=CP.T15, name='Paint_Flecktarn_BCR', plain=False):
     a = np.broadcast_to(C(66, 72, 56), (N, N, 3)).copy()
     for m, c in () if plain else ((brown, (80, 67, 58)), (black, (43, 43, 42))): a += (C(*c) - a) * m[..., None]
     a *= (1 + .05 * cloud + .012 * fine + .035 * blot)[..., None]; k = 4 if plain else 1; save(name, a[::k, ::k] / 255, (.72 + .035 * cloud + .02 * fine)[::k, ::k])
-    if plain: return
+    if plain or S is not CP.T15: return
     print('PAINT', name, 'black %.2f brown %.2f' % (black.mean(), brown.mean()))
     h = noise(31, 160, 900, .4, False) * .4; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * .006; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * .006; z = 1 / np.sqrt(1 + dx * dx + dy * dy)
     save('Paint_NMO', -dx * z * .5 + .5, -dy * z * .5 + .5, np.zeros((T, T)), np.ones((T, T)))
@@ -57,7 +57,7 @@ PAINTED = 40
 
 
 def surface(s):
-    near = s in ('Cab', 'Room', 'Bat', 'Post'); clean = .2 if s in ('Room', 'Bat', 'Post') else .6 if s in ('Cab', 'KPAIn', 'GENIn') else 1.      # the room is kept clean
+    near = s in ('Cab', 'Room', 'Bat', 'Post'); clean = .2 if s in ('Room', 'Bat', 'Post') else .6 if s in ('Cab', 'KPAIn', 'GENIn', 'WTRIn') else 1.      # the room is kept clean
     cloud, blot, grit, fine = noise(1, 2, 14, 1.), noise(2, 12, 90, .8), noise(3, 90, 420, .4), noise(4, *((420, 900) if near else (200, 560)), 0.)
     A, B, Q = (Image.open(os.path.join(H, 'export', f'surf_{s}_{k}.png')).convert('RGB') for k in 'ABN'); blur = lambda im, r: im.filter(ImageFilter.GaussianBlur(r)); ch = lambda im, i: np.asarray(im.getchannel(i), F) / 255
     As = blur(A, .8); dent, edge, wide, soft = ch(As, 0), ch(As, 1), ch(blur(A, 2.5), 2), ch(blur(A, 4), 1)
@@ -94,4 +94,4 @@ def wreck():
 
 
 os.makedirs(OUT, exist_ok=True)
-for t in TODO: (paint(), paint(name='Paint_Green_BCR', plain=True)) if t == 'Paint' else paint(name='Paint_Green_BCR', plain=True) if t == 'Green' else wreck() if t == 'Wreck' else surface(t)
+for t in TODO: (paint(), paint(name='Paint_Green_BCR', plain=True)) if t == 'Paint' else paint(name='Paint_Green_BCR', plain=True) if t == 'Green' else paint(CP.WTR, 'Paint_Flecktarn_Water_BCR') if t == 'Water' else wreck() if t == 'Wreck' else surface(t)

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{547F3CCD5F67E3E9}Prefabs/Vehicles/Wheeled/Trailers/VehParts/WTR_Door_L.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

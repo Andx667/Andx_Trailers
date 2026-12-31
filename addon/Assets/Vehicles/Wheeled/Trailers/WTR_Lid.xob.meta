@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{86E13EB4DEFB8578}Assets/Vehicles/Wheeled/Trailers/WTR_Lid.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "WTR_Lid.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{C27A53C5ED387B52}" {
+     SourceMaterial "Paint_WTR"
+     AssignedMaterial "{62F1CF8B861D375B}Assets/Vehicles/Wheeled/Trailers/Data/Paint_WTR.emat"
+    }
+    MaterialAssignClass "{0C93D5B3316AE494}" {
+     SourceMaterial "Paint_WTRIn"
+     AssignedMaterial "{4B1B867DB7DCC973}Assets/Vehicles/Wheeled/Trailers/Data/Paint_WTRIn.emat"
+    }
+    MaterialAssignClass "{A2568A82F596DAF0}" {
+     SourceMaterial "Parts_WTR"
+     AssignedMaterial "{9F3E65F2542A9281}Assets/Vehicles/Wheeled/Trailers/Data/Parts_WTR.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Leaf {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{9792A3202D72C6CB}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{AAC8556224D4C1E2}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{36E16075F4A9FF19}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6B26150FAD408E24}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{3BD7B94214355FC1}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

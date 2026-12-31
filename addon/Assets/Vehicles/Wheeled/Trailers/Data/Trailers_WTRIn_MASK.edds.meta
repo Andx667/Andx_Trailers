@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{8708B5F962B443CC}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_WTRIn_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_WTRIn_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

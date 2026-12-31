@@ -2,10 +2,12 @@
 from trailers.base import *
 
 sheets(("T15", "T15Bed", "KPA", "KPAIn", "GEN", "GENIn"), "Flecktarn")
+sheets(("WTR", "WTRIn"), "Flecktarn_Water")
 sheets(("T15",), "Green", "_Green")      # generator and fuel pump carry no camouflage: the same chassis with another paint
-XOB = {n: model(n) for n in MAN if n.startswith(("T15_", "KPA_", "GEN_")) and "_Light_" not in n}
+XOB = {n: model(n) for n in MAN if n.startswith(("T15_", "KPA_", "GEN_", "WTR_")) and "_Light_" not in n}
 TR = MAN["t15"]; T_ = "T15_"
 T_MASS = 1820 + 600      # empty with the multi-purpose body (data) and part of a load, estimate: the game does not weigh supplies
+T_WATER = 3300      # tank full, estimate: 3.5 t is the most the trailer may weigh
 T_GENERATOR = 1300 + 1790 + 160      # chassis and generator from their plates, eight full jerrycans
 T_PUMP = 2600      # fuel pump: estimate, chassis and as much again
 T_STAND = 1.6      # seconds of the support wheel, once for the leg and once for the crank
@@ -71,7 +73,8 @@ T_MOVES = {"T15_Support": ("v_support", "Rotation", 0, TR["fold"], T_STAND, "T15
            "T15_Board_L": ("v_board_l", "Rotation", 2, -130, 1.3, "T15_Board_L"), "T15_Board_R": ("v_board_r", "Rotation", 2, 130, 1.3, "T15_Board_R"),
            "T15_Gate": ("v_board_rear", "Rotation", 0, 130, 1.6, "T15_Gate"), "T15_Warning": ("v_warning", "Rotation", 0, 125, 1.6, "T15_Gate"),
            **{f"KPA_Flap_{n.upper()}": (f"v_kpa_{n}", "Rotation", axis, angle, 1.6, f"KPA_Flap_{n.upper()}") for n, axis, angle in (("l", 2, 76), ("r", 2, -76), ("f", 0, 76), ("a", 0, -76))},
-           **{f"GEN_{n}": (bone, "Rotation", axis, angle, seconds, f"GEN_{n}") for n, bone, axis, angle, seconds in (("Flap_L", "v_gen_l", 2, 78, 1.6), ("Flap_R", "v_gen_r", 2, -78, 1.6), ("Door_L", "v_gen_dl", 1, 105, 1.2), ("Door_R", "v_gen_dr", 1, -105, 1.2))}}
+           **{f"GEN_{n}": (bone, "Rotation", axis, angle, seconds, f"GEN_{n}") for n, bone, axis, angle, seconds in (("Flap_L", "v_gen_l", 2, 78, 1.6), ("Flap_R", "v_gen_r", 2, -78, 1.6), ("Door_L", "v_gen_dl", 1, 105, 1.2), ("Door_R", "v_gen_dr", 1, -105, 1.2))},
+           **{f"WTR_{n}": (bone, "Rotation", axis, angle, seconds, f"WTR_{n}") for n, bone, axis, angle, seconds in (("Door_L", "v_wtr_dl", 1, 105, 1.6), ("Door_R", "v_wtr_dr", 1, -105, 1.6), ("Lid", "v_wtr_lid", 2, -95, 1.6))}}
 T_PROCS = [proc(s + "01", ROLL, [f"v_wheel_{s}01"]) for s in "lr"] + [proc(n, ref(animation(n, *v[:5], XOB["T15_Chassis"], v[5])), [v[0]]) for n, v in T_MOVES.items()]
 
 
@@ -174,7 +177,7 @@ def leaf(n):
 }}''')
 
 
-T_PARTS = {**{n: leaf(T_ + n) for n in ("Board_L", "Board_R", "Gate")}, **{f"KPA_Flap_{n}": leaf(f"KPA_Flap_{n}") for n in "LRFA"}, **{f"GEN_{n}": leaf(f"GEN_{n}") for n in ("Flap_L", "Flap_R", "Door_L", "Door_R")}}
+T_PARTS = {**{n: leaf(T_ + n) for n in ("Board_L", "Board_R", "Gate")}, **{f"KPA_Flap_{n}": leaf(f"KPA_Flap_{n}") for n in "LRFA"}, **{f"GEN_{n}": leaf(f"GEN_{n}") for n in ("Flap_L", "Flap_R", "Door_L", "Door_R")}, **{f"WTR_{n}": leaf(f"WTR_{n}") for n in ("Door_L", "Door_R", "Lid")}}
 T_SHOWN = {n: prefab(T_ + n, "VehParts", f'''GenericEntity {{
  ID "@ID@"
  components {{
@@ -417,4 +420,17 @@ GENERATOR = trailer("Trailer_1_5t_Generator", "Trailer 1.5 t, generator 30 kW", 
    m_sInside {ref(XOB["GEN_Inside"])}
   }}
 ''', mass=T_GENERATOR, cost=120, labels="", number="516446", green=True)
-T15 = [FLATBED, PUMP, GENERATOR]
+
+
+# ---------------------------------------------------------------- water 1200 l on the same chassis: only doors and dome lid work so far. The warning boards fold away with either door
+WTR_LEAVES = {"Door_L": ("wtr_dl", "left door", "0.5 -0.05 -0.04", 180), "Door_R": ("wtr_dr", "right door", "-0.5 -0.05 -0.04", 180), "Lid": ("wtr_lid", "dome lid", "0.3 0.05 0", None)}
+WATER = trailer("Trailer_1_5t_Water", "Trailer 1.5 t, water 1200 l", body("WTR_Body"), {f"WTR_{n}": "v_" + v[0] for n, v in WTR_LEAVES.items()}, [shown("Inside", "v_root")],
+                [context(bone, "v_" + bone, at, 0.5 if a else 0.9, f"0 {a} 0" if a else None) for bone, _, at, a in WTR_LEAVES.values()],
+                [flap(bone, ("WTR_" + n, *(["T15_Gate"] if a else [])), [bone], f"Open {text}", f"Close {text}", [f"WTR_{o}" for o in ("Door_L", "Door_R") if a and o != n]) for n, (bone, text, _, a) in WTR_LEAVES.items()], f'''  Andx_TrailersFlapsComponent {I("flaps")} {{
+   m_aFlaps {{
+    {" ".join(f'"Trailers_WTR_{n}"' for n in WTR_LEAVES)} "Trailers_T15_Gate"
+   }}
+   m_sInside {ref(XOB["WTR_Inside"])}
+  }}
+''', mass=T_WATER, cost=80, labels="", number="807770")
+T15 = [FLATBED, PUMP, GENERATOR, WATER]

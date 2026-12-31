@@ -47,13 +47,16 @@ Data from its plates (63, 69): 2.28 x 1.50 x 1.385 m, 1,790 kg without trailer, 
 
 **Tested** (31 December 2026): Workbench: both flaps and both doors, also with the warning boards up, all closing by themselves when driving off, inside hidden once shut, wreck. Behind the LKW 2t mil and the KAT1 7 t, straight, both bends, braking and reverse: eye and coupling at most 4 mm apart, no script errors. Saving: tape, warning boards and paint come back, flaps and doors closed. Local server with one client: flaps, doors and tape the same on both sides before and after driving, eye off by at most 17 mm in 95 % of the time and 96 mm for a moment on the client, 41 mm on the server. Not tested: buying it at a depot, several players.
 
-### Versions to come
-Same chassis, photos in `refs/ulrich_anh127`.
+### Water 1200 l
+Photos 333 to 345. Model with opening doors and dome lid only, like the fuel pump. Chassis and body in Flecktarn, inside plain green.
 
-1. **Water, 1200 l** (333 to 345)
-    - The only one with camouflage on the body: lying round tank with dome and lid that opens upwards, long low locker at the front, locker with two doors at the rear, white stripe along the tank. Scheme of the body on photo 334
-    - Rear locker open (337 to 340): hand pump, valves, hoses, couplings; its doors open to the sides
-    - Gross weight 3.5 t, tank insulated and heated: only from adverts of dealers, no data sheet found. Sizes have to be measured in the photos
+**Measured** in photos 336, 343, 345 and 337, cameras solved together with the corners of platform, locker and cabinet (2 to 3 pixels off, 337 worse): tank 1.80 m wide and 1.41 m long, top at 2.24 m, locker, step, cabinet, straps, saddles, rail, white stripe. Camouflage of right side, left side and front traced through the same cameras. Inside from 337 to 340.
+
+**Estimates:** top view and closed doors of the camouflage (the bands of the sides carry on), inside behind what the photos show, angles (doors 105, lid 95 degrees), gross weight 3.5 t and drinking water tank insulated and heated (adverts of dealers, no data sheet found), mass in the game 3,300 kg, depot price 80. Number Y-80 7770. Plates carry lines instead of text.
+
+**Left out:** what lay loose in the lockers (hoses, couplings, valve, key; Andx), the inside of the front locker, of which there is no photo.
+
+**Tested** (31 December 2026): Workbench: doors and lid open and close, warning boards stay down until both doors are shut, everything closes when driving off, the inside is hidden once shut, wreck, saving and loading (plate cover and warning boards kept, doors shut). Driving behind LKW and KAT1: straight, bends, braking, reverse, eye and coupling at most 4 mm apart. Local server with one client: all 671 places and switches agree, also after 66 m of driving; on the client the eye is up to 85 mm off for a moment, 24 mm or less in 95 % of the time. No script errors. Not tested: purchase at a depot, several players, rough ground.
 
 ## Field kitchen TFK 250 (Kärcher), last
 A chassis of its own. All from the manual in `refs/tfk250`:

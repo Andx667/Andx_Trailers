@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{645AFA7174AF469C}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_WTRIn_MCR.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_WTRIn_MCR.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

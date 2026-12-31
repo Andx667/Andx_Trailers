@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{7BF5CDBA5C01706E}Assets/Vehicles/Wheeled/Trailers/WTR_Inside.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "WTR_Inside.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{0E1FC2F56E146FCF}" {
+     SourceMaterial "Paint_WTRIn"
+     AssignedMaterial "{4B1B867DB7DCC973}Assets/Vehicles/Wheeled/Trailers/Data/Paint_WTRIn.emat"
+    }
+    MaterialAssignClass "{E9C0A65F00FDE458}" {
+     SourceMaterial "Parts_WTRIn"
+     AssignedMaterial "{CBBD215FAF20B341}Assets/Vehicles/Wheeled/Trailers/Data/Parts_WTRIn.emat"
+    }
+   }
+   Common TXOCommonClass "{91EDEC5F169218A2}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{D2C473B71F440260}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{8A2099EC4932E7A4}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{F84B4C59E9D8FE84}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{29B1E68D9A169035}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

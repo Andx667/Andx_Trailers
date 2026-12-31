@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CBBD215FAF20B341}Assets/Vehicles/Wheeled/Trailers/Data/Parts_WTRIn.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

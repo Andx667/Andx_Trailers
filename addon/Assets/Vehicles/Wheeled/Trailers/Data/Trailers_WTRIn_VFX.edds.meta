@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{D48788FA6EB1B6FB}Assets/Vehicles/Wheeled/Trailers/Data/Trailers_WTRIn_VFX.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Trailers_WTRIn_VFX.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -100,8 +100,8 @@ HAZARD = {"L": f"{{2F2322478D3C2660}}{CORE}Lights/Light_HazardLeft.conf", "R": f
 KIND = {"Rear": (18, 20), "Brake": (64, 30), "Indicator": (256, 15)}      # light types: 2 low, 16 rear, 64 brake, 256 hazard and indicator; brightness
 
 
-def flap(key, signals, contexts, on, off):
-    """opens or closes several parts at once; the server decides"""
+def flap(key, signals, contexts, on, off, others=()):
+    """opens or closes several parts at once; the server decides. others: parts that need all but the first signal as well"""
     return f'''Andx_TrailersSignalAction {I("flap" + key)} {{
  ParentContextList {{
   {" ".join(chr(34) + c + chr(34) for c in contexts)}
@@ -111,7 +111,7 @@ def flap(key, signals, contexts, on, off):
  m_aSignals {{
   {" ".join(f'"Trailers_{s}"' for s in signals)}
  }}
- m_sTextOn "{on}"
+{" m_aOthers {" + nl + "  " + " ".join(f'"Trailers_{s}"' for s in others) + nl + " }" + nl if others else ""} m_sTextOn "{on}"
  m_sTextOff "{off}"
 }}'''
 

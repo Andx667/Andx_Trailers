@@ -4,6 +4,9 @@ class Andx_TrailersSignalAction : ScriptedUserAction
 	[Attribute("", UIWidgets.Auto, "Signals of the animations. The first one tells whether the parts are open")]
 	protected ref array<string> m_aSignals;
 
+	[Attribute("", UIWidgets.Auto, "Signals of other parts that also need all but the first signal: while one of them is open, closing leaves those as they are")]
+	protected ref array<string> m_aOthers;
+
 	[Attribute("Open", UIWidgets.EditBox, "Text while the parts are closed")]
 	protected string m_sTextOn;
 
@@ -25,6 +28,18 @@ class Andx_TrailersSignalAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
+	protected bool IsAnyOtherOpen(IEntity owner)
+	{
+		foreach (string signalName : m_aOthers)
+		{
+			if (Andx_CoreSignalsComponent.IsOn(owner.GetRootParent(), signalName))
+				return true;
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Nothing moves on a wreck
 	override bool CanBeShownScript(IEntity user)
 	{
@@ -39,8 +54,12 @@ class Andx_TrailersSignalAction : ScriptedUserAction
 			return;
 
 		bool open = !IsOpen();
-		foreach (string signalName : m_aSignals)
-			Andx_CoreSignalsComponent.Set(pOwnerEntity.GetRootParent(), signalName, open);
+		bool shared = !open && IsAnyOtherOpen(pOwnerEntity);
+		foreach (int i, string signalName : m_aSignals)
+		{
+			if (i == 0 || !shared)
+				Andx_CoreSignalsComponent.Set(pOwnerEntity.GetRootParent(), signalName, open);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
