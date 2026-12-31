@@ -197,8 +197,8 @@ def shown(name, bone):
 
 def trailer(name, title, main, parts, slots=(), contexts=(), acts=(), more="", mass=T_MASS, com=None, cost=60, symbol=5, labels="TRAIT_SUPPLYSTORAGE_LARGE", tail="", number="450744", green=False):
     """main: prefab of the body; parts: moving parts from T_PARTS and their bones"""
-    eye, support = TR["eye"], TR["support"]; ahead = MAN["T15_Chassis"]["points"]["COM_Trailer"][1]
-    nose = mass * 9.81 * ahead / support[1]; side = (mass * 9.81 - nose) / 2      # load of the support wheel and of each wheel, N
+    eye, support = TR["eye"], TR["support"]; ahead = MAN["T15_Chassis"]["points"]["COM_Trailer"][1] - TR["axle"]
+    nose = mass * 9.81 * ahead / (support[1] - TR["axle"]); side = (mass * 9.81 - nose) / 2      # load of the support wheel and of each wheel, N
     hold = [f'''EntitySlotInfo {n} {{
  PivotID "{b}"
  MergePhysics 1

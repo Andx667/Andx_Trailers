@@ -1,15 +1,16 @@
 """Single-axle trailer 1.5 t of the Bundeswehr (Anhänger, 2-Rad, 1,5 t, BWB 2300127) with its multi-purpose body: chassis, bed, boards. The wheel is that of the LKW 2t mil (parts/wheel.blend), truck and trailer share the 12.5 R 20.
 Sizes: data table of refs/ulrich_anh127 (list.json), lengths and heights along the side from photo 184, scale the tyre (1.06 m): bed 2.65 m and platform 1.24 m come out as in the table. Details with the photo's number in brackets. What is guessed is in PLAN.md, Estimates.
-Metres, +Y forward, +X right, ground Z 0, origin below the axle. Property 'part': chassis (default), bed, board_l, board_r, board_rear (turn about their lower edge), warning (the two boards with their arms, fold down before the gate opens), wheel.
+Metres, +Y forward, +X right, ground Z 0, origin 0.16 m ahead of the axle (WY). Property 'part': chassis (default), bed, board_l, board_r, board_rear (turn about their lower edge), warning (the two boards with their arms, fold down before the gate opens), wheel.
 Names decide the bone: Support_ = support wheel, folds up; Leg_ = rear supports, slide up.
 Run: blender -b --factory-startup -P model/t15.py   -> t15.blend"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 from closeup import *
-FLOORB = mat('Bed_Floor', (.075, .055, .042), .85); CHROME = mat('Chrome', (.5, .5, .5), .3); LABEL = mat('Label_White', (.70, .70, .68), .5); REFLECT = mat('Reflector_Orange', (.62, .20, .02), .4); YELLOW = mat('Warn_Yellow', (.80, .42, .01), .4); WRED = mat('Warn_Red', (.62, .02, .02), .4)
+FLOORB = mat('Bed_Floor', (.075, .055, .042), .85); CHROME = mat('Chrome', (.5, .5, .5), .3); REFLECT = mat('Reflector_Orange', (.62, .20, .02), .4); YELLOW = mat('Warn_Yellow', (.80, .42, .01), .4); WRED = mat('Warn_Red', (.62, .02, .02), .4)
 KS = ((-1, 'L'), (1, 'R')); 
 
 
+WY = -.16      # the axle lies behind the origin, wheel and mudguards almost in the middle of the platform [99, 184, 189, 336, 341]. The parts of the axle are made around Y 0 and moved at the end
 R, TX = .51, .945                       # loaded radius as on the truck; half the track: estimate, the tyres end 2 cm inside the mudguards
 PY, PX, PZ = (-1.43, 1.03), 1.165, 1.24      # platform: ends, half the width, top [data 2.46, 2.33, 1.24]
 BY, BX, BZ, BT = (-1.49, 1.16), 1.125, 1.335, 1.835      # bed: ends, half the width, floor and hinge of the boards, top [data 2.65, 2.25, boards 0.50]
@@ -80,15 +81,16 @@ blocks('Rack_Bar', [((x0 - .010, x1 + .010), (y1, y1 + .008), (.950, .985)), ((x
 # ---- mudguards: sheet in three folds, lip on the outside, stays [184, 171, 187, 9]
 GUARD = [(.735, .690), (.470, 1.190), (.440, 1.205), (-.510, 1.205), (-.540, 1.190), (-.780, .690)]
 for s, n in KS:
-    x = tuple(sorted((s * .800, s * 1.150))); sheet(f'Guard_{n}', GUARD, 'x', *x, .004); lip = [(.735, .690), (.470, 1.190), (.440, 1.205)], [(-.510, 1.205), (-.540, 1.190), (-.780, .690)]
+    x = tuple(sorted((s * .800, s * 1.150))); g = [V(p) for p in GUARD]; h = [p + V((0, -.004)) if 1 < i < 4 else p + V((.0035 if i < 2 else -.0035, -.002)) for i, p in enumerate(g)]; many(f'Guard_{n}', [([V((x_, *p)) for x_ in x for q in (a, b) for p in q], [(0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)]) for a, b in zip(zip(g, h), zip(g[1:], h[1:]))]);      # piece by piece: a thin bent polygon is split into wrong triangles
+    lip = [(.735, .690), (.470, 1.190), (.440, 1.205)], [(-.510, 1.205), (-.540, 1.190), (-.780, .690)]
     for i, q in enumerate(lip): many(f'Guard_Lip_{n}{i}', [([V((s * (1.150 + o), y + e * k, z - g * k)) for k, o in ((0, 0), (.060, 0), (.060, .004), (0, .004)) for y, z in q for e, g in (((-1, .25) if i == 0 else (1, .25)),)], [(0, 1, 4, 3), (1, 2, 5, 4), (6, 7, 10, 9), (7, 8, 11, 10), (0, 1, 10, 9), (1, 2, 11, 10), (3, 4, 7, 6), (4, 5, 8, 7)])])
     blocks(f'Guard_Stays_{n}', [((s * .72, s * .86), (.555, .585), (.94, .965)), ((s * .72, s * .86), (-.655, -.625), (.94, .965))], GREEN, .3)
     boxes(f'Guard_Flap_{n}', [((s * .81, s * 1.14), (.735, .743), (.600, .735)), ((s * .81, s * 1.14), (-.790, -.782), (.600, .735))], BLACK, .3); bolts(f'Guard_Bolts_{n}', [((s * x_, y, .715), (0, d, 0)) for x_ in (.86, .975, 1.09) for y, d in ((.744, 1), (-.791, -1))], .006, .005, DARK)
 # ---- boxes behind the wheels, one flap each [171, 184, 187, 189]
 for s, n in KS:
-    q = [(PY[0] + .005, 1.226), (PY[0] + .005, .935), (-.700, .935), (-.590, 1.226)]; prism(f'Locker_{n}', q, 'x', s * .700, s * 1.128, GREEN, .006); prism(f'Locker_Door_{n}', fillet([(PY[0] + .040, 1.175), (PY[0] + .040, .965), (-.745, .965), (-.665, 1.175)], .012), 'x', s * 1.128, s * 1.134, GREEN, .002)
-    many(f'Locker_Hinge_{n}', [pipe([(s * 1.133, a, 1.178), (s * 1.133, a + .07, 1.178)], .006, 8) for a in (-1.33, -1.05, -.79)], GREEN, .1)
-    for i, y in enumerate((-1.24, -.86)): many(f'Locker_Strap_{n}{i}', [block((s * 1.134, s * 1.139), (y - .020, y + .020), (.985, 1.09)), block((s * 1.137, s * 1.155), (y - .024, y + .024), (1.005, 1.018)), turned([(.010, 0), (.010, .012), (.006, .015)], (s * 1.138, y, 1.055), (s, 0, 0), 12)], GREEN, .13)
+    q = [(PY[0] + .005, 1.226), (PY[0] + .005, .935), (-.800, .935), (-.695, 1.226)]; prism(f'Locker_{n}', q, 'x', s * .700, s * 1.128, GREEN, .006); prism(f'Locker_Door_{n}', fillet([(PY[0] + .040, 1.175), (PY[0] + .040, .965), (-.845, .965), (-.770, 1.175)], .012), 'x', s * 1.128, s * 1.134, GREEN, .002)
+    many(f'Locker_Hinge_{n}', [pipe([(s * 1.133, a, 1.178), (s * 1.133, a + .07, 1.178)], .006, 8) for a in (-1.33, -1.10, -.87)], GREEN, .1)
+    for i, y in enumerate((-1.26, -.95)): many(f'Locker_Strap_{n}{i}', [block((s * 1.134, s * 1.139), (y - .020, y + .020), (.985, 1.09)), block((s * 1.137, s * 1.155), (y - .024, y + .024), (1.005, 1.018)), turned([(.010, 0), (.010, .012), (.006, .015)], (s * 1.138, y, 1.055), (s, 0, 0), 12)], GREEN, .13)
 # ---- axle: square tube, hubs with brake drums, leaf springs, cylinders, air tank [11, 13, 180, 184, 200]
 prism('Axle_Beam', rect((-.055, .055), (R - .055, R + .055), .012), 'x', -.74, .74, GREEN, .002)
 for s, n in KS:
@@ -102,7 +104,7 @@ for s, n in KS:
     many(f'Axle_Cylinder_{n}', [turned([(.02, 0), (.072, .004), (.078, .030), (.078, .052), (.070, .060), (.070, .105), (.052, .118), (.012, .120), (.012, .200)], (s * .44, .125, R + .09), V((s * .9, -.25, -.15)), 28)], DARK, .5)
     many(f'Axle_Damper_{n}', [turned([(.020, 0), (.030, .004), (.030, .20), (.022, .204), (.022, .34)], (s * .49, -.08, .49), V((-s * .12, -.35, 1)), 18)], DARK, .4)
 many('Air_Tank', [turned([(.02, -.36), (.075, -.352), (.108, -.325), (.115, -.30), (.115, .30), (.108, .325), (.075, .352), (.02, .36)], (0, .56, .985), X, 32)]); many('Air_Tank_Straps', [turned([(.114, -.02), (.119, -.02), (.119, .02), (.114, .02)], (x, .56, .985), X, 32) for x in (-.20, .20)], DARK, .3); many('Air_Tank_Drain', [turned([(.012, 0), (.012, .03), (.005, .035)], (0, .56, .872), -Z, 12)], CHROME, .1)
-blocks('Brake_Valve', [((-.07, .07), (.86, .97), (.985, 1.075)), ((-.03, .03), (.97, 1.01), (1.0, 1.06))], DARK, .3); cable('Brake_Hose_L', [(-.10, .56, .90), (-.20, .40, .78), (-.36, .25, .66), (-.42, .16, .62)], .009, BLACK, 8, .4); cable('Brake_Hose_R', [(.10, .56, .90), (.20, .40, .78), (.36, .25, .66), (.42, .16, .62)], .009, BLACK, 8, .4)
+blocks('Brake_Valve', [((-.07, .07), (.86, .97), (.985, 1.075)), ((-.03, .03), (.97, 1.01), (1.0, 1.06))], DARK, .3); cable('Brake_Hose_L', [(-.10, .56, .90), (-.20, .40, .78), (-.36, .25 + WY, .66), (-.42, .16 + WY, .62)], .009, BLACK, 8, .4); cable('Brake_Hose_R', [(.10, .56, .90), (.20, .40, .78), (.36, .25 + WY, .66), (.42, .16 + WY, .62)], .009, BLACK, 8, .4)
 # ---- spare wheel under the rear frame, on its winch, with the convoy cross in front [13, 180, 193]
 SC = V((0, -.905, .865))
 for n in ('Tyre', 'Tread', 'Rim'):
@@ -212,7 +214,9 @@ def sign(tag, c, right, up, k, part_):
 
 prism('Gate_Sign_Board', rect((-.700, -.350), (1.612, 1.768), .006), 'y', BY[0] - .003, BY[0] + .004, GREEN, .001)['part'] = 'board_rear'; sign('Gate', (-.525, BY[0] - .003, 1.688), X, Z, .72, 'board_rear')
 # ==== points for the export
-for n, p in {'eye': EYE, 'support': SP, 'legs': (0, -1.345, .80), 'warning': WP, 'board_l': (-BX + .012, ym, BZ), 'board_r': (BX - .012, ym, BZ), 'board_rear': (0, BY[0] + .012, BZ), 'floor': (0, 0, BZ), 'com': (0, .12, .85), 'locker_l': (-1.13, -1.05, 1.05), 'drawbar': (0, 2.3, .95)}.items(): e = bpy.data.objects.new('P_' + n, None); e.location = p; e.empty_display_size = .05; col.objects.link(e)
+for o in col.objects:
+    if o['part'] == 'wheel' or re.match('(Axle|Guard)_', o.name): o.data.transform(Matrix.Translation((0, WY, 0)))
+for n, p in {'eye': EYE, 'support': SP, 'legs': (0, -1.345, .80), 'warning': WP, 'board_l': (-BX + .012, ym, BZ), 'board_r': (BX - .012, ym, BZ), 'board_rear': (0, BY[0] + .012, BZ), 'floor': (0, 0, BZ), 'com': (0, WY + .12, .85), 'axle': (0, WY, R), 'locker_l': (-1.13, -1.10, 1.05), 'drawbar': (0, 2.3, .95)}.items(): e = bpy.data.objects.new('P_' + n, None); e.location = p; e.empty_display_size = .05; col.objects.link(e)
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); T_ = {}
 for o in col.objects:
     if o.type != 'EMPTY': k = sum(len(p.vertices) - 2 for p in o.evaluated_get(dg).to_mesh().polygons); T_.setdefault(o['part'], []).append((k, o.name))
