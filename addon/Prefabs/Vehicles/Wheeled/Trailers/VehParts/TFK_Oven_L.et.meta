@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B13A84F1ECDB3A88}Prefabs/Vehicles/Wheeled/Trailers/VehParts/TFK_Oven_L.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

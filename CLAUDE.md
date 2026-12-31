@@ -28,12 +28,13 @@ Arma Reforger mod: Bundeswehr trailers for any truck with a coupling from Andx C
 4. `python model/make_surfaces.py [Paint] [T15] [T15Bed] [Wreck]`: textures, two can run side by side (numpy and Pillow). `python model/make_sign_textures.py` only after a change to plates or signs
    Generator: the same with `gen` (`gen.py`, `gen_pictures.py`, `export_gen.py`, `-- gen`, sheets `GEN`, `GENIn`)
    Water: the same with `wtr` (`water.py`, `water_pictures.py`, `export_water.py`, `-- wtr`, sheets `WTR`, `WTRIn` and `Water`, the camouflage of its body)
+   Field kitchen: the same with `tfk` (`tfk.py`, `tfk_pictures.py`, `export_tfk.py`, `-- tfk`, sheets `TFK`, `TFKRoof`, `TFKTop` and `Kitchen`, its camouflage). `blender -b model/tfk.blend -P model/tfk_contacts.py` lists moving parts that touch something on their way
    Fuel pump: `model/kpa.py` (`kpa.blend`), `model/kpa_pictures.py`, `model/export_kpa.py` (after `export_t15.py`, which writes how the wreck lies), `bake_surface.py -- kpa`, sheets `KPA`, `KPAIn` and `Green` (plain paint of the chassis)
 5. `python tools/build_addon.py` (parts in `tools/trailers/`: base, one file per chassis, game), `python tools/workbench.py start`, `import`
 
 Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <command>` the one of Andx Core.
 
-**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump] [generator] [water]` with a running game, see the top of the script. The trailer stands straight behind the truck.
+**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump] [generator] [water] [kitchen]` with a running game, see the top of the script. The trailer stands straight behind the truck.
 
 **Tests need a truck:** an empty addon of your own that depends on this mod, LKW and KAT1, all folders in `-addonsDir`, its profile in `REFORGER_PROFILE` (without it `import` waits for the wrong log for 30 minutes). Server: `pwsh -File ../kat1_testserver/run_mod.ps1 -Car trailers`, one and a half minutes, compares every bone and switch of truck and trailer.
 
@@ -52,13 +53,16 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 
 **Water:** the same component with two doors and the dome lid. The doors turn through the warning boards, so either folds them away: `m_aOthers` of the action keeps them down while the other door is open. Body camouflaged (`WTR` in `camo_pattern.py`), loose things that lay in the lockers in the photos are left out (Andx).
 
-**Warning boards:** on every trailer, off by default (Andx). `Andx_TrailersWarningBoardsComponent` shows them; no colliders, not part of the wreck. Slots `Warning`, `Canvas` and `Canvas_Flap` hold empty entities until their component gives them a model. `tool boards|canvas|camouflage <value>` uses the Game Master's setting, `place` and then `key "component attribute value"` the World Editor's.
+**Field kitchen:** a chassis of its own (`chassis()` and `on=` of `trailer()` in `t15.py`), body and middle of the roof are part of it. Signals: `TFK_Left` and `TFK_Right` move wall, worktop and corner cloths of a side, `TFK_Ends` front and rear wall, which go up with the first side and come down with the last (`m_aOthers`). `m_bAll` is for the action that opens both, `m_sOnlyWith` offers the lids only while the roof is up, `m_aInside` closes them with it. The cloth of a corner hangs on the side wall while both walls are up. With the side shut `Andx_TrailersCornerClothsComponent` shows another one that turns with the end wall and lies behind the shut side wall on the road. No spare wheel (Andx).
+
+**Warning boards:** on every 1.5 t trailer, off by default (Andx). `Andx_TrailersWarningBoardsComponent` shows them; no colliders, not part of the wreck. Slots `Warning`, `Canvas` and `Canvas_Flap` hold empty entities until their component gives them a model. `tool boards|canvas|camouflage <value>` uses the Game Master's setting, `place` and then `key "component attribute value"` the World Editor's.
 
 **Tailgate:** the two warning boards stand before it. Both hang on one signal and take the same time: turning alike they never meet, whichever way it goes.
 
 **Wheel:** `model/parts/wheel.blend`, saved once from the LKW 2t mil with `save_wheel.py`: same tyre.
 
 ## Lessons
+- `turned()` closes both ends with a flat face: for a ring such as a tyre leave them off, or a disc hides the rim.
 - Check a measured place in several photos, best in cameras solved together: the axle, taken from one photo, was 0.16 m too far forward on three trailers.
 - A bent sheet as one thin polygon is split into wrong triangles and closes the whole opening: build it piece by piece (mudguards).
 - Faces that lie alone have no inside: `many(..., look=direction)` tells which way they look, or half of them are black in the game.
@@ -70,5 +74,6 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 - Pillow: `font.getbbox()` counts the space before a character, cut to the ink before measuring or fitting its width.
 - An export that stops says so without the word Error (`material ... has no swatch`): look for `EXPORT DONE`. Two calls of `mat()` with one name make two materials.
 - `hull()` joins points closer than 5 cm: a collider of a thin sloped plate needs 6 cm, or it comes out flat and the engine drops it.
+- Park every new trailer on a slope as well: with the centre of mass 0.1 m ahead of the axle it tips over backwards from 6 degrees. `feet` in the manifest gives it rollers in the air at the rear, which stand for the ground supports (field kitchen). The 1.5 t trailer has none yet and tips from about 13 degrees.
 - `spawn` deletes the vehicle before it unless the fifth word is `keep`.
 - A soldier on the bed walks over a closed board, on the LKW as well: a trait of the game. Whether a board has a collider shows `trace`, not walking.

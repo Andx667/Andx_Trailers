@@ -1,0 +1,8 @@
+GameEntity : "{A50B7F75B249F351}Prefabs/Vehicles/Core/Lights/VehicleEmissiveSurface_Base.et" {
+ ID "C6F2A154A9589FA5"
+ components {
+  MeshObject "{54DEF48745980A1F}" {
+   Object "{C9418AB4944E2BFD}Assets/Vehicles/Wheeled/Trailers/Lights/TFK_Light_Rear_L.xob"
+  }
+ }
+}

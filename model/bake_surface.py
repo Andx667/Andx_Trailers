@@ -1,5 +1,5 @@
 """Gives every part its own place on a sheet (second UV set) and bakes edges, recesses and rounded normals. After the KAT1's script of the same name.
-Sheets: chassis with wheel (T15), flatbed with boards (T15Bed), fuel pump (KPA) and what is inside it (KPAIn), generator and water trailer the same (GEN, GENIn, WTR, WTRIn). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
+Sheets: chassis with wheel (T15), flatbed with boards (T15Bed), fuel pump (KPA) and what is inside it (KPAIn), generator and water trailer the same (GEN, GENIn, WTR, WTRIn), field kitchen: body with chassis and wheel (TFK), roof (TFKRoof), steel (TFKTop). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
 Run after the export: blender -b export/t15_export.blend -P bake_surface.py -- t15   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. Close Workbench first, it takes the graphics memory"""
 import bpy, bmesh, json, math, os, re, subprocess, sys, time
 import numpy as np

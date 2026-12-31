@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "B22603EB24075646"
+ components {
+  MeshObject "{1A50A4322CF9F398}" {
+   Object "{E8137C4A0711063F}Assets/Vehicles/Wheeled/Trailers/TFK_Corner_FL.xob"
+  }
+  Hierarchy "{3860831F0A3516C8}" {
+  }
+  Andx_TrailersPartComponent "{A5B1EA9D1D6F046A}" {
+  }
+ }
+}

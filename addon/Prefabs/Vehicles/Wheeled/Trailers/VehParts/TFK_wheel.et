@@ -1,0 +1,18 @@
+GenericEntity : "{8DB4EEC64B2C8A08}Prefabs/Vehicles/Core/VehicleWheel_base.et" {
+ ID "3C317925E828481C"
+ components {
+  MeshObject "{4B42E716914465B9}" {
+   Object "{A5E9C809CBD212FA}Assets/Vehicles/Wheeled/Trailers/TFK_Wheel.xob"
+  }
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_WheelHitZone Wheel : "{47C1960CC52E85C0}Prefabs/Vehicles/Core/Configs/HitZones/Wheel_Offroad.conf" {
+     HZDefault 1
+     m_pDestructionHandler SCR_DestructionBaseHandler "{756E79E090D3ECE4}" {
+      m_bAllowHideWreck 0
+     }
+    }
+   }
+  }
+ }
+}

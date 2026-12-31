@@ -1,7 +1,7 @@
 """What the game has to know: list of the Game Master, vehicle depots, saved games. Part of tools/build_addon.py"""
-from trailers.t15 import *
+from trailers.tfk import *
 
-VEHICLES = [*T15]
+VEHICLES = [*T15, *TFK]
 
 
 def change(path, kind, text, original):

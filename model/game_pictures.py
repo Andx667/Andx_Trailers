@@ -1,6 +1,6 @@
 """Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
 Before: a Workbench with this addon and a mod that brings the truck (an empty addon of your own that depends on both, its profile in REFORGER_PROFILE), no other Workbench, a World Editor window as wide as possible, at least 1400 pixels. Then: tool open worlds/GameMaster/GM_Arland.ent, tool play.
-Run: python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump] [generator] [water]      without names: all.
+Run: python model/game_pictures.py [previews] [thumbnail] [behind] [details] [canvas] [pump] [generator] [water] [kitchen]      without names: all.
 After previews: tools/build_addon.py and import .edds. In every picture with a truck the trailer stands straight behind it"""
 import math
 import re
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import workbench as wb
 
 FOLDER = "Prefabs/Vehicles/Wheeled/Trailers/"
-TRAILERS = ["Trailer_1_5t_Flatbed", "Trailer_1_5t_FuelPump", "Trailer_1_5t_Generator", "Trailer_1_5t_Water"]
+TRAILERS = ["Trailer_1_5t_Flatbed", "Trailer_1_5t_FuelPump", "Trailer_1_5t_Generator", "Trailer_1_5t_Water", "Trailer_FieldKitchen"]
 TRUCK, PIN = "Prefabs/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Troops.et", 6.015      # LKW 2t mil, distance of the two origins when coupled
 X, Z, YAW = 2960, 1640, 200
 DOCS, SHOP = wb.ROOT.parent / "docs/images", wb.ROOT.parent / "workshop"
@@ -162,7 +162,17 @@ def water():
     t("user", "-14 0 -25", 1); guide("water-open", "-1.02 2.0 -4.3 .15 1.55 0 44", "11"); guide("water-lid", "-3.2 2.9 2.7 0 1.75 0 40")
 
 
-ALL = (previews, thumbnail, behind, details, canvas, pump, generator, water)
+def kitchen():
+    train(TRAILERS[4]); guide("kitchen", SIDE, "12")
+    trailer(TRAILERS[4])
+    t("user", "1.7 0 0", 1); act("Open right side"); t("user", "-14 0 -25", 4); guide("kitchen-one-side", "4.4 1.9 -5.2 0 1.4 0 44", "14")
+    t("user", "0 0 -1.8", 1); act("Open both sides"); t("user", "-14 0 -25", 4); guide("kitchen-open", "-5.2 1.9 4.9 0 1.4 0 44", "13")
+    for leaf, place in (("rear left lid", "-0.5 0 -1.7"), ("rear right lid", "0.5 0 -1.7"), ("left oven", "-0.5 0 -1.8"), ("right oven", "0.5 0 -1.8")):
+        t("user", place, 1); act(f"Open {leaf}")
+    t("user", "-14 0 -25", 2); guide("kitchen-lids", "1.3 1.95 -3.1 0 1.05 0 50")
+
+
+ALL = (previews, thumbnail, behind, details, canvas, pump, generator, water, kitchen)
 if __name__ == "__main__":
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:

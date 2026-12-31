@@ -58,7 +58,7 @@ Photos 333 to 345. Model with opening doors and dome lid only, like the fuel pum
 
 **Tested** (31 December 2026): Workbench: doors and lid open and close, warning boards stay down until both doors are shut, everything closes when driving off, the inside is hidden once shut, wreck, saving and loading (plate cover and warning boards kept, doors shut). Driving behind LKW and KAT1: straight, bends, braking, reverse, eye and coupling at most 4 mm apart. Local server with one client: all 671 places and switches agree, also after 66 m of driving; on the client the eye is up to 85 mm off for a moment, 24 mm or less in 95 % of the time. No script errors. Not tested: purchase at a depot, several players, rough ground.
 
-## Field kitchen TFK 250 (Kärcher), last
+## Field kitchen TFK 250 (Kärcher)
 A chassis of its own. All from the manual in `refs/tfk250`:
 
 | | |
@@ -78,5 +78,14 @@ A chassis of its own. All from the manual in `refs/tfk250`:
 
 - The eye can be set to the height of either truck: LKW 2t mil 0.90 m, KAT1 about 1.10 m
 - Overrun brake, torsion spring axle, support wheel at the drawbar, four ground supports in the corner lockers
-- To move: four roof parts, each held by two gas springs, two folding worktops, six lids, two oven doors, burner flaps, corner lockers, ground supports. The spare wheel sits on the rear roof part. Side walls of the tent can be hung in (010)
+- To move: four roof parts, two folding worktops, four kettle lids, two oven doors. Fixed: water kettles, burner flaps, corner lockers, ground supports, instruments
+- One side can stay shut (Andx), as in 061 and 062: front, rear and the other side are up, the corner cloths hang down to the shut wall
+- The spare wheel on the rear roof part is left out (Andx), with it the sign on it. The sign sits on the right oven door as in 072 and 075
+- Side walls of the tent (010) are left out, and what one photo alone shows (Andx)
 - The maker's lettering pressed into the sides (024) is left out
+
+**Measured** in photos 009 and 070 to 073, cameras solved together (3 to 5 pixels off): body, roof, wheels, lamps, doors. They show the body about 12 % deeper than the sketch in the manual, the photos count. Camouflage of the four sides traced through the same cameras. Kettles, lids and ovens from 030 to 045, 052, 062, 075 and 076.
+
+**Estimates:** camouflage of the roof's top, place of the number plate (before the left burner flap, no photo shows a military one), Y-250 812, roof angle (walls end 14.5 degrees below level), lids 54 degrees (45 to 75 in the photos, further two opposite ones would touch), mass in the game 2,400 kg, depot price 120, eye fixed at 0.90 m.
+
+**Tested** (31 December 2026): Workbench: one side, the other, both, lids only with the roof up, ovens, everything closing when driving off, wreck, saving (sign kept, comes back shut). Behind the LKW 2t mil and the KAT1 7 t, straight, both bends, braking and reverse up to the angle limit: eye and coupling at most 4 mm apart, leaning at most 6 degrees; needs the Andx Core that keeps a trailer upright at that limit, it tipped over before. Standing alone on six places of a meadow in four directions, up to 14 degrees: stays on its wheels. Local server with one client: 712 places and switches agree after 69 m, eye off by up to 38 mm on the server, on the client 63 mm or less in 95 % of the time and 178 mm for a moment. No script errors. Not tested: purchase at a depot, several players, driving on rough ground.

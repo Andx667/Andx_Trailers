@@ -4,4 +4,5 @@
 - Trailer 1.5 t, fuel pump: the KPA 800 with four opening flaps, without a function so far
 - Trailer 1.5 t, generator 30 kW: second generation, with two flaps, two doors and eight jerrycans, without a function so far
 - Trailer 1.5 t, water 1200 l: tank in Flecktarn with two rear doors and a dome lid, without a function so far
+- Field kitchen TFK 250: kettles and ovens under a roof that opens on the left, the right or both sides, without a function so far
 - Red and yellow warning boards at the rear for every trailer, off at the start, switched by the Game Master or in the World Editor
