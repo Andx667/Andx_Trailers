@@ -31,7 +31,7 @@ Kinematic model without tyre slip, truck with 4.5 m wheelbase and the coupling 1
 | Straight reverse, drawbar 3° off: folded to 50° after | 6.0 m | 6.8 m | 7.8 m |
 
 - The turntable needs **60 degrees** to each side
-- **Reversing folds it up within 4 to 10 m.** That is true to life, a driver has to correct all the time. In the game it would be a nuisance: see decision 2
+- **Reversing folds it up within 4 to 10 m.** That is true to life, a driver has to correct all the time. In the game it would be a nuisance: hence the lock
 
 ## How to build it in the engine
 
@@ -54,6 +54,7 @@ A test addon with plain boxes or the wheels of the 1.5 t trailer, never publishe
 | How fast does it follow? `Maximum Steering Speed` of the car controller limits it | less than 2 degrees behind at 30 km/h in a bend |
 | Does the joint with one locked axis hold? | length of the drawbar right to 1 cm, straight, bends, braking |
 | The same on the client of a server? The client replays its moves after a correction, and may do so without our steering and joint | no worse than the 1.5 t trailer. Also 50, 100 and 150 ms ping |
+| Does the lock work? | reverse 30 m straight and around a corner without folding, no jump when locking and unlocking |
 | Truck changes hands | `-Car swap`, 210 times without a crash |
 
 If only the kingpin fails: wheels steer on the spot, 50 degrees at most, and the turntable is only drawn. If the joint fails: `Physics6DOFSpringJoint`, or forces along the drawbar. If `SetSteering()` fails: B.
@@ -66,7 +67,7 @@ A subclass `Andx_CoreTurntableTrailerComponent`, so that the 1.5 t trailers and 
 | Eye | fixed in the trailer | at the end of the drawbar: turntable, length, angle |
 | New attributes | – | `m_vTurntable`, `m_fDrawbar`, `m_fMaxTurn` (60), signals for turning and tilting |
 | `Join()` | rolls the whole trailer over | first swings the drawbar to the coupling, then rolls it the rest. Backing up roughly is enough |
-| `CreateJoint()` | ball or fifth wheel | only the length |
+| `CreateJoint()` | ball or fifth wheel | only the length, locked also sideways |
 | `LimitAngle()` | truck to trailer | two limits: truck to drawbar, drawbar to trailer |
 | Coupled | – | every computer works the angle out from truck and trailer, nothing to send |
 | Left alone | support wheel | server keeps the angle (`RplProp`), saved with the vehicle. Drawbar sinks to the ground, as in 016 and 075 |
@@ -90,10 +91,16 @@ Brakes, lamps, handing over, wreck and the coupling of the truck stay.
 
 Only 1 to 3 carry risk. Steps 4 to 6 are work of the kind this project has done five times.
 
-## Decisions for Andx
-1. 7 t first? (proposed)
-2. Reversing: as in life, or with a **lock for the turntable** as an action at the drawbar? Locked straight, the trailer reverses like one with a single axle, which is much easier. Such locks exist, whether these trailers have one is not known. Proposed: with the lock, blocked above walking pace
-3. Load: fixed mass as with the 1.5 t trailer? (proposed: yes, about 5.5 t, test whether the KAT1 5 t still climbs with it)
+## Decisions (Andx)
+- **7 t first** (BWB 2300125)
+- **Lock for the turntable** to reverse with, see below. Whether the real trailers have one is not known: an addition for the game
+- **Fixed mass** whatever the load, as with the 1.5 t trailer. About 5.5 t (estimate), to be tested with the KAT1 5 t, also uphill
+
+### The lock
+- Action at the drawbar, "Lock turntable" and "Unlock turntable", only while standing or at walking pace and with the turntable within about 5 degrees of straight. The server decides, all players see it, saved with the vehicle
+- Locked: steering stays at 0, and the joint also holds the eye sideways. Up and down stays free, or trailer and truck would lift each other on bumps. The trailer then follows like one with a single axle, its front tyres scrub in bends
+- Limit of the angle while locked: truck to trailer, as in the Core today
+- Forgotten and driven off: still open. Proposed: it opens by itself above about 10 km/h forwards
 
 ## Sources for the engine
 - [Changes and improvements in 1.9](https://reforger.armaplatform.com/news/modding-update-sept-24-2026): kingpin axis, Steering class, simulation and animation apart, steering speed
