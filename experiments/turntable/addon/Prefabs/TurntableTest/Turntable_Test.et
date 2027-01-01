@@ -1,0 +1,259 @@
+Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
+ ID "2DB32BCCECB71626"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Object "{BCC33CA9EFA73912}Assets/TurntableTest/TT_Chassis.xob"
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 5500
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Turntable test"
+   }
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Differentials {
+     Differential Diff_Centre {
+      Parent "Gearbox"
+      Type LSD
+      Ratio 1
+      Strength 0
+      Output0 "Diff_01"
+      Output1 "Diff_02"
+     }
+    }
+    Gearbox Gearbox Gearbox {
+     Output "Diff_Centre"
+    }
+    Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      TorqueShare 0
+      HasHandbrake 1
+      Differential Differential Diff_01 {
+       Parent "Diff_Centre"
+       Type LSD
+       Ratio 1
+       Strength 0
+       Output0 "Wheel_L01"
+       Output1 "Wheel_R01"
+      }
+      Steering Steering "{E14018957841458D}" : "{68D2AC912EAFE640}Prefabs/Vehicles/Core/Configs/Steering/Steering_Hydraulic_Truck.conf" {
+      }
+      Suspension Suspension "{BAEBF09BE221F499}" {
+       MaxSteeringAngle 60
+       SpringRate 100
+       CompressionDamper 5300
+       RelaxationDamper 7700
+       MaxTravelUp 0.15
+       MaxTravelDown 0.12
+      }
+      Wheel Wheel "{45D1F204F87F5818}" {
+       Parent "Diff_01"
+       Radius 0.51
+       Mass 130
+       BrakeTorque 8000
+      }
+      Tyre Tyre "{903E1432E6F96DE5}" : "{753E4702500A4043}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Truck_Offroad.conf" {
+      }
+      Swaybar Swaybar "{1CC5E229D7EA1741}" {
+       Stiffness 8000
+      }
+      WheelPositions {
+       WheelPosition Wheel_L01 {
+        PivotID "v_wheel_l01"
+       }
+       WheelPosition Wheel_R01 {
+        PivotID "v_wheel_r01"
+       }
+      }
+      KingpinAxes {
+       AxisPosition "{EA6A2B6AD7541759}" {
+        PivotID "v_turntable"
+       }
+      }
+     }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      TorqueShare 0
+      HasHandbrake 1
+      Differential Differential Diff_02 {
+       Parent "Diff_Centre"
+       Type LSD
+       Ratio 1
+       Strength 0
+       Output0 "Wheel_L02"
+       Output1 "Wheel_R02"
+      }
+      Steering Steering "{B727A89DFC14B15B}" : "{2D65BD5AB26950B0}Prefabs/Vehicles/Core/Configs/Steering/Steering_NonSteeringAxle.conf" {
+      }
+      Suspension Suspension "{4D76A82834ED6E18}" {
+       MaxSteeringAngle 0
+       SpringRate 100
+       CompressionDamper 5300
+       RelaxationDamper 7700
+       MaxTravelUp 0.15
+       MaxTravelDown 0.12
+      }
+      Wheel Wheel "{6A7AB6D9A1AF496D}" {
+       Parent "Diff_02"
+       Radius 0.51
+       Mass 130
+       BrakeTorque 8000
+      }
+      Tyre Tyre "{9C8A5EA4C2500B38}" : "{753E4702500A4043}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Truck_Offroad.conf" {
+      }
+      Swaybar Swaybar "{F78E3BEDBFCE000D}" {
+       Stiffness 8000
+      }
+      WheelPositions {
+       WheelPosition Wheel_L02 {
+        PivotID "v_wheel_l02"
+       }
+       WheelPosition Wheel_R02 {
+        PivotID "v_wheel_r02"
+       }
+      }
+     }
+    }
+    TyreModel Pacejka2002 "{540384DC06DCAAEC}" : "{3A2522678B881097}Prefabs/Vehicles/Core/Configs/Pacejka/Pacejka2002_Truck_80s.conf" {
+     NominalLoad 13489
+     NominalRadius 0.51
+    }
+   }
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    SCR_CarControllerComponent "{20FB66C5BC92275B}" {
+    }
+   }
+  }
+  CarProcAnimComponent "{A201E6A6F82F2CDA}" {
+   Parameters {
+    ProcAnimParams "{436297A23B7C9E2B}" {
+     ResourceName "{21E337B6F88155D7}anims/proc/wheel.pap"
+     BoneNames {
+      "v_wheel_l01"
+     }
+    }
+    ProcAnimParams "{DF0D3EFD407D209F}" {
+     ResourceName "{21E337B6F88155D7}anims/proc/wheel.pap"
+     BoneNames {
+      "v_wheel_r01"
+     }
+    }
+    ProcAnimParams "{25D2D3E49AD6F57B}" {
+     ResourceName "{21E337B6F88155D7}anims/proc/wheel.pap"
+     BoneNames {
+      "v_wheel_l02"
+     }
+    }
+    ProcAnimParams "{DF44C7FC58E208A5}" {
+     ResourceName "{21E337B6F88155D7}anims/proc/wheel.pap"
+     BoneNames {
+      "v_wheel_r02"
+     }
+    }
+    ProcAnimParams "{FA2787622EC0E129}" {
+     ResourceName "{E04DD734C88944C3}Assets/TurntableTest/Anims/Trailers_TT_Turn.pap"
+     BoneNames {
+      "v_turntable"
+     }
+    }
+    ProcAnimParams "{E5C85C13C6D8442D}" {
+     ResourceName "{23B2A44A5EEA2A71}Assets/TurntableTest/Anims/Trailers_TT_Tilt.pap"
+     BoneNames {
+      "v_drawbar"
+     }
+    }
+   }
+  }
+  VehicleAnimationComponent "{50B803EAA459B0AF}" {
+   AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
+    AnimGraph "{509522ED511E9EFE}Assets/Vehicles/Wheeled/Ural4320/workspaces/URAL.agr"
+    AnimInstance "{D8F84469B3F2854B}Assets/Vehicles/Wheeled/Ural4320/workspaces/URAL_player.asi"
+   }
+  }
+  Andx_CoreSignalsComponent "{8A26DB6D196E84DA}" {
+  }
+  Andx_CoreTurntableTrailerComponent "{5B792EE6838E87F4}" {
+   m_fMaxAngle 50
+   m_iSupportWheel 4
+   m_vTurntable 0 0.9 2.025
+   m_fDrawbar 3.45
+   m_fHinge 0.9
+   m_fWheelbase 4.05
+   m_fMaxTurn 60
+   m_fRestTilt -19
+   m_sTurnSignal "Trailers_TT_Turn"
+   m_sTiltSignal "Trailers_TT_Tilt"
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    SCR_WheelSlotInfo Wheel_L01 {
+     PivotID "v_wheel_l01"
+     Angles 0 180 0
+     MergePhysics 1
+     Prefab "{5D217AEAE4C57BC9}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 0
+    }
+    SCR_WheelSlotInfo Wheel_R01 {
+     PivotID "v_wheel_r01"
+     MergePhysics 1
+     Prefab "{5D217AEAE4C57BC9}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 1
+    }
+    SCR_WheelSlotInfo Wheel_L02 {
+     PivotID "v_wheel_l02"
+     Angles 0 180 0
+     MergePhysics 1
+     Prefab "{5D217AEAE4C57BC9}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 2
+    }
+    SCR_WheelSlotInfo Wheel_R02 {
+     PivotID "v_wheel_r02"
+     MergePhysics 1
+     Prefab "{5D217AEAE4C57BC9}Prefabs/Vehicles/Wheeled/Trailers/VehParts/T15_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 3
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{356613EB2EA080B7}" {
+     ContextName "drawbar"
+     Position PointInfo "{23DC603E53D8C6D8}" {
+      PivotID "eye"
+      Offset 0 0.1 -0.6
+     }
+     Radius 0.9
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    Andx_CoreCoupleAction "{4C647045CFEDF7AF}" {
+     ParentContextList {
+      "drawbar"
+     }
+     Duration 2
+     "Sort Priority" 10
+    }
+    Andx_CoreTurntableLockAction "{B9911F0C06B74876}" {
+     ParentContextList {
+      "drawbar"
+     }
+     Duration 2
+     "Sort Priority" 20
+    }
+   }
+  }
+ }
+}

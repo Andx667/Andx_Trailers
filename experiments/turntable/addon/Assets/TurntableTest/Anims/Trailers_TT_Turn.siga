@@ -1,0 +1,82 @@
+ProcAnimSignalResClass {
+ Inputs {
+  IOPItemInputClass {
+   id 1
+   name "Trailers_TT_Turn"
+   tl -253 -15
+   children {
+    3
+   }
+  }
+  IOPInputValueClass {
+   id 5
+   name "Value 5"
+   tl -249 -186
+   children {
+    3
+   }
+   value 1
+  }
+ }
+ Ops {
+  IOPItemOpMulClass {
+   id 3
+   name "Mul 3"
+   tl -54 -153
+   children {
+    2
+   }
+   inputs {
+    ConnectionClass connection {
+     id 5
+     port 0
+    }
+    ConnectionClass connection {
+     id 1
+     port 0
+    }
+   }
+  }
+ }
+ Outputs {
+  IOPItemOutputClass {
+   id 2
+   name "Trailers_TT_Turn"
+   tl 216 -7
+   input 3
+  }
+ }
+ compiled IOPCompiledClass {
+  visited {
+   133 5 11 6
+  }
+  ins {
+   IOPCompiledIn {
+    data {
+     1 3
+    }
+   }
+   IOPCompiledIn {
+    data {
+     1 3
+    }
+   }
+  }
+  ops {
+   IOPCompiledOp {
+    data {
+     1 2 4 65536 0 0 0
+    }
+   }
+  }
+  outs {
+   IOPCompiledOut {
+    data {
+     0
+    }
+   }
+  }
+  processed 4
+  version 2
+ }
+}

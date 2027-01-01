@@ -44,7 +44,7 @@ Kinematic model without tyre slip, truck with 4.5 m wheelbase and the coupling 1
 **B, fallback: two vehicles.** Front carriage with drawbar and the trailer on top, joined like a semitrailer. `Andx_CoreTrailerComponent` and `Andx_CoreHitchComponent` on the front carriage, `FIFTH_WHEEL` between both: mostly code that exists. But two vehicles that the server corrects each for itself, and already now the coupling jumps up to 19 cm with one. Everything twice: handing over, saving, wreck, deleting, damage. Right for the 6 t with detachable loads, at most
 
 ### First: an experiment without a model
-A test addon with plain boxes or the wheels of the 1.5 t trailer, never published. A has to pass all of this before anybody models anything:
+A test addon with plain boxes or the wheels of the 1.5 t trailer, never published. Written, not yet run: `experiments/turntable/README.md`, with branch `turntable-trailer` of Andx Core. A has to pass all of this before anybody models anything:
 
 | Question | Passed if |
 | --- | --- |
@@ -100,7 +100,8 @@ Only 1 to 3 carry risk. Steps 4 to 6 are work of the kind this project has done 
 - Action at the drawbar, "Lock turntable" and "Unlock turntable", only while standing or at walking pace and with the turntable within about 5 degrees of straight. The server decides, all players see it, saved with the vehicle
 - Locked: steering stays at 0, and the joint also holds the eye sideways. Up and down stays free, or trailer and truck would lift each other on bumps. The trailer then follows like one with a single axle, its front tyres scrub in bends
 - Limit of the angle while locked: truck to trailer, as in the Core today
-- Forgotten and driven off: still open. Proposed: it opens by itself above about 10 km/h forwards
+- Forgotten and driven off: the first version opens it by itself above about 10 km/h forwards, to be confirmed by Andx
+- Differs in the first version: the bolt holds the angle the turntable has (at most 5 degrees) instead of pulling it to 0, or the trailer would jump. And it is not saved, because a saved trailer stands alone; where the drawbar points is
 
 ## Sources for the engine
 - [Changes and improvements in 1.9](https://reforger.armaplatform.com/news/modding-update-sept-24-2026): kingpin axis, Steering class, simulation and animation apart, steering speed

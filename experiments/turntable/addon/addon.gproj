@@ -1,0 +1,14 @@
+GameProject {
+ ID "Andx_TurntableTest"
+ GUID "75F22F5E6C1CB473"
+ TITLE "Andx Turntable Test"
+ Dependencies {
+  "58D0FB3206B6F859" "59673B087BFF710C" "FF96AC6B3F21D326" "12FC47C098967964" "A006DFB3BF480ADF" "79EE646829B0E1A5"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

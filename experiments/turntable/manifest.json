@@ -1,0 +1,116 @@
+{
+ "TT_Chassis": {
+  "materials": [
+   "Parts_T15"
+  ],
+  "colliders": {
+   "UCX_Bed": {
+    "usage": "Vehicle",
+    "materials": [
+     "metal_1mm_BF7032579F3C450F"
+    ]
+   },
+   "UCX_FG_Bed": {
+    "usage": "FireGeo",
+    "materials": [
+     "metal_1mm_BF7032579F3C450F"
+    ]
+   },
+   "UCX_Front": {
+    "usage": "Vehicle",
+    "materials": [
+     "metal_1mm_BF7032579F3C450F"
+    ]
+   },
+   "UCX_FG_Front": {
+    "usage": "FireGeo",
+    "materials": [
+     "metal_1mm_BF7032579F3C450F"
+    ]
+   },
+   "UCX_Frame": {
+    "usage": "Vehicle",
+    "materials": [
+     "metal_1mm_BF7032579F3C450F"
+    ]
+   },
+   "UCX_FG_Frame": {
+    "usage": "FireGeo",
+    "materials": [
+     "metal_1mm_BF7032579F3C450F"
+    ]
+   }
+  },
+  "bones": {
+   "v_root": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v_body": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v_turntable": [
+    0.0,
+    2.025,
+    0.9
+   ],
+   "v_drawbar": [
+    0.0,
+    2.925,
+    0.9
+   ],
+   "v_suspension_l01": [
+    -1.0,
+    2.025,
+    0.51
+   ],
+   "v_wheel_l01": [
+    -1.0,
+    2.025,
+    0.51
+   ],
+   "v_suspension_r01": [
+    1.0,
+    2.025,
+    0.51
+   ],
+   "v_wheel_r01": [
+    1.0,
+    2.025,
+    0.51
+   ],
+   "v_suspension_l02": [
+    -1.0,
+    -2.025,
+    0.51
+   ],
+   "v_wheel_l02": [
+    -1.0,
+    -2.025,
+    0.51
+   ],
+   "v_suspension_r02": [
+    1.0,
+    -2.025,
+    0.51
+   ],
+   "v_wheel_r02": [
+    1.0,
+    -2.025,
+    0.51
+   ]
+  }
+ },
+ "size": {
+  "wheelbase": 4.05,
+  "track": 2.0,
+  "radius": 0.51,
+  "height": 0.9,
+  "hinge": 0.9,
+  "drawbar": 3.45,
+  "front": 2.025
+ }
+}
