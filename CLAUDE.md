@@ -49,7 +49,9 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 
 **Fuel pump:** four flaps with a signal each. `Andx_TrailersFlapsComponent` closes them above 1 m/s on the server and hides the slot `Inside` while all are shut. The rear flap also folds the warning boards away. No pumping yet (Andx).
 
-**Generator:** the same component with two flaps and two doors. The instruments are part of the body, because one sees them through the windows. The doors end 9 mm above the warning boards, as on the photos, so they open with the boards up.
+**Generator:** the same component with two flaps and two doors. The instruments are part of the body, because one sees them through the windows. The doors end 9 mm above the warning boards, as on the photos, so they open with the boards up. `Andx_TrailersGeneratorComponent` runs it: the server holds the state and burns fuel from the vehicle's own tank (`SCR_FuelManagerComponent` of the base prefab), which the game refuels, saves and sends by itself. Other mods listen to `GetOnRunningChanged()` and call `SetRunning()`. `tool generator 1|0` switches it, `tool fuel <litres>` fills it.
+
+**Compat with Advanced Equipment Reforged** is an addon of its own (`../Andx_Trailers_AER`), tried and measured: no addon leaves a symbol for `#ifdef`, and components of a missing mod in a prefab are not skipped silently, the trailer loses its whole list of actions.
 
 **Water:** the same component with two doors and the dome lid. The doors turn through the warning boards, so either folds them away: `m_aOthers` of the action keeps them down while the other door is open. Body camouflaged (`WTR` in `camo_pattern.py`), loose things that lay in the lockers in the photos are left out (Andx).
 
@@ -62,6 +64,7 @@ Workbench: port 5798. `tool <command>` calls `Andx_TrailersNetApi.c`, `core <com
 **Wheel:** `model/parts/wheel.blend`, saved once from the LKW 2t mil with `save_wheel.py`: same tyre.
 
 ## Lessons
+- `model/export/` is not in git, and `build_addon.py` needs its manifest. To get it back: model and export scripts of every trailer and `canvas.py`, then `git checkout -- addon` for the FBX files. Without baking `sheets` is missing: half of `TilingU` of `UVTransform_4` in `Parts_*.emat`. Right when the build changes nothing in git.
 - `turned()` closes both ends with a flat face: for a ring such as a tyre leave them off, or a disc hides the rim.
 - Check a measured place in several photos, best in cameras solved together: the axle, taken from one photo, was 0.16 m too far forward on three trailers.
 - A bent sheet as one thin polygon is split into wrong triangles and closes the whole opening: build it piece by piece (mudguards).

@@ -122,6 +122,15 @@ class Andx_TrailersTool : NetApiHandler
 			return Pick(arg);
 		if (cmd == "fuel")
 			return Fuel(arg);
+		if (cmd == "generator") // 1 or 0 starts or stops it
+		{
+			Andx_TrailersGeneratorComponent generator = Andx_TrailersGeneratorComponent.Get(s_Vehicle);
+			if (!generator)
+				return "no generator";
+			if (!arg.IsEmpty())
+				generator.SetRunning(arg == "1");
+			return "running " + generator.IsRunning() + " sound " + generator.IsSoundPlaying() + " fuel " + generator.GetFuel();
+		}
 		if (cmd == "rest") // mm/s and mrad/s: the game lets nobody spawn at a vehicle that is not exactly at rest
 		{
 			Physics physics = s_Vehicle.GetPhysics();

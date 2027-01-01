@@ -70,7 +70,7 @@ change("Configs/EntityCatalog/BWAR/BWAR_Vehicles_EntityCatalog.conf", "CONFResou
    }}
   }}''' for v in VEHICLES) + "\n }\n}", "4C76B16758D08561")
 
-# ---------------------------------------------------------------- saved games: three lines more in the game's list for cars
+# ---------------------------------------------------------------- saved games: four lines more in the game's list for cars
 change("Configs/Systems/Persistence/Configuration/Vehicle/Car.conf", "CONFResourceClass", f'''EntityPersistenceConfig : "{{C676762C801B4B31}}Configs/Systems/Persistence/Configuration/Vehicle/Vehicle.conf" {{
  ComponentSerializers {{
   Andx_TrailersMarkingsComponentSerializer {I("savemarkings")} {{
@@ -78,6 +78,8 @@ change("Configs/Systems/Persistence/Configuration/Vehicle/Car.conf", "CONFResour
   Andx_TrailersWarningBoardsComponentSerializer {I("savewarningboards")} {{
   }}
   Andx_TrailersCanvasComponentSerializer {I("savecanvas")} {{
+  }}
+  Andx_TrailersGeneratorComponentSerializer {I("savegenerator")} {{
   }}
  }}
 }}''', "1F9D595A322F3843")

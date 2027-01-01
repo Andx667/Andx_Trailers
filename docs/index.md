@@ -10,7 +10,7 @@ Bundeswehr trailers for **Arma Reforger**. They fit every truck with the couplin
 | --- | --- | --- |
 | **Trailer 1.5 t**, flatbed with or without canvas | 400 supplies | 2.4 t |
 | **Trailer 1.5 t, fuel pump** (KPA 800) | Pump, only to look at so far | 2.6 t |
-| **Trailer 1.5 t, generator 30 kW** | Generator, only to look at so far | 3.3 t |
+| **Trailer 1.5 t, generator 30 kW** | Generator that runs on its own tank | 3.3 t |
 | **Trailer 1.5 t, water 1200 l** | Water tank, only to look at so far | 3.3 t |
 | **Field kitchen TFK 250** | Kettles and ovens under a folding roof, only to look at so far | 2.4 t |
 

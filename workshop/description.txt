@@ -6,7 +6,7 @@ TRAILERS
 - Trailer 1.5 t, flatbed, in Flecktarn: 400 supplies, side boards and tailgate fold down
 - Its canvas is put up and taken down by the players, camouflaged or olive, rear flap rolls up
 - Trailer 1.5 t, fuel pump, in green: four flaps open to show pipes, gauges and engine. Only a model so far, it refuels nothing
-- Trailer 1.5 t, generator 30 kW, in green: two flaps open to the engine, two doors to the instruments. Only a model so far, it makes no power
+- Trailer 1.5 t, generator 30 kW, in green: two flaps open to the engine, two doors to the instruments. It can be started, burns fuel and can be heard, but powers nothing by itself
 - Trailer 1.5 t, water 1200 l, in Flecktarn: two doors at the rear open to hand pump and shelves, the lid on the tank opens. Only a model so far, it gives no water
 - Field kitchen TFK 250, in Flecktarn: the roof opens on the left, the right or both sides, with worktops, four kettle lids and two oven doors. Only a model so far, it cooks nothing
 

@@ -14,7 +14,8 @@ So far the trailers were tested in the Workbench and on a local server with one 
 
 - **On a server**, the trailer can look up to about 22 cm off the coupling for a moment. It is only drawn that way, truck and trailer stay together.
 - **Behind a KAT1** the trailer leans back a little, because that coupling sits about 20 cm higher.
-- **Fuel pump, generator, water trailer and field kitchen** are only models with opening flaps and doors. They refuel nothing, make no power, give no water and cook nothing.
+- **Fuel pump, water trailer and field kitchen** are only models with opening flaps and doors. They refuel nothing, give no water and cook nothing.
+- **Generator:** it runs, but powers nothing by itself.
 - **Field kitchen:** the cloth at the corners of the roof passes through its posts for a moment while a side opens or closes.
 - **Side boards, tailgate, flaps and doors** come back closed when a saved game is loaded.
 - **Closed boards** do not stop a soldier on the bed: the game lets people step over anything this low.
