@@ -12,9 +12,9 @@ Bundeswehr trailers for Arma Reforger, by [Andx](https://github.com/Andx667). Th
 
 Back the truck up to the trailer and use **Couple trailer** at its drawbar. Support wheel and rear supports fold away by themselves. Lamps and brakes follow the truck. Red and yellow warning boards at the rear can be switched on for each trailer.
 
-**Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB) and Andx Core.
+**Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB) and [Andx Core](https://reforger.armaplatform.com/workshop/FF96AC6B3F21D326).
 
-**Status:** in development, not released.
+**Play:** subscribe to Andx Trailers on the [Workshop](https://reforger.armaplatform.com/workshop/12FC47C098967964). The [user guide](https://andx667.github.io/Andx_Trailers/) explains coupling, canvas and flaps and lists the known limits.
 
 ## Quick start
 
