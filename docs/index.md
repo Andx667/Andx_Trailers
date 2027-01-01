@@ -17,7 +17,3 @@ Bundeswehr trailers for **Arma Reforger**. They fit every truck with the couplin
 ## Install
 
 Find **Andx Trailers** in the Workshop of the game. It needs the **Bundeswehr Mod** (about 4 GB) and the small **Andx Core**; the game downloads both with it. You also need a truck that can pull a trailer.
-
-!!! note "Not released yet"
-
-    The mod is in development. These steps work once it is on the Workshop.
