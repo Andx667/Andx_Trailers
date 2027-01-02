@@ -35,13 +35,15 @@ Photos 305 to 332. Model and opening flaps only, it pumps nothing yet (Andx). Al
 **Tested** (31 December 2026): Workbench: each flap, warning boards with the rear flap, flaps closing by themselves when driving off, wreck, tape. Behind the LKW 2t mil (36 km/h) and the KAT1 7 t (46 km/h), straight, both bends, braking and reverse: eye and coupling at most 4 mm apart, no script errors. Saving: tape, warning boards and paint come back, flaps closed. Local server with one client: every flap, tape and warning boards the same on both sides before and after driving, eye off by at most 68 mm in 95 % of the time and 218 mm for a moment on the client, 40 mm on the server. Not tested: buying it at a depot, several players.
 
 ### Generator 30 kW, second generation
-Photos 63 to 118. Model with opening flaps and doors only, like the fuel pump. All of it is plain green.
+Photos 63 to 118. Runs on the fuel tank every vehicle of the game has (9.8 l/h from its plate) and can be heard. All of it is plain green.
 
 Data from its plates (63, 69): 2.28 x 1.50 x 1.385 m, 1,790 kg without trailer, centre of mass 1.14 m from the rear edge (plate partly worn), 0.73 m from the left, 0.50 m above the platform. 400/230 V, 50 Hz, diesel, 9.8 l/h.
 
 **Measured:** along the side in photo 112 (length and height from the plate give the scale, the platform checks it), across in 88, 74 and 115: rear edge 10 mm before that of the platform, base 0.36 m high, flaps 1.41 x 0.83 m, doors, windows, socket panel, silencer.
 
-**Estimates:** everything inside the hood (places and sizes by eye from 81, 86, 90, 92, 93), depth of cabinet and shelves, back of the instrument panels, how the racks of the jerrycans stand on the drawbar, angles (flaps 78, doors 105 degrees), depot price 120, mass in the game 3,250 kg (chassis 1,300, generator 1,790, eight cans 160). Number Y-51 6446. Tables and instruments carry lines instead of text. Doors start 7 cm higher than in photo 88, so that they pass the warning boards.
+**Estimates:** everything inside the hood (places and sizes by eye from 81, 86, 90, 92, 93), depth of cabinet and shelves, back of the instrument panels, how the racks of the jerrycans stand on the drawbar, angles (flaps 78, doors 105 degrees), tank (80 l, eight hours), starter switch at the right panel, depot price 120, mass in the game 3,250 kg (chassis 1,300, generator 1,790, eight cans 160). Number Y-51 6446. Tables and instruments carry lines instead of text. Doors start 7 cm higher than in photo 88, so that they pass the warning boards.
+
+**Tested** (1 January 2027, Workbench and local server with one client): starting with the door shut (blocked) and open, fuel use, sound near the trailer, empty tank, wreck, deletion, a trailer that ran before the client joined, saving and loading. Filling up from a jerrycan is not tested, only that its action appears with the flap open.
 
 **Left out:** the plate that stands out at the rear corner of the base (71, 90), the hood sliding forward on its rollers (72), the exhaust hose hanging down while it runs (106, 108 to 113), the maker's sign.
 

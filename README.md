@@ -6,7 +6,7 @@ Bundeswehr trailers for Arma Reforger, by [Andx](https://github.com/Andx667). Th
 | --- | --- |
 | **Trailer 1.5 t, flatbed** | 400 supplies. Side boards and tailgate fold down, players put up the canvas |
 | **Trailer 1.5 t, fuel pump** | The pump KPA 800 behind four opening flaps, without a function so far |
-| **Trailer 1.5 t, generator 30 kW** | The generator behind two flaps and two doors, with eight jerrycans, without a function so far |
+| **Trailer 1.5 t, generator 30 kW** | The generator behind two flaps and two doors, with eight jerrycans. It can be started, burns fuel and can be heard |
 | **Trailer 1.5 t, water 1200 l** | Drinking water tank in Flecktarn with two rear doors and a dome lid, without a function so far |
 | **Field kitchen TFK 250** | Kettles and ovens under a roof that opens on the left, the right or both sides, without a function so far |
 

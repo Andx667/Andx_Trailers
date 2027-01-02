@@ -58,7 +58,9 @@ The generator trailer is plain green too and carries eight jerrycans at the fron
 
 ![Doors open, instruments and sockets](images/generator-panel.jpg)
 
-The generator has no function yet: it does not run and makes no power, and the jerrycans are only for show.
+To start it, open the right door and use **Start generator** at the instruments. The action also shows what is left in the tank: 80 litres, enough for about eight hours. Refuel it like a vehicle at the filler neck behind the right flap. It stops by itself when the tank is empty.
+
+By itself it powers nothing. Other mods can use it as a source. The jerrycans are only for show.
 
 ## Water
 

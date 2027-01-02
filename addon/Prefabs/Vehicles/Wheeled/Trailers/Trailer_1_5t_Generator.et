@@ -446,6 +446,22 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
    }
    m_sInside "{87E509CB35CF46B5}Assets/Vehicles/Wheeled/Trailers/GEN_Inside.xob"
   }
+  Andx_TrailersGeneratorComponent "{C7BDEBBF8864F07D}" {
+   m_fFuelUse 9.8
+  }
+  SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+   FuelNodes {
+    SCR_FuelNode "{5622A70CD4036C5A}" {
+     MaxFuel 80
+     m_fInitialFuelTankState 80
+    }
+   }
+  }
+  SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
+   Filenames + {
+    "{DBA2A3A15E987A9E}Sounds/Props/Military/Generators/Props_GeneratorMilitary.acp"
+   }
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     SCR_WheelSlotInfo Wheel_L01 {
@@ -562,6 +578,26 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      Radius 0.5
      Omnidirectional 0
     }
+    UserActionContext "{29C598A0B4829532}" {
+     ContextName "gen_start"
+     Position PointInfo "{675EC5672BB772CF}" {
+      PivotID "v_root"
+      Offset 0.45 2.05 -1.35
+      Angles 0 180 0
+     }
+     Radius 0.5
+     Omnidirectional 0
+    }
+    UserActionContext "{80DE4D3796D53DC8}" {
+     ContextName "gen_fuel"
+     Position PointInfo "{F38EFF4879B7D41D}" {
+      PivotID "v_root"
+      Offset 0.46 1.9 -0.52
+      Angles 0 90 0
+     }
+     Radius 0.5
+     Omnidirectional 0
+    }
    }
    additionalActions {
     Andx_CoreCoupleAction "{4C4F0C0B4E60EDE3}" {
@@ -631,6 +667,20 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      }
      m_sTextOn "Open right door"
      m_sTextOff "Close right door"
+    }
+    Andx_TrailersGeneratorAction "{9FF23FAF70D577D1}" {
+     ParentContextList {
+      "gen_start"
+     }
+     Duration 1
+     "Sort Priority" 10
+     m_sOnlyWith "Trailers_GEN_Door_R"
+    }
+    Andx_TrailersRefuelAction "{9C68B70ED0F2459D}" : "{7891F1B10FA40962}Configs/Actions/SupportStationActions/Refuel/BaseRefuel.conf" {
+     ParentContextList {
+      "gen_fuel"
+     }
+     m_sOnlyWith "Trailers_GEN_Flap_R"
     }
    }
    AllowCrossHierarchy 1

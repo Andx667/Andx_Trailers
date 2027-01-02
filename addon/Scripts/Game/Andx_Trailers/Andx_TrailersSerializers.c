@@ -76,3 +76,35 @@ class Andx_TrailersCanvasComponentSerializer : ScriptedComponentSerializer
 		return true;
 	}
 }
+
+//! Saved games: whether the generator runs. The game saves the fuel itself
+class Andx_TrailersGeneratorComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_TrailersGeneratorComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		bool running = Andx_TrailersGeneratorComponent.Cast(component).IsRunning();
+		context.WriteValue("version", 1);
+		context.WriteValue("running", running);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Reads in the order in which it was written, otherwise nothing is found
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		bool running;
+		if (context.ReadValue("running", running))
+			Andx_TrailersGeneratorComponent.Cast(component).Restore(running);
+
+		return true;
+	}
+}

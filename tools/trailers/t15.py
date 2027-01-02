@@ -444,15 +444,45 @@ PUMP = trailer("Trailer_1_5t_FuelPump", "Trailer 1.5 t, fuel pump", body("KPA_Bo
 ''', mass=T_PUMP, cost=100, labels="", number="589878", green=True)
 
 
-# ---------------------------------------------------------------- generator 30 kW on the same chassis: only flaps and doors work so far, it makes no power
+# ---------------------------------------------------------------- generator 30 kW on the same chassis: runs on the tank every vehicle of the game has. Power for other devices is up to other mods (Andx_TrailersGeneratorComponent)
+GEN_TANK = 80      # litres, estimate: eight hours at 9.8 l/h
 GEN_LEAVES = {"Flap_L": ("gen_l", "left flap", "-0.03 -0.6 0", -90), "Flap_R": ("gen_r", "right flap", "0.03 -0.6 0", 90), "Door_L": ("gen_dl", "left door", "0.42 -0.2 -0.03", 180), "Door_R": ("gen_dr", "right door", "-0.42 -0.2 -0.03", 180)}
+GEN_ACTIONS = [f'''Andx_TrailersGeneratorAction {I("genstart")} {{
+ ParentContextList {{
+  "gen_start"
+ }}
+ Duration 1
+ "Sort Priority" 10
+ m_sOnlyWith "Trailers_GEN_Door_R"
+}}''', f'''Andx_TrailersRefuelAction {I("genfuel")} : "{{7891F1B10FA40962}}Configs/Actions/SupportStationActions/Refuel/BaseRefuel.conf" {{
+ ParentContextList {{
+  "gen_fuel"
+ }}
+ m_sOnlyWith "Trailers_GEN_Flap_R"
+}}''']      # starter switch behind the right door, filler neck behind the right flap
 GENERATOR = trailer("Trailer_1_5t_Generator", "Trailer 1.5 t, generator 30 kW", body("GEN_Body"), {f"GEN_{n}": "v_" + v[0] for n, v in GEN_LEAVES.items()}, [shown("Inside", "v_root")],
-                    [context(bone, "v_" + bone, at, 0.8 if "Flap" in n else 0.5, f"0 {a} 0") for n, (bone, _, at, a) in GEN_LEAVES.items()],
-                    [flap(bone, ("GEN_" + n,), [bone], f"Open {text}", f"Close {text}") for n, (bone, text, *_) in GEN_LEAVES.items()], f'''  Andx_TrailersFlapsComponent {I("flaps")} {{
+                    [context(bone, "v_" + bone, at, 0.8 if "Flap" in n else 0.5, f"0 {a} 0") for n, (bone, _, at, a) in GEN_LEAVES.items()] + [context("gen_start", "v_root", "0.45 2.05 -1.35", 0.5, "0 180 0"), context("gen_fuel", "v_root", "0.46 1.9 -0.52", 0.5, "0 90 0")],
+                    [flap(bone, ("GEN_" + n,), [bone], f"Open {text}", f"Close {text}") for n, (bone, text, *_) in GEN_LEAVES.items()] + GEN_ACTIONS, f'''  Andx_TrailersFlapsComponent {I("flaps")} {{
    m_aFlaps {{
     {" ".join(f'"Trailers_GEN_{n}"' for n in GEN_LEAVES)}
    }}
    m_sInside {ref(XOB["GEN_Inside"])}
+  }}
+  Andx_TrailersGeneratorComponent {I("generator")} {{
+   m_fFuelUse 9.8
+  }}
+  SCR_FuelManagerComponent "{{5622A70CD78A9E2C}}" {{
+   FuelNodes {{
+    SCR_FuelNode "{{5622A70CD4036C5A}}" {{
+     MaxFuel {GEN_TANK}
+     m_fInitialFuelTankState {GEN_TANK}
+    }}
+   }}
+  }}
+  SCR_VehicleSoundComponent "{{55C2E66AD4EF2CA6}}" {{
+   Filenames + {{
+    "{{DBA2A3A15E987A9E}}Sounds/Props/Military/Generators/Props_GeneratorMilitary.acp"
+   }}
   }}
 ''', mass=T_GENERATOR, cost=120, labels="", number="516446", green=True)
 
